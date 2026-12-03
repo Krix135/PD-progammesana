@@ -37,8 +37,11 @@ FC="
 [s1]adelay=45050|45050,apad=whole_dur=60[sw1];
 [s2]adelay=45980|45980,apad=whole_dur=60[sw2];
 [s3]adelay=46920|46920,apad=whole_dur=60[sw3];
+[7:a]aformat=sample_fmts=fltp:sample_rates=44100:channel_layouts=stereo,asplit=2[th1][th2];
+[th1]volume=-4dB,adelay=20|20,apad=whole_dur=60[thunder1];
+[th2]volume=-12dB,adelay=39980|39980,apad=whole_dur=60[thunder2];
 
-[vox][rain][musd][bus][whoosh][boom][sw1][sw2][sw3]amix=inputs=9:normalize=0:duration=first,
+[vox][rain][musd][bus][whoosh][boom][sw1][sw2][sw3][thunder1][thunder2]amix=inputs=11:normalize=0:duration=first,
  atrim=0:60,afade=t=out:st=59.3:d=0.7,alimiter=limit=0.89:level=0[out]
 "
 
@@ -47,7 +50,7 @@ ffmpeg -v error -y \
   -stream_loop 2 -i $A/sfx_rain_loop.mp3 \
   -i $A/score_part1.wav \
   -i $A/sfx_bus_pass.mp3 \
-  -i $A/whoosh.wav -i $A/boom.wav -i $A/swish.wav \
+  -i $A/whoosh.wav -i $A/boom.wav -i $A/swish.wav -i $A/thunder.wav \
   -filter_complex "$FC" -map "[out]" -ar 44100 -c:a pcm_s24le "$TMP/premix.wav"
 
 # two-pass loudnorm to -14 LUFS integrated, -1.5 dBTP

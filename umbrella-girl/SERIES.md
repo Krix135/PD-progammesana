@@ -15,7 +15,7 @@ The narrator changes in Part 3. This gives the series a second "season" without 
 ## Part 1: "Every Time It Rained" ✅ (done)
 
 - **Story:** An umbrella appears at Maya's bus stop every time it rains. One day her bus is late, she finally looks across the street, and there he is, soaked. He had been there every time. The bus passes and he is gone.
-- **Hidden clue:** He is in the background of 5 shots before the reveal.
+- **Hidden clue:** He is hidden in 8 shots before the reveal: in the bokeh, under the lamp, turning away, as a time-lapse blur taking the umbrella, walking off in the rain, and in the café window.
 - **Cliffhanger:** "Did you spot him in every scene? · PART 2"
 
 ## Part 2: "The Note"

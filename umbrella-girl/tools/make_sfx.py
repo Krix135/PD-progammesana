@@ -76,4 +76,21 @@ noise = rng.normal(0, 1, n)
 s = onepole_lp(noise, 400 + 7000 * t ** 2) - onepole_lp(noise, 150 + 900 * t ** 2)
 s *= t ** 2.2 * (1 - np.clip((t - 0.93) / 0.07, 0, 1))
 save("swish.wav", s)
+
+# thunder (hook + reveal lightning): sharp crack, then a long rolling rumble, 4 s stereo
+n = int(4.0 * SR)
+t = np.arange(n) / SR
+crack = rng.normal(0, 1, n) * np.exp(-t / 0.05) * (t < 0.4)
+crack = onepole_lp(crack, 6000) - onepole_lp(crack, 700)
+ch = []
+for c in range(2):
+    brown = np.cumsum(rng.normal(0, 1, n))
+    brown -= onepole_lp(brown, 15)
+    rumble = onepole_lp(brown, 220)
+    mod = onepole_lp(rng.normal(0, 1, n), 3.0)
+    mod = 0.55 + 0.45 * mod / (np.abs(mod).max() + 1e-9)
+    env = np.minimum(1, t / 0.08) * np.exp(-t / 1.3)
+    r = rumble / (np.abs(rumble).max() + 1e-9) * env * mod
+    ch.append(0.9 * r + 0.55 * crack / (np.abs(crack).max() + 1e-9))
+save("thunder.wav", np.stack(ch, 1))
 print("ok")
