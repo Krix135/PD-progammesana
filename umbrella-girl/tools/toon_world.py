@@ -247,6 +247,8 @@ def draw_far(cv, P, t, boy_fn=None, leaves=True, umbrella_far=None):
     _windows(cv, 600, 100, 1880, 700, 9, 4, P, 13, 0.4)
     cv.drawRect(skia.Rect.MakeLTRB(1000, 760, 1500, 960), fill(P["win_off"]))       # closed bookshop
     cv.drawRect(skia.Rect.MakeLTRB(1000, 740, 1500, 770), fill(P["bld_hi"]))
+    # road surface under the far kerb (fills the parallax gap at high zoom)
+    cv.drawRect(skia.Rect.MakeLTRB(-1000, CURB_FAR, 2200, CURB_FAR + 700), fill(P["asphalt2"]))
     # far pavement
     cv.drawRect(skia.Rect.MakeLTRB(-1000, FAR_BASE - 4, 2200, CURB_FAR), fill(P["pave_far"]))
     cv.drawRect(skia.Rect.MakeLTRB(-1000, CURB_FAR - 8, 2200, CURB_FAR), fill(P["curb"]))
@@ -428,7 +430,7 @@ def draw_led(cv, x, y, text, t, blink=False):
     if on:
         f = skia.Font(skia.Typeface("DejaVu Sans Mono", skia.FontStyle.Bold()), 34)
         cv.drawString(text, x + 20, y + 47, f, fill("#ffae2a"))
-        cv.drawPath(rrect(x, y, 320, 70, 8), fill("#ffae2a", 0.07, blur=12, blend=ADD))
+        cv.drawPath(rrect(x + 14, y + 12, 292, 46, 6), fill("#ffae2a", 0.10, blur=6))
 
 
 def draw_shelter_fg(cv, P, t, rain, glass=True, roof=True, led=None, led_blink=False, led_pos=(230, 820)):
