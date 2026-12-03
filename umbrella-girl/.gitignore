@@ -1,0 +1,14 @@
+# render intermediates
+part1/out/
+**/out/
+__pycache__/
+
+# regenerable from the committed sources (see README.md)
+part*/audio/score_*_dry.wav
+part*/audio/score_*.wav
+part*/audio/mix_*.wav
+part*/images/plate_*.png
+part*/images/maya_boyA.png
+part*/images/mayaflip_boyB.png
+part*/images/boy_flip.png
+part*/images/mask_*flip.png
