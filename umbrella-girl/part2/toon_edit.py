@@ -321,7 +321,7 @@ def s_blush(u, t):
 WEEK = [  # (kind, lines, light, day)
     ("hers", ["Do you like", "the rain?"], "night", "MON"),
     ("his", ["Only at this", "bus stop."], "morning", "TUE"),
-    ("hers", ["What's your name?"], "night", "WED"),
+    ("hers", ["What's your", "name?"], "night", "WED"),
     ("his", ["Guess."], "morning", "THU"),
 ]
 

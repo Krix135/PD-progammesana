@@ -276,7 +276,7 @@ def string_tie(cv, a, b, t, col="#b3262e"):
     """Red string from the note's hole `a` to the handle collar `b`, with a bow."""
     p = skia.Path()
     p.moveTo(*a)
-    mx, my = (a[0] + b[0]) / 2, max(a[1], b[1]) + 60
+    mx, my = (a[0] + b[0]) / 2, min(a[1], b[1]) - 40   # lies in an arc above the note, clear of the text
     p.quadTo(mx, my, *b)
     cv.drawPath(p, stroke("#000", 7, a=0.35, blur=4))
     cv.drawPath(p, stroke(col, 5))
@@ -343,7 +343,7 @@ def render_note(R, st, t):
         with lit(cv, L["amb"], L["key"], L["key_k"], cam.to_screen(1.0, 300, 200), 1600 * cam.zoom):
             wood_planks(cv, L, t, rain)
             splashes(cv, t, rain, -200, 1300, -300, 2300, seed=3, n=26)
-            hx, hy, hl, ha = st.get("handle", (250, 470, 520, 28))
+            hx, hy, hl, ha = st.get("handle", (250, 400, 520, 28))
             carved_handle(cv, hx, hy, hl, ha, L, carve=st.get("carve", True))
             # folded canopy continuing off-frame
             with Xf(cv, hx, hy, rot=ha):
