@@ -6,7 +6,9 @@
   - Script, shot list, hidden clues, upload text: `part2/script.md`
 - **Part 3, "It Was Never My Umbrella" (his side):** `part3/UmbrellaGirl_Part3.mp4` (1080×1920, 30 fps, 77.7 s, ready to upload)
   - Script, shot list, hidden clues, upload text: `part3/script.md`
-- **Plan for Parts 4–5 (the series ends with Part 5):** `SERIES.md`
+- **Part 4, "Why She Forgot" (her side):** `part4/UmbrellaGirl_Part4.mp4` (1080×1920, 30 fps, 88.4 s, ready to upload)
+  - Script, shot list, hidden clues, upload text: `part4/script.md`
+- **Plan for Part 5, the finale:** `SERIES.md`
 
 ## How Part 1 was made
 
@@ -156,16 +158,59 @@ ffmpeg -i part3/out/toon_noaudio.mp4 -i part3/audio/mix_part3.wav -map 0:v -map 
     -movflags +faststart part3/UmbrellaGirl_Part3.mp4
 ```
 
-## Making Parts 4 and 5
+## How Part 4 was made
 
-1. **Script.** Write it from `SERIES.md`. Part 3 showed that 70–80 s works when the story needs it: about 200 words, plus a ~10 s "PREVIOUSLY" recap for new viewers.
-2. **Voiceover.** Put a `tts.json` next to `partN/audio/voiceover_script.txt` (copy `part3/audio/tts.json`). Tag lines with `[maya]` / `[leo]` to switch voices, and tune speeds and pauses per sentence under `"override"`. Then run `python3 tools/tts_kokoro.py MODEL_DIR partN/audio/voiceover_script.txt partN/audio`.
-   - ElevenLabs "Belle B" (Part 1's voice) also works when there are enough credits; ask for word timestamps and save them as `partN/audio/voiceover_words.json` in the same `[word, start, end]` format.
+Part 4 reuses everything above and adds:
+
+| Step | Tool |
+|---|---|
+| A new set, the train station: platform 3 under a canopy, a 4-car train with lit windows, seat numbers, passengers and sliding doors with warning lights, her dad (a hat-and-coat silhouette waving in the doorway), the station clock, the departure board, the PLATFORM 3 sign, lamps, pillars, a wet floor with reflections; night and morning lighting | `tools/toon_station.py` (`render_station`) |
+| Looking down the line: the tracks in one-point perspective with the train's tail lights going away | `tools/toon_station.py` (`render_tracks`) |
+| Props: the M carving itself into the handle, the wiped café sign, a torn ticket | `tools/toon_cafe.py`, `tools/toon_station.py` |
+| Shot list: 50 shots, with a hook that flips Part 3's flashback, a recap of real Parts 1–3 shots, her side of the storm night, the countdown and the race to the train | `part4/toon_edit.py` |
+| Voiceover: Kokoro `af_heart` (Maya) and `bm_george` (her dad), switched with `[maya]` / `[dad]` tags; the station announcer is `bf_emma` | `tools/tts_kokoro.py` → `part4/audio/voiceover.wav`, `…_words.json`, `part4/audio/announce/*` |
+| Music on the word cues | `tools/compose_part4.py` |
+| Sound effects: the train idling and pulling out, the door chime and doors, the station clock, the tiled hall, running on the platform, a tear, the announcement chime | `tools/make_sfx_p4.py` |
+| Mix: rain, station ambience and the idling train automated from the edit; the announcer through a tannoy filter; music and busy effects ducked under the voice; −14 LUFS | `tools/mix_part4.py` |
+
+### Build Part 4
+
+Run these from `umbrella-girl/`.
+
+```bash
+export PYTHONPATH=tools
+# voiceover (only to re-record; reads the tts.json next to each script)
+python3 tools/tts_kokoro.py MODEL_DIR part4/audio/voiceover_script.txt part4/audio
+python3 tools/tts_kokoro.py MODEL_DIR part4/audio/announce/night/voiceover_script.txt part4/audio/announce/night
+python3 tools/tts_kokoro.py MODEL_DIR part4/audio/announce/friday/voiceover_script.txt part4/audio/announce/friday
+# music
+python3 tools/compose_part4.py part4/toon_edit.py part4/audio/score_part4.mid
+fluidsynth -ni -q -g 0.7 -r 44100 -F part4/audio/score_part4_dry.wav \
+    /usr/share/sounds/sf2/FluidR3_GM.sf2 part4/audio/score_part4.mid
+ffmpeg -y -i part4/audio/score_part4_dry.wav -i part1/audio/ir_hall.wav -filter_complex \
+ "[0:a]aformat=sample_fmts=fltp:channel_layouts=stereo[d];[d]asplit[a][b];[b][1:a]afir=dry=10:wet=10[w];[a][w]amix=inputs=2:weights='1 0.55':normalize=0,highpass=f=50,lowpass=f=12000,atrim=0:90[o]" \
+ -map "[o]" -ar 44100 part4/audio/score_part4.wav
+# sound effects + mix
+python3 tools/make_sfx_p4.py part4/audio
+python3 tools/mix_part4.py part4/toon_edit.py part4/audio/mix_part4.wav
+# picture
+python3 tools/toon.py sheet part4/toon_edit.py /tmp/sheet.jpg 3 22 25 44 72 80 84   # check frames
+python3 tools/toon.py video part4/toon_edit.py part4/out/toon_noaudio.mp4          # ~20 min on 4 cores
+ffmpeg -i part4/out/toon_noaudio.mp4 -i part4/audio/mix_part4.wav -map 0:v -map 1:a -c:v libx264 \
+    -preset slow -b:v 8M -maxrate 12M -bufsize 16M -pix_fmt yuv420p -c:a aac -b:a 192k -shortest \
+    -movflags +faststart part4/UmbrellaGirl_Part4.mp4
+```
+
+## Making Part 5 (the finale)
+
+1. **Script.** Write it from `SERIES.md`. Parts 3 and 4 showed that 75–90 s works when the story needs it: about 200–230 words, plus a ~12 s "PREVIOUSLY" recap for new viewers. Part 5 is the ending, so it needs no cliffhanger, just a payoff and a last line.
+2. **Voiceover.** Put a `tts.json` next to `part5/audio/voiceover_script.txt` (copy `part4/audio/tts.json`). Tag lines with `[maya]` / `[leo]` to switch voices (`af_heart` / `am_fenrir`), and tune speeds and pauses per sentence under `"override"`. Then run `python3 tools/tts_kokoro.py MODEL_DIR part5/audio/voiceover_script.txt part5/audio`.
+   - ElevenLabs "Belle B" (Part 1's voice) also works when there are enough credits; ask for word timestamps and save them as `part5/audio/voiceover_words.json` in the same `[word, start, end]` format.
    - If you want no AI anywhere, record your own voice instead and get the word timings with any forced aligner (for example `whisperx`).
-3. **New sets and props.** Add new places (Part 4's train station and platform, for example) as `draw_*` / `render_*` functions in `tools/toon_cafe.py` or `tools/toon_world.py`. The characters in `tools/toon_chars.py`, including Maya's back view and the umbrella poses, are reused as they are.
-4. **Edit.** Copy `part3/toon_edit.py` to `partN/toon_edit.py`. It cues every cut to words with `at("phrase")`, and replays shots from earlier parts for the recap (`replay(...)` loads Part 1, 2 and 3 edits). Each shot is a small function `fn(u, t)` that returns:
+3. **Sets.** Everything Part 5 needs already exists: the bus stop and street (`tools/toon_world.py`), Café Lumen and its sign (`tools/toon_cafe.py`), platform 3 and the torn ticket (`tools/toon_station.py`), and both characters with their umbrella poses (`tools/toon_chars.py`). Maya and Leo sharing one umbrella is the one new pose to add.
+4. **Edit.** Copy `part4/toon_edit.py` to `part5/toon_edit.py`. It cues every cut to words with `at("phrase")`, and replays shots from earlier parts for the recap (`replay(...)`; Part 4 loads Parts 1–3, so Part 5 can load Part 4 and reach them all). Each shot is a small function `fn(u, t)` that returns:
    - the camera `(x, y, zoom)`;
    - time of day, rain, focus and grade (`"memory"` for recaps, `"past"` for flashbacks);
    - the characters' positions and poses (`turn`, `look`, `smile`, `blink`, `arms`, `step`, `run`…).
-5. **Music, effects and mix.** Copy `tools/compose_part3.py`, `tools/make_sfx_p3.py` and `tools/mix_part3.py`, change the chords and cues, and put the swell where the twist lands.
+5. **Music, effects and mix.** Copy `tools/compose_part4.py`, `tools/make_sfx_p4.py` and `tools/mix_part4.py`, change the chords and cues, and let Part 1's theme finally resolve on the last line.
 6. **Render** with the commands above.

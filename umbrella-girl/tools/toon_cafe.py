@@ -842,7 +842,7 @@ def render_chalk(R, st, t):
         wiped = st.get("wiped", 0.0)
         lines = ["Rainy-day", "cocoa"]
         if wiped > 0:   # Part 4: wiped clean - only smears are left ... and one small line in the corner
-            with Layer(cv, alpha=0.18 * wiped):
+            with Layer(cv, alpha=0.07 * wiped):
                 chalk_text(cv, lines, 540, 560, 230, 1e9, seed=5, line_h=250)
                 umbrella_doodle(cv, 380, 1010, 110, "#f4f1e8", a=0.85, w=9)
             for i in range(14):
@@ -854,7 +854,7 @@ def render_chalk(R, st, t):
             note_k = st.get("note", 1.0)
             if note_k > 0:
                 with Layer(cv, alpha=note_k):
-                    chalk_text(cv, ["see you when it rains"], 905, 1790, 40, 1e9, seed=8, align="center")
+                    chalk_text(cv, ["see you when it rains"], 880, 1790, 46, 1e9, seed=8, align="center")
                     umbrella_doodle(cv, 1000, 1850, 16, "#f4f1e8", a=0.85, w=3)
                     chalk_text(cv, ["- L"], 940, 1880, 36, 1e9, seed=9, align="left")
         pen = chalk_text(cv, lines, 540, 560, 230, st.get("progress", 1e9) if not wiped else 0, seed=5, line_h=250)

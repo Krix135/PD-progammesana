@@ -211,7 +211,8 @@ def _door(cv, P, x0, t, k, warn, tr, dad=None):
                     fill("#000", shader=lin((0, y0), (0, y1), [mix("#222", P["inside"], lit),
                                                                mix("#111", P["inside2"], lit)])))
         cv.drawRect(skia.Rect.MakeLTRB(x0, y1 - 80, x0 + DOOR_W, y1), fill("#3a3530", 0.9))
-        cv.drawRect(skia.Rect.MakeLTRB(x0 + DOOR_W / 2 - 7, y0, x0 + DOOR_W / 2 + 7, y1 - 80), fill("#e0b53a"))
+        if not dad:
+            cv.drawRect(skia.Rect.MakeLTRB(x0 + DOOR_W / 2 - 7, y0, x0 + DOOR_W / 2 + 7, y1 - 80), fill("#e0b53a"))
         if dad:
             dad_silhouette(cv, x0 + DOOR_W / 2 + dad.get("dx", 0), y1 - 70, dad.get("s", 1.0), t,
                            dad.get("wave", 0.0), lit)
@@ -248,30 +249,50 @@ def _door(cv, P, x0, t, k, warn, tr, dad=None):
 
 
 def dad_silhouette(cv, x, feet, s, t, wave=0.0, lit=1.0):
-    """A man in a long coat, backlit in the doorway; wave 0..1 raises his hand."""
-    col = "#141010"
+    """Her dad: a man in a long coat and a brimmed hat, backlit in the doorway,
+    a small suitcase in one hand; wave 0..1 raises the other."""
+    col = "#120e0d"
     hh = 560 * s
+    body = spline([(-58 * s, 0), (-66 * s, -hh * 0.42), (-74 * s, -hh * 0.66), (-50 * s, -hh * 0.76),
+                   (-16 * s, -hh * 0.8), (16 * s, -hh * 0.8), (50 * s, -hh * 0.76), (74 * s, -hh * 0.66),
+                   (66 * s, -hh * 0.42), (58 * s, 0)], tension=0.35)
     with Xf(cv, x, feet):
-        cv.drawPath(spline([(-70 * s, 0), (-78 * s, -hh * 0.55), (-62 * s, -hh * 0.78), (0, -hh * 0.83),
-                            (62 * s, -hh * 0.78), (78 * s, -hh * 0.55), (70 * s, 0)], tension=0.4), fill(col))
-        cv.drawPath(ellipse(0, -hh * 0.9, 34 * s, 42 * s), fill(col))
-        cv.drawPath(rrect(-40 * s, -hh * 0.995, 80 * s, 26 * s, 10 * s), fill(col))          # flat cap
-        cv.drawPath(rrect(-22 * s, -hh * 1.0, 74 * s, 14 * s, 7 * s), fill(col))
+        # rim light first (a warm halo round the edge), then the dark figure on top
+        for pth in (body, ellipse(0, -hh * 0.88, 30 * s, 37 * s)):
+            cv.drawPath(pth, stroke("#ffd9a0", 9 * s, a=0.45 * lit, blur=5 * s))
+        cv.drawPath(body, fill(col))
+        cv.drawLine(-6 * s, -hh * 0.74, -6 * s, -hh * 0.1, stroke("#2a2220", 3 * s))     # coat opening
+        cv.drawPath(rrect(-14 * s, -hh * 0.83, 28 * s, 30 * s, 8 * s), fill(col))        # neck
+        cv.drawPath(ellipse(0, -hh * 0.88, 30 * s, 37 * s), fill(col))                   # head
+        cv.drawPath(ellipse(0, -hh * 0.935, 62 * s, 10 * s), fill(col))                  # hat brim
+        cv.drawPath(rrect(-32 * s, -hh * 1.02, 64 * s, 50 * s, 14 * s), fill(col))       # crown
+        cv.drawPath(ellipse(0, -hh * 0.935, 62 * s, 10 * s), stroke("#ffd9a0", 3 * s, a=0.35 * lit, blur=2 * s))
+        # suitcase in his left hand (screen right)
+        cv.drawLine(62 * s, -hh * 0.62, 78 * s, -hh * 0.2, stroke(col, 26 * s))
+        cv.drawPath(rrect(52 * s, -hh * 0.2, 96 * s, 120 * s, 10 * s), fill("#1c1512"))
+        cv.drawPath(rrect(84 * s, -hh * 0.2 - 16 * s, 32 * s, 18 * s, 6 * s), stroke("#1c1512", 5 * s))
+        # his right arm: down, or raised in a wave
+        sh = (-60 * s, -hh * 0.7)
         if wave > 0.01:
-            sh = (52 * s, -hh * 0.76)
-            a = math.radians(-60 - 50 * wave + 14 * wave * math.sin(t * 7))
-            el = (sh[0] + 90 * s * math.cos(math.radians(-20 - 40 * wave)), sh[1] - 90 * s * math.sin(math.radians(20 + 40 * wave)))
-            hd = (el[0] + 100 * s * math.cos(a), el[1] + 100 * s * math.sin(a))
-            arm = skia.Path()
-            arm.moveTo(*sh)
-            arm.lineTo(*el)
-            arm.lineTo(*hd)
-            cv.drawPath(arm, stroke(col, 30 * s))
-            cv.drawCircle(hd[0], hd[1], 20 * s, fill(col))
-        # rim light from the carriage behind him
-        cv.drawPath(spline([(-70 * s, 0), (-78 * s, -hh * 0.55), (-62 * s, -hh * 0.78), (0, -hh * 0.83),
-                            (62 * s, -hh * 0.78), (78 * s, -hh * 0.55), (70 * s, 0)], tension=0.4),
-                    stroke("#ffd9a0", 4 * s, a=0.35 * lit, blur=3 * s))
+            wv = math.sin(t * 6.5) * 0.25 * wave
+            el = (sh[0] - 70 * s * wave - 20 * s, sh[1] + 60 * s * (1 - wave) - 30 * s * wave)
+            a = math.radians(-90 - 25 * (1 - wave) + 25 * wv * 2)
+            hd = (el[0] + 95 * s * math.cos(a), el[1] + 95 * s * math.sin(a))
+        else:
+            el = (sh[0] - 14 * s, sh[1] + 110 * s)
+            hd = (el[0] + 4 * s, el[1] + 110 * s)
+        arm = skia.Path()
+        arm.moveTo(*sh)
+        arm.lineTo(*el)
+        arm.lineTo(*hd)
+        cv.drawPath(arm, stroke("#ffd9a0", 34 * s, a=0.3 * lit, blur=4 * s))
+        cv.drawPath(arm, stroke(col, 28 * s))
+        cv.drawPath(ellipse(hd[0], hd[1], 17 * s, 22 * s), fill(col))
+        if wave > 0.01:   # fingers spread
+            for i in range(4):
+                fa = math.radians(-120 + i * 22)
+                cv.drawLine(hd[0], hd[1], hd[0] + 30 * s * math.cos(fa), hd[1] + 30 * s * math.sin(fa),
+                            stroke(col, 7 * s))
 
 
 def draw_train(cv, P, t, tr):
@@ -319,8 +340,8 @@ def draw_train(cv, P, t, tr):
         f = _font(40)
         cv.drawString("CITY RAIL", x0 + 1250, 1150, f, fill(P["body_sh"]))
         # destination display by the first door
-        cv.drawPath(rrect(x0 + 640, TT + 40, 360, 52, 6), fill("#0a0a0a"))
-        cv.drawString(tr.get("dest", "07:40 RIVERTON"), x0 + 656, TT + 80, _font(32, mono=True), fill("#ffb02e"))
+        cv.drawPath(rrect(x0 + 1150, TT + 22, 300, 42, 6), fill("#0a0a0a"))
+        cv.drawString(tr.get("dest", "07:40 RIVERTON"), x0 + 1163, TT + 53, _font(26, mono=True), fill("#ffb02e"))
         if rear:   # tail lights
             for yy in (TB - 190, TB - 140):
                 cv.drawPath(rrect(x0 + CAR - 26, yy, 22, 30, 6), fill("#ff2a2a"))
