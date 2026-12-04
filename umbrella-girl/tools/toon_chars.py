@@ -16,7 +16,8 @@ Pose state (dict) keys, all optional:
   body    draw the body (False for head-only close-ups)
   wet     0..1 how soaked (boy always a bit; Maya in Part 2's rainy days)
   blush   0..1 extra blush, brow_up 0..1 raised brows (surprise)
-  apron   (boy) wears the Cafe Lumen apron
+  apron   (boy) wears the Cafe Lumen apron; ticket (boy) a train ticket in its pocket
+  arms    (boy) also 'umbrella' (holds the open umbrella) | 'cane' (closed)
   rim     (colour, strength, side) warm/cool rim light
 """
 import math
@@ -527,8 +528,9 @@ def _maya_wet(cv, c, s, st, wet):
     cv.drawLine(*p0, p0[0], p0[1] + 7 * s, stroke("#ffffff", 1.1 * s, a=0.3 * wet * (1 - u)))
 
 
-def _apron(cv, c, s, by=0.0, bottom=470, k=1.0):
-    """Cafe Lumen apron: dark brown bib with a neck strap, pocket, pen and name tag."""
+def _apron(cv, c, s, by=0.0, bottom=470, k=1.0, ticket=0.0):
+    """Cafe Lumen apron: dark brown bib with a neck strap, pocket, pen and name tag.
+    ticket > 0: a folded train ticket sticks out of the pocket (Part 3)."""
     ap, ap_sh = "#3b2a22", "#2a1d17"
     for sd in (-1, 1):
         cv.drawLine(*_p(c, s, sd * 22, 64), *_p(c, s, sd * 44 * k, 150 + by), stroke(ap_sh, 7 * s))
@@ -538,6 +540,11 @@ def _apron(cv, c, s, by=0.0, bottom=470, k=1.0):
     cv.drawPath(bib, fill(ap, shader=lin(_p(c, s, 0, 150), _p(c, s, 0, bottom), [shade(ap, 1.2), ap, ap_sh])))
     cv.drawPath(bib, stroke("#1c130f", 1.6 * s, a=0.7))
     # stitching, chest pocket with a navy pen, name tag
+    if ticket > 0:
+        with Xf(cv, *_p(c, s, 20 * k, 194 + by), rot=-9):
+            cv.drawPath(rrect(-8 * s, -26 * s * ticket, 26 * s, 30 * s, 1.5 * s), fill("#efe6cf"))
+            cv.drawRect(skia.Rect.MakeXYWH(-8 * s, -26 * s * ticket, 26 * s, 6 * s), fill("#b3262e"))
+            cv.drawLine(-4 * s, -14 * s * ticket, 14 * s, -14 * s * ticket, stroke("#2a2a2a", 1.2 * s, a=0.7))
     cv.drawPath(rrect(*_p(c, s, 10 * k, 190 + by), 36 * s * k, 30 * s, 3 * s), stroke("#6a5040", 1.2 * s, a=0.8))
     cv.drawLine(*_p(c, s, 30 * k, 176 + by), *_p(c, s, 31 * k, 200 + by), stroke("#1c2f6b", 4.5 * s))
     cv.drawCircle(*_p(c, s, 30 * k, 176 + by), 2.4 * s, fill("#c8ccd2"))
@@ -742,6 +749,8 @@ def boy(cv, x, y, s, st):
         _boy_shoulders(cv, c, s, st, breathe)
     head(cv, c, s, P, st, female=False)
     boy_hair_front(cv, c, s, st)
+    if body and st.get("arms") in ("umbrella", "cane"):
+        _boy_arm_front(cv, c, s, st, breathe)
     # rain streaming down his face
     if st["wet"] > 0.5:
         for i in range(3):
@@ -827,7 +836,9 @@ def _boy_body(cv, c, s, st, breathe):
                           _p(c, s, sd * 36, 470)]), fill(P["denim_sh"]))
         cv.drawLine(*_p(c, s, sd * 100, 300), *_p(c, s, sd * 36, 300), stroke(P["stitch"], 1.2 * s, a=0.5))
         cv.drawLine(*_p(c, s, sd * 70, 118), *_p(c, s, sd * 78, 300), stroke(P["pack"], 14 * s))
-        # arms down, hands in jacket pockets
+        # arms down, hands in jacket pockets (his right arm is drawn in front when he holds the umbrella)
+        if sd < 0 and st.get("arms") in ("umbrella", "cane"):
+            continue
         sx = sd * 104
         arm = spline([_p(c, s, sx - sd * 6, 122), _p(c, s, sx + sd * 16, 150), _p(c, s, sx + sd * 18, 300),
                       _p(c, s, sx + sd * 4, 400), _p(c, s, sx - sd * 22, 396), _p(c, s, sx - sd * 16, 260)],
@@ -845,6 +856,160 @@ def _boy_body(cv, c, s, st, breathe):
             u = (t * 1.1 + ph * 3) % 1.0
             xx = -90 + 180 * hash01(i, 37)
             cv.drawPath(ellipse(*_p(c, s, xx, 472 + u * u * 300), 1.6 * s, 4 * s), fill("#cfe3ff", 0.6 * (1 - u)))
+
+
+def _boy_arm_front(cv, c, s, st, breathe):
+    """His right arm (screen-left) holding Maya's umbrella: open above him, or closed."""
+    P = BOY
+    t = st.get("t", 0.0)
+    arms = st["arms"]
+    shoulder = _p(c, s, -100, 130)
+    if arms == "umbrella":
+        hand = _p(c, s, -40, 205 + breathe)
+        elbow = _p(c, s, -112, 278)
+    else:
+        hand = _p(c, s, -72, 305 + breathe)
+        elbow = _p(c, s, -112, 250)
+    sleeve = skia.Path()
+    sleeve.moveTo(*shoulder)
+    sleeve.lineTo(*elbow)
+    sleeve.lineTo(*hand)
+    cv.drawPath(sleeve, stroke(P["denim_sh"], 40 * s))
+    cv.drawPath(sleeve, stroke(P["denim"], 34 * s, shader=lin(shoulder, hand, [P["denim_hi"], P["denim"]])))
+    if arms == "umbrella":
+        umbrella_open(cv, (hand[0], hand[1] + 4 * s), s, openk=st.get("open", 1.0), tilt=st.get("tilt", 6),
+                      t=t, size=st.get("usize", 1.0), rain=st.get("urain", 0.0))
+    else:
+        tip = (hand[0] + st.get("tipdx", 30) * s, hand[1] + 430 * s)
+        umbrella_closed(cv, (hand[0], hand[1] + 6 * s), tip, s)
+    cv.drawPath(ellipse(hand[0], hand[1], 14 * s, 16 * s), fill(P["skin"]))
+    cv.drawPath(ellipse(hand[0] - 4 * s, hand[1] + 2 * s, 7 * s, 10 * s), fill(P["skin_sh"], 0.5))
+
+
+# ================================================================= MAYA from behind (Part 3)
+def maya_back(cv, x, y, s, st):
+    """Maya seen from behind: Part 3's flashback never shows her face.
+    st: t, step (walk/run phase or None), run 0..1 (longer stride, knee lift,
+    swinging arms, flying scarf), arms 'down' | 'run' | 'umbrella' (her right
+    arm, screen-right, holds the open umbrella up), open, tilt, wind, wet."""
+    P = dict(MAYA)
+    wet = st.get("wet", 0.0)
+    if wet > 0:
+        for k in ("hair", "hair_hi", "hair_sh"):
+            P[k] = shade(MAYA[k], 1 - 0.35 * wet)
+        for k in ("coat", "coat_sh", "coat_hi", "scarf", "scarf_sh", "scarf_hi"):
+            P[k] = shade(MAYA[k], 1 - 0.22 * wet)
+    t = st.get("t", 0.0)
+    step = st.get("step")
+    run = st.get("run", 0.0)
+    arms = st.get("arms", "down")
+    wind = st.get("wind", 0.0) + 0.9 * run
+    c = (x, y)
+    by = math.sin(2 * math.pi * t / 3.6) * 1.2
+    sw = wobble(t, 0.35, 1.0, 3.0) + wind * 7
+    st = dict(st, pal=P)
+    # the open umbrella first: from behind, her head and shoulders hide its shaft
+    hand = None
+    if arms == "umbrella":
+        hand = _p(c, s, 52, 196 + by)
+        umbrella_open(cv, (hand[0], hand[1] + 4 * s), s, openk=st.get("open", 1.0), tilt=st.get("tilt", -6),
+                      t=t, size=st.get("usize", 1.0), rain=st.get("urain", 0.0))
+    # legs + boots, heels toward us
+    for sd in (-1, 1):
+        lx = sd * 22
+        sway, lift = 0.0, 0.0
+        if step is not None:
+            ph = 2 * math.pi * step + (0 if sd < 0 else math.pi)
+            sway = math.sin(ph) * 22 * (1 + 0.5 * run)
+            lift = max(0.0, math.sin(ph)) * 70 * run
+        cv.drawPath(poly([_p(c, s, lx - 15, 520), _p(c, s, lx + 15, 520), _p(c, s, lx + 12 + sway * 0.5, 760 - lift),
+                          _p(c, s, lx - 12 + sway * 0.5, 760 - lift)]), fill(P["legs"]))
+        cv.drawPath(spline([_p(c, s, lx - 15 + sway * 0.5, 730 - lift), _p(c, s, lx + 15 + sway * 0.5, 730 - lift),
+                            _p(c, s, lx + 16 + sway * 0.5, 806 - lift), _p(c, s, lx - 16 + sway * 0.5, 808 - lift)],
+                           tension=0.3), fill(P["boots"]))
+        cv.drawPath(rrect(*_p(c, s, lx - 14 + sway * 0.5, 794 - lift), 28 * s, 14 * s, 4 * s), fill(shade(P["boots"], 0.7)))
+    # coat from behind: back seam, belt, vent
+    flare = 10 * run * math.sin(2 * math.pi * (step or 0))
+    coat = spline([_p(c, s, x_, y_) for x_, y_ in [(-28, 92 + by), (-84, 118 + by), (-96, 170), (-92, 330),
+                                                    (-102 - flare, 540), (102 - flare, 540), (92, 330), (96, 170),
+                                                    (84, 118 + by), (28, 92 + by)]], tension=0.45)
+    cv.drawPath(coat, fill(P["coat"], shader=lin(_p(c, s, 90, 100), _p(c, s, -90, 540),
+                                                  [P["coat_hi"], P["coat"], P["coat_sh"]], [0, 0.45, 1])))
+    cv.drawLine(*_p(c, s, 0, 130), *_p(c, s, -flare * 0.3, 540), stroke(P["coat_sh"], 1.8 * s))
+    cv.drawPath(rrect(*_p(c, s, -94, 318), 188 * s, 16 * s, 4 * s), fill(P["coat_sh"]))
+    cv.drawPath(poly([_p(c, s, -3, 470), _p(c, s, 3, 470), _p(c, s, 6 - flare * 0.3, 540), _p(c, s, -6 - flare * 0.3, 540)]),
+                fill(shade(P["coat_sh"], 0.8)))
+    # tote bag on her right shoulder (screen-right from behind)
+    cv.drawLine(*_p(c, s, 60, 112), *_p(c, s, 100, 380), stroke(P["tote_sh"], 6 * s))
+    swing = 8 * run * math.sin(2 * math.pi * (step or 0) + 1)
+    cv.drawPath(rrect(*_p(c, s, 72 + swing, 360), 74 * s, 96 * s, 8 * s), fill(P["tote"]))
+    cv.drawPath(rrect(*_p(c, s, 72 + swing, 360), 74 * s, 14 * s, 6 * s), fill(P["tote_sh"]))
+    # arms
+    for sd in (-1, 1):
+        if sd > 0 and arms == "umbrella":
+            continue
+        sh = _p(c, s, sd * 84, 132)
+        if arms == "run" or (step is not None and run > 0.3):
+            a = math.sin(2 * math.pi * (step or 0) + (math.pi if sd < 0 else 0)) * 0.9
+            el = _p(c, s, sd * (100 + 10 * abs(a)), 250 - 40 * a)
+            hd = _p(c, s, sd * (70 + 30 * abs(a)), 330 - 120 * a)
+        else:
+            el = _p(c, s, sd * 104, 270)
+            hd = _p(c, s, sd * 100, 410)
+        arm = skia.Path()
+        arm.moveTo(*sh)
+        arm.lineTo(*el)
+        arm.lineTo(*hd)
+        cv.drawPath(arm, stroke(P["coat_sh"], 36 * s))
+        cv.drawPath(arm, stroke(P["coat"], 30 * s))
+        cv.drawPath(ellipse(hd[0], hd[1] + 12 * s, 12 * s, 15 * s), fill(P["skin_sh"]))
+    # the scarf: wrapped round her neck (shows below her hair) ...
+    wrap = spline([_p(c, s, x_, y_) for x_, y_ in [(-80, 100 + by), (0, 92 + by), (80, 100 + by), (86, 126 + by),
+                                                    (0, 142 + by), (-86, 126 + by)]])
+    cv.drawPath(wrap, fill(P["scarf"], shader=lin(_p(c, s, 0, 92), _p(c, s, 0, 142),
+                                                   [P["scarf_hi"], P["scarf"], P["scarf_sh"]])))
+    cv.save()
+    cv.clipPath(wrap, doAntiAlias=True)
+    for i in range(-16, 17):
+        cv.drawLine(*_p(c, s, i * 5.5, 88), *_p(c, s, i * 5.5 + 3, 146), stroke(P["scarf_sh"], 1.2 * s, a=0.45))
+    cv.restore()
+    # ... her hair over it (long, from behind) ...
+    hb = [(-50, -40), (-66, -5), (-70, 40), (-74 + sw * 0.5, 85), (-80 + sw, 124), (-62 + sw, 136), (-40 + sw * 0.6, 128),
+          (0 + sw * 0.4, 122), (40 + sw * 0.6, 128), (62 + sw, 138), (80 + sw, 122), (74 + sw * 0.5, 82), (70, 38),
+          (66, -5), (50, -42), (0, -84)]
+    hp = spline([_p(c, s, x_, y_) for x_, y_ in hb])
+    cv.drawPath(hp, fill(P["hair"], shader=lin(_p(c, s, 0, -84), _p(c, s, 0, 136), [P["hair_hi"], P["hair"], P["hair_sh"]],
+                                               [0, 0.35, 1])))
+    for i, (x0, x1) in enumerate(((-40, -54), (-14, -22), (12, 14), (38, 52))):
+        sp = skia.Path()
+        sp.moveTo(*_p(c, s, x0 * 0.4, -70))
+        sp.quadTo(*_p(c, s, x0 + 6, 20), *_p(c, s, x1 + sw * 0.6, 118))
+        cv.drawPath(sp, stroke(P["hair_sh"], 1.3 * s, a=0.55))
+    sh = skia.Path()
+    sh.moveTo(*_p(c, s, -40, -54))
+    sh.quadTo(*_p(c, s, 0, -74), *_p(c, s, 38, -56))
+    cv.drawPath(sh, stroke(P["hair_hi"], 5 * s, a=0.45, blur=1.5 * s))
+    # ... and its loose end flying out behind her in the wind
+    fl = wobble(t, 1.6, 2.0, 1.0) * (0.4 + wind)
+    tail = spline([_p(c, s, x_, y_) for x_, y_ in [(-40, 108 + by), (-12, 112 + by), (-30 - 40 * wind + fl * 6, 200),
+                                                    (-60 - 90 * wind + fl * 12, 250 - 40 * wind),
+                                                    (-86 - 90 * wind + fl * 12, 236 - 40 * wind),
+                                                    (-58 - 40 * wind + fl * 6, 190)]])
+    cv.drawPath(tail, fill(P["scarf"], shader=lin(_p(c, s, -20, 110), _p(c, s, -80, 250),
+                                                   [P["scarf_hi"], P["scarf"], P["scarf_sh"]])))
+    for i in range(5):
+        fx, fy = _p(c, s, -66 - 90 * wind + fl * 12 + i * 4.5, 244 - 40 * wind)
+        cv.drawLine(fx, fy, fx - (6 + 10 * wind) * s, fy + 12 * s, stroke(P["scarf_sh"], 1.6 * s))
+    if hand is not None:   # her raised right arm, holding the umbrella
+        sh = _p(c, s, 84, 132)
+        el = _p(c, s, 112, 238)
+        arm = skia.Path()
+        arm.moveTo(*sh)
+        arm.lineTo(*el)
+        arm.lineTo(*hand)
+        cv.drawPath(arm, stroke(P["coat_sh"], 36 * s))
+        cv.drawPath(arm, stroke(P["coat"], 30 * s))
+        cv.drawPath(ellipse(hand[0], hand[1], 13 * s, 15 * s), fill(P["skin_sh"]))
 
 
 # ================================================================= silhouettes

@@ -168,6 +168,8 @@ class Renderer:
             img = CF.render_note(self, st, t)
         elif kind == "cafe":
             img = CF.render_cafe(self, st, t)
+        elif kind == "chalk":
+            img = CF.render_chalk(self, st, t)
         else:
             img = self._render_stop(st, t)
         return self._post(img, st, t)
@@ -231,14 +233,20 @@ class Renderer:
                             cv.translate(fx, fy)
                             cv.rotate(boy["rot"])
                             cv.translate(-fx, -fy)
+                        if boy.get("alpha", 1.0) < 1.0:
+                            cv.saveLayerAlpha(None, int(255 * max(0.0, boy["alpha"])))
                         if who == "maya":
                             C.maya(cv, boy["x"], boy["y"], boy["s"], boy)
+                        elif who == "maya_back":
+                            C.maya_back(cv, boy["x"], boy["y"], boy["s"], boy)
                         elif who == "barista":
                             CF.barista(cv, boy["x"], boy["y"], boy["s"], boy)
                         else:
                             C.boy(cv, boy["x"], boy["y"], boy["s"], boy)
                         for extra in boy.get("extra", []):
                             extra(cv)
+                        if boy.get("alpha", 1.0) < 1.0:
+                            cv.restore()
             if bus:
                 with cam.layer(cv, 0.7):
                     WD.draw_bus(cv, bus["x"], P, t, door=bus.get("door", 0.0), driver_nod=bus.get("nod"))
@@ -336,6 +344,16 @@ class Renderer:
             img = lum * 0.6 + img * 0.4
             img = img * np.array([0.86, 0.98, 1.1], np.float32) * (0.97 + 0.03 * math.sin(t * 37))
             img = 0.06 + img * 0.92
+        elif g == "past":
+            # Part 3's flashback (one year ago): warm, faded film with a soft glow and a
+            # little gate weave, clearly different from the cool "previously" recap
+            lum = img.mean(axis=2, keepdims=True)
+            img = lum * 0.5 + img * 0.5
+            img = img * np.array([0.74, 0.93, 1.13], np.float32) * (0.96 + 0.04 * math.sin(t * 29) * math.sin(t * 7))
+            img = 0.07 + img * 0.9
+            img = img + 0.18 * cv2.GaussianBlur(img, (0, 0), 14)
+            wx, wy = 2.0 * math.sin(t * 13.1), 1.5 * math.sin(t * 9.7 + 1)
+            img = cv2.warpAffine(img, np.float32([[1, 0, wx], [0, 1, wy]]), (W, H), borderMode=cv2.BORDER_REFLECT)
         img = E.bloom(np.clip(img, 0, 1.5), st.get("bloom", 0.6), 0.7)
         lg = st.get("lightning", 0.0)
         if lg > 0:
@@ -353,6 +371,14 @@ class Renderer:
         if bl > 0.5:
             img = cv2.GaussianBlur(img, (0, 0), bl)
         img = img * st.get("darken", 1.0)
+        if g == "past":   # film dust and the odd scratch
+            rng = np.random.default_rng(int(t * 30))
+            for _ in range(rng.integers(2, 6)):
+                x, y = int(rng.uniform(0, W)), int(rng.uniform(0, H))
+                cv2.circle(img, (x, y), int(rng.uniform(1, 3)), (0.92, 0.95, 0.98), -1, cv2.LINE_AA)
+            if rng.random() < 0.25:
+                x = int(rng.uniform(80, W - 80))
+                cv2.line(img, (x, 0), (x + int(rng.uniform(-6, 6)), H), (0.85, 0.88, 0.9), 1, cv2.LINE_AA)
         return img
 
     def _circle(self, img, pos, r, u):

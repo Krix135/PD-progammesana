@@ -1,16 +1,24 @@
-# The Umbrella Girl ☂️: series plan
+# The Umbrella Girl ☂️: series plan (5 parts)
 
-Each part is a ~60 s Short narrated in the first person. Each one has:
+Each part is a Short narrated in the first person, about 60–80 s long (Shorts can now run up to 3 minutes). Each one has:
 
+- **a hook** in the first 2 seconds that works without the earlier parts;
+- **a "PREVIOUSLY ⏪" recap** built from real shots of the earlier parts, for new viewers;
 - **one hidden clue** that rewards a rewatch;
 - **one twist** in the last 15 seconds;
-- **one cliffhanger** on the end card.
+- **one cliffhanger** on the end card (except the finale).
 
-Keep the characters, wardrobe, the navy umbrella with its wooden handle, bus 14, the iron lamp and the café the same in every part. That keeps the series instantly recognisable in the feed.
+Keep the characters, wardrobe, the navy umbrella with its wooden handle and carved "M", bus 14, the iron lamp, Café Lumen and the yellow end card the same in every part. That keeps the series instantly recognisable in the feed.
 
-The narrator changes in Part 3. This gives the series a second "season" without new characters.
+**Voices** (all free except Part 1):
 
-**Voices:** Part 1 is ElevenLabs "Belle B". Part 2 is Kokoro `af_heart` (free, open source, made locally with `tools/tts_kokoro.py`). For his point of view in Part 3, use a Kokoro male voice such as `am_michael` or `am_adam` (set `VOICE` in the script), and keep `af_heart` for Maya's lines.
+| Part | Narrator | Voice |
+|---|---|---|
+| 1 | Maya | ElevenLabs "Belle B" |
+| 2 | Maya | Kokoro `af_heart` (open source, made locally with `tools/tts_kokoro.py`) |
+| 3 | Leo (Maya speaks two lines) | Kokoro `am_fenrir` for Leo, `af_heart` for Maya, chosen per line with `[leo]` / `[maya]` tags (`part3/audio/tts.json`) |
+| 4 | Maya | Kokoro `af_heart` |
+| 5 | both | `af_heart` + `am_fenrir` |
 
 ---
 
@@ -22,46 +30,49 @@ The narrator changes in Part 3. This gives the series a second "season" without 
 
 ## Part 2: "The Note" ✅ (done)
 
-- **Hook (first 2 s):** Her note, *"Who are you?"*, tied to the umbrella handle, then his reply slides in. On-screen text: *"She left him a note… and he wrote back 😳"*.
-- **For new viewers:** A 14-second "PREVIOUSLY ⏪" recap made of real Part 1 shots.
-- **Story:**
-  - She ties a note to the handle, and the next morning he has answered: *"Someone who likes the way you smile at the rain."*
-  - They write all week: *"Why are you always soaked?"* / *"I only have one umbrella."*
-  - His last note says: ***"You still don't remember me… do you?"***
-  - Then come three rainy days with no umbrella, no notes and no him.
-  - On DAY 4 she runs into Café Lumen.
-- **Twist:** The barista turns around. It's **him**, with his hair still wet. He drops the mug.
-- **Hidden clues:**
-  - The café's chalkboard sign is in his handwriting.
-  - The blur that brings the umbrella back wears the café apron.
-  - He watches from the café window on the empty days.
-  - A small **"M" is carved into the umbrella handle**, set up for Part 3.
+- **Story:** She ties a note to the handle (*"Who are you?"*) and he writes back. They write all week, until his last note: ***"You still don't remember me… do you?"*** Three rainy days with no umbrella, no notes and no him. On DAY 4 she runs into Café Lumen.
+- **Twist:** The barista turns around. It's **him**, hair still wet. He drops the mug.
+- **Hidden clues:** the café's chalkboard sign is in his handwriting; the blur that brings the umbrella back wears the café apron; he watches from the café window; a small **"M" is carved into the umbrella handle**.
 - **Cliffhanger:** *"Why would she remember him? 🤔 · PART 3"*
-- **Pinned comment:** "Pause on the café's chalkboard sign… whose handwriting is that? 👀☂️ (and did anyone notice the little 'M' on the umbrella?)"
 
-## Part 3: "Why He Never Had an Umbrella" (his point of view)
+## Part 3: "It Was Never My Umbrella" ✅ (done, his side, 78 s)
 
-- **Hook:** Pick up the second the mug smashes. His point of view now, as he stands frozen behind the counter: *"She thinks I started this. She has no idea."*
+- **Hook:** The mug from Part 2 falls in slow motion and smashes. *"She thinks I started this… She has no idea."* On screen: *"He wasn't giving her an umbrella… he was giving it BACK 😳"*.
 - **Story:**
-  - Rewind one year. On a stormy evening a soaked teenage boy (him) waits at bus 14. Nobody stops.
-  - A girl in a mustard scarf (Maya, a year younger) hands him her own umbrella and runs off into the rain laughing.
-  - He has carried it ever since. **It's the same navy umbrella.**
-  - He took the café job across the street just to see her again. Every rainy morning he leaves her umbrella back at her stop.
-- **Twist:** *"It was never my umbrella. I was just giving hers back."*
-- **Hidden clue:** In the flashback the girl is seen only from behind, but her **mustard-yellow scarf** gives her away. Part 1 viewers recognise Maya before he says it. The **"M" carved on the handle** (in every note close-up of Part 2) is hers: M for Maya. The menu's "– L" pays off when he finally says his name.
-- **Cliffhanger:** Maya finds the old bus-14 ticket he kept, dated a year ago. *"She remembered. PART 4"*
+  - One year ago, on the worst night of his life, he arrives in a new city. He is soaked, and bus 14 drives past and drenches him.
+  - A girl in a yellow scarf holds her umbrella over him, pushes it into his hands and runs off "laughing" into the rain. He never sees her face; he only has the scarf and the **"M"** carved in the handle.
+  - He comes back to that stop every day, but she never does. He takes the job at the café across the street, chalks the sign and waits.
+  - Months later it rains, and there she is in the yellow scarf. She doesn't remember him, so every time it rains he gives the umbrella back.
+- **Twist:** *"It was never my umbrella. It was always hers."* Maya: *"That night in the storm… that was you?"* *"Hi. I'm Leo."*
+- **Hidden clues:**
+  - The flashback girl has Maya's tote bag and boots.
+  - The ticket is already in his apron pocket in the café shots, before it is shown.
+  - It says SEAT 14.
+  - The "– L" he chalks is the one on Part 2's menu.
+- **Cliffhanger:** A one-way train ticket in his apron: **FRI 07:40, NO RETURN**. *"What I didn't tell her… is that on Friday, I'm leaving. For good."* End card: *"Will she let him go? 💔 · PART 4"*
 
-## Part 4: "The Last Rain" (finale)
+## Part 4: "Why She Forgot" (her side)
 
-- **Hook:** The forecast says the last rain of the autumn.
+- **Hook:** *"He said I ran off laughing… I wasn't laughing."* On screen: *"She didn't forget him… she never saw him 💔"*.
+- **Previously (≈12 s):** the umbrella on the bench, the note, *"was him"*, the storm flashback from Part 3, and the ticket with FRI 07:40.
 - **Story:**
-  - Maya arrives at the stop with **two** umbrellas. He isn't across the street, and he isn't in the café.
-  - The bus comes, and she lets it leave without her.
-  - She waits in the rain, soaked for the first time, holding both umbrellas closed.
-  - Footsteps behind her. He opens one umbrella over both of them.
-- **Final line:** *"Every time it rained, someone left me an umbrella. This time I stayed to find out who."*
-- **Hidden clue:** The bus that leaves without her is the 14 with the destination sign "NOT IN SERVICE". It was never going to take her away this time.
-- **Ending:** They walk off together, sharing one umbrella. End card: *"The Umbrella Girl. The end? ☂️ Comment 'PART 5' if you want their first date."*
+  - The same storm night a year ago, from her side. She had just come from the station, where the last person she loved got on a train and never came back. She was crying, and she wanted the rain to hide it. So she gave her umbrella to the first soaked stranger she saw and ran. She never looked at his face either. That is why she couldn't remember him.
+  - Back to now. She has three days until Friday 07:40 and she is scared of that station. The days count down: WED and THU. She ties one last note to the umbrella, *"Don't get on that train."*, but the umbrella is still on the bench in the morning and the note is unread. The café says he has already finished his last shift.
+- **Twist:** Friday, 07:38. She runs into the station in the rain. She looks for SEAT 14 through the windows; the doors close.
+- **Hidden clue:** In Part 3's flashback she comes from the direction of the station; Part 4 shows the platform she had just left. Her tote bag holds the old platform ticket from that night.
+- **Cliffhanger:** The train pulls out and SEAT 14 goes past… empty? End card: *"Did he get on? 😭 · FINAL PART"*
+
+## Part 5: "The Last Rain" (finale, both voices)
+
+- **Hook:** *"Platform 3 was empty. So I went back to the only place I knew."*
+- **Previously (≈10 s):** the umbrella on the bench, *"It was always hers"*, the train leaving.
+- **Story:**
+  - Maya goes back to the bus stop in the last rain of the autumn, with **two** umbrellas: the navy one with the "M" and a new one.
+  - Bus 14 comes and she lets it leave without her. She waits in the rain, soaked for the first time, holding both umbrellas closed.
+  - Footsteps behind her, and he opens one umbrella over both of them. He never got on the train. In Leo's voice: *"I came back to that stop every day for a year. I wasn't going to stop now."*
+- **Hidden clue:** The bus that leaves without her shows "NOT IN SERVICE". It was never going to take her away this time. The new umbrella is yellow, like her scarf.
+- **Final line:** *"Every time it rained, someone left me an umbrella. This time, I stayed to find out who."*
+- **Ending:** They walk off together under one umbrella and leave the other one on the bench for someone else. End card: *"The Umbrella Girl · THE END ☂️ · Comment ☂️ if you watched all 5"*.
 
 ---
 

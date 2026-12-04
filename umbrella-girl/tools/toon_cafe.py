@@ -322,6 +322,7 @@ def splashes(cv, t, rain, x0, x1, y0, y1, seed=0, n=20, size=1.0, col="#dbe8ff")
 
 
 NOTE_PAL = {
+    "cafe": dict(amb=(1.0, 0.9, 0.78), key="#ffcf8a", key_k=0.45, wood="#6a4128", sheen="#ffd9a0"),
     "night": dict(amb=(0.72, 0.74, 0.92), key="#ffd9a0", key_k=0.42, wood="#4e3322", sheen="#ffcf8a"),
     "morning": dict(amb=(0.88, 0.92, 1.0), key="#fff1dc", key_k=0.2, wood="#5d3f2a", sheen="#dfe8ff"),
     "dim": dict(amb=(0.55, 0.58, 0.75), key="#9fb6ff", key_k=0.15, wood="#46302a", sheen="#9fb6ff"),
@@ -343,10 +344,13 @@ def render_note(R, st, t):
         with lit(cv, L["amb"], L["key"], L["key_k"], cam.to_screen(1.0, 300, 200), 1600 * cam.zoom):
             wood_planks(cv, L, t, rain)
             splashes(cv, t, rain, -200, 1300, -300, 2300, seed=3, n=26)
-            hx, hy, hl, ha = st.get("handle", (250, 400, 520, 28))
-            carved_handle(cv, hx, hy, hl, ha, L, carve=st.get("carve", True))
+            for extra in st.get("under", []):   # things lying under the umbrella (e.g. a ticket)
+                extra(cv)
+            hx, hy, hl, ha = st.get("handle", (250, 400, 520, 28)) or (0, 0, 0, 0)
+            if hl:
+                carved_handle(cv, hx, hy, hl, ha, L, carve=st.get("carve", True))
             # folded canopy continuing off-frame
-            with Xf(cv, hx, hy, rot=ha):
+            with Xf(cv, hx, hy, rot=ha) if hl else Layer(cv, alpha=0.0):
                 fold = skia.Path()
                 fold.moveTo(hl * 1.5, 0)
                 fold.cubicTo(hl * 2.0, -hl * 0.22, hl * 3.4, -hl * 0.3, hl * 4.6, -hl * 0.05)
@@ -357,7 +361,7 @@ def render_note(R, st, t):
                 for kk in (-0.12, 0.05, 0.18):
                     cv.drawLine(hl * 1.7, kk * hl, hl * 4.5, kk * hl * 0.4, stroke("#141f3d", 3, a=0.8))
             notes = [note(cv, dict(nn), t) for nn in st.get("notes", [])]
-            if st.get("string", True) and notes and notes[-1] is not None and "_hole" in notes[-1]:
+            if hl and st.get("string", True) and notes and notes[-1] is not None and "_hole" in notes[-1]:
                 nn = notes[-1]
                 hx2, hy2 = nn["_hole"]
                 ang = math.radians(nn.get("rot", -3))
@@ -640,14 +644,14 @@ def barista(cv, x, y, s, st):
                 fill(P["hood_sh"]))
     for sd in (-1, 1):   # hoodie drawstrings
         cv.drawLine(*p(sd * 12, 104 + breathe), *p(sd * 14, 150), stroke("#d8d8d8", 2.2 * s, a=0.8))
-    C._apron(cv, c, s, breathe, bottom=520)
+    C._apron(cv, c, s, breathe, bottom=520, ticket=st.get("ticket", 0.0))
     hands = st.get("hands", "mug")
     k = st.get("hands_k", 0.0)   # 0 = holding, 1 = hands thrown open
     mx, my = st.get("mug_at", (0, 300))
     for sd in (-1, 1):
         sh = p(sd * 98, 150)
         el = p(sd * 124, 322)
-        hx = lerp(sd * 40, sd * 96, k) + (mx if hands == "mug" else 0)
+        hx = lerp(sd * 40, sd * 96, k) + (mx if hands in ("mug", "umbrella") else 0)
         hy = lerp(my + 10, my - 30, k)
         hd = p(hx, hy)
         arm = skia.Path()
@@ -664,8 +668,14 @@ def barista(cv, x, y, s, st):
         cv.drawPath(fa, stroke(P["skin"], 24 * s))
     if hands == "mug" and st.get("mug", True):
         mug(cv, *p(mx, my), s * 1.1, rot=st.get("mug_rot", 0.0), t=t, steam=st.get("steam", 1.0))
+    if hands == "umbrella":   # Part 3: her umbrella, closed, held out across his hands
+        ua = st.get("umb_ang", -12)
+        L = 520 * s
+        hx0, hy0 = p(-40 + mx, my + 10)
+        C.umbrella_closed(cv, (hx0 - 40 * s, hy0 + 4 * s), (hx0 - 40 * s + L * math.cos(math.radians(ua)),
+                                                           hy0 + 4 * s + L * math.sin(math.radians(ua))), s * 1.1)
     for sd in (-1, 1):   # hands / fingers over the mug
-        hx = lerp(sd * 40, sd * 96, k) + (mx if hands == "mug" else 0)
+        hx = lerp(sd * 40, sd * 96, k) + (mx if hands in ("mug", "umbrella") else 0)
         hy = lerp(my + 10, my - 30, k)
         cv.drawPath(ellipse(*p(hx, hy), 17 * s, 20 * s), fill(P["skin"]))
         for f in range(3):
@@ -737,3 +747,139 @@ def render_cafe(R, st, t):
         if al is not None:
             img = E.shade_rain(img, al, st["rain_front"])
     return img
+
+
+# ================================================================= Part 3 props
+def train_ticket(cv, x, y, w=560, rot=-8, t=0.0, day="FRI", time="07:40", alpha=1.0):
+    """A one-way train ticket (generic, made-up line), centre (x, y)."""
+    h = w * 0.46
+    ink, red = "#2b2b2e", "#b3262e"
+    with Layer(cv, alpha=alpha):
+        with Xf(cv, x, y, rot=rot):
+            cv.drawPath(rrect(-w / 2 + 10, -h / 2 + 16, w, h, 10), fill("#000", 0.45, blur=14))
+            body = rrect(-w / 2, -h / 2, w, h, 10)
+            cv.drawPath(body, fill("#efe6cf", shader=lin((-w / 2, -h / 2), (w / 2, h / 2),
+                                                         ["#f6efdc", "#efe6cf", "#ddd2b6"], [0, 0.6, 1])))
+            cv.save()
+            cv.clipPath(body, doAntiAlias=True)
+            cv.drawRect(skia.Rect.MakeLTRB(-w / 2, -h / 2, w / 2, -h / 2 + h * 0.2), fill(red))
+            for i in range(60):   # paper fibres
+                cv.drawCircle(-w / 2 + w * hash01(i, 81), -h / 2 + h * hash01(i, 82), 1.2, fill("#c8bc9e", 0.6))
+            cv.restore()
+            f = lambda sz, b=True: skia.Font(skia.Typeface("DejaVu Sans", skia.FontStyle.Bold() if b else  # noqa
+                                                           skia.FontStyle.Normal()), sz)
+            u = w / 560
+            cv.drawString("CITY RAIL", -w / 2 + 26 * u, -h / 2 + 38 * u, f(30 * u), fill("#f6efdc"))
+            cv.drawString("TICKET", w / 2 - 140 * u, -h / 2 + 38 * u, f(26 * u, False), fill("#f6efdc"))
+            cv.drawString("ONE WAY", -w / 2 + 26 * u, -h / 2 + 112 * u, f(58 * u), fill(ink))
+            cv.drawString(f"{day}  {time}", -w / 2 + 26 * u, -h / 2 + 168 * u, f(40 * u), fill(red))
+            cv.drawString("PLATFORM 3  ·  SEAT 14", -w / 2 + 26 * u, -h / 2 + 206 * u, f(22 * u, False), fill(ink))
+            cv.drawString("NO RETURN", -w / 2 + 26 * u, -h / 2 + 238 * u, f(20 * u), fill(ink, 0.8))
+            for i in range(26):   # barcode
+                bw = (2 + 4 * hash01(i, 91)) * u
+                cv.drawRect(skia.Rect.MakeXYWH(w / 2 - 170 * u + i * 6 * u, -h / 2 + 140 * u, bw, 90 * u), fill(ink))
+            for i in range(9):   # perforated stub edge
+                cv.drawCircle(w / 2 - 190 * u, -h / 2 + 70 * u + i * 20 * u, 4 * u, fill("#000", 0.25))
+
+
+def chalk_text(cv, lines, x, y, size, progress, seed=0, align="center", line_h=None):
+    """Chalk handwriting: grainy, a little smudged, written on with `progress`."""
+    pen = None
+    for dx, dy, a, bleed in ((0, 0, 0.14, 1.2), (1.2, -0.8, 0.62, 0.0), (-0.8, 0.9, 0.5, 0.0)):
+        with Xf(cv, dx, dy):
+            pen = handwriting(cv, lines, x, y, HIS, size, "#f4f1e8", progress, line_h, seed=seed, align=align,
+                              alpha=a, bleed=bleed)
+    return pen
+
+
+def render_chalk(R, st, t):
+    """Close-up of the cafe's A-frame chalkboard being written (his hand + chalk).
+    st: cam, progress (characters), doodle 0..1, sig 0..1, light ('day'|'rainday')."""
+    from toon import dof
+    cam = st["cam"]
+    s = new_surface()
+    cv = s.getCanvas()
+    cv.clear(rgb("#000"))
+    with cam.layer(cv, 1.0):
+        # out-of-focus street behind the board
+        cv.drawRect(skia.Rect.MakeLTRB(-800, -800, 1900, 2800), fill("#000", shader=lin((0, -200), (0, 2200),
+                    ["#8aa0b8", "#5a5048", "#3a3a40"], [0, 0.5, 1])))
+        for i in range(12):
+            cv.drawCircle(-300 + 1700 * hash01(i, 5), -200 + 600 * hash01(i, 6), 60 + 80 * hash01(i, 7),
+                          fill("#ffd9a0" if i % 3 else "#cfe0ff", 0.25, blur=30))
+        # the board in its wooden frame
+        frame = rrect(-60, 120, 1200, 1900, 18)
+        cv.drawPath(frame, fill("#6b4a30", shader=lin((0, 120), (0, 2020), ["#8a6242", "#6b4a30", "#4a321f"])))
+        board = rrect(10, 190, 1060, 1760, 8)
+        cv.drawPath(board, fill("#1d2420"))
+        cv.save()
+        cv.clipPath(board, doAntiAlias=True)
+        for i in range(40):   # old chalk smudges
+            cv.drawPath(ellipse(20 + 1040 * hash01(i, 11), 200 + 1740 * hash01(i, 12), 120, 30),
+                        fill("#ffffff", 0.03, blur=20))
+        lines = ["Rainy-day", "cocoa"]
+        pen = chalk_text(cv, lines, 540, 560, 230, st.get("progress", 1e9), seed=5, line_h=250)
+        u = st.get("doodle", 0.0)
+        if u > 0:
+            with Layer(cv, alpha=u):
+                umbrella_doodle(cv, 380, 1010, 110 * min(1.0, 0.4 + u), "#f4f1e8", a=0.85, w=9)
+        v = st.get("sig", 0.0)
+        if v > 0:
+            pen = chalk_text(cv, ["- L"], 640, 1110, 170, v * 4, seed=6, align="left")
+            if v > 0.8:
+                heart(cv, 880, 1160, 40, "#ff9a9a", a=(v - 0.8) / 0.2 * 0.9, w=6)
+        cv.restore()
+        # his hand with the chalk, following the writing (right hand, arm off-frame bottom-right)
+        hx, hy = st.get("hand_at") or (pen if pen else (700, 900))
+        if st.get("hand", True):
+            sk, sks = C.BOY["skin"], C.BOY["skin_sh"]
+            with Xf(cv, hx + 6, hy + 10, rot=-32 + 4 * math.sin(t * 9)):
+                arm = skia.Path()
+                arm.moveTo(30, 150)
+                arm.lineTo(90, 760)
+                cv.drawPath(arm, stroke(sks, 120))
+                cv.drawPath(arm, stroke(sk, 106, shader=lin((30, 150), (90, 760), [sk, sks])))
+                sl = skia.Path()
+                sl.moveTo(80, 560)
+                sl.lineTo(150, 1300)
+                cv.drawPath(sl, stroke(C.BOY["hood_sh"], 170))
+                cv.drawPath(sl, stroke(C.BOY["hood"], 154))
+                cv.drawPath(ellipse(28, 128, 70, 62), fill(sk))                   # back of the hand
+                cv.drawPath(ellipse(52, 150, 40, 40), fill(sks, 0.5, blur=10))
+                cv.drawPath(rrect(-9, -6, 18, 78, 6), fill("#f4f1e8"))              # chalk
+                cv.drawPath(rrect(-9, -6, 18, 14, 6), fill("#ffffff", 0.9))
+                for i, (fx, fy, rx, ry) in enumerate(((-18, 70, 22, 26), (6, 64, 24, 24), (30, 74, 22, 24),
+                                                       (50, 92, 18, 22))):
+                    cv.drawPath(ellipse(fx, fy, rx, ry), fill(sk))
+                    cv.drawPath(ellipse(fx + 4, fy + 8, rx * 0.7, ry * 0.5), fill(sks, 0.35))
+                cv.drawPath(ellipse(-34, 112, 20, 34), fill(sk))                  # thumb
+                cv.drawPath(ellipse(-30, 120, 12, 22), fill(sks, 0.35))
+    img = to_bgr_float(s)
+    img = dof(img, st.get("blur", 0.0)) if st.get("blur", 0) > 0.6 else img
+    if st.get("rain", 0) > 0.02:
+        al = R.rain(st.get("seed", 61)).alpha(t, st["rain"])
+        if al is not None:
+            import engine as E
+            img = E.shade_rain(img, cv2.GaussianBlur(al, (0, 0), 2.5), st["rain"])
+    return img
+
+
+def held_umbrella(cv, hand, s, tilt=-20.0, t=0.0, rain=1.0, openk=1.0, scarf=True):
+    """Someone off-frame (left) holds the open navy umbrella out over him:
+    her coat sleeve, her hand, the end of a yellow scarf blowing into frame."""
+    P = C.MAYA
+    hx, hy = hand
+    C.umbrella_open(cv, (hx, hy + 4 * s), s, openk=openk, tilt=tilt, t=t, rain=rain)
+    sl = skia.Path()
+    sl.moveTo(hx - 420 * s, hy + 260 * s)
+    sl.quadTo(hx - 200 * s, hy + 120 * s, hx, hy)
+    cv.drawPath(sl, stroke(P["coat_sh"], 40 * s))
+    cv.drawPath(sl, stroke(P["coat"], 34 * s, shader=lin((hx - 400 * s, hy), (hx, hy), [P["coat_sh"], P["coat"]])))
+    cv.drawPath(ellipse(hx, hy, 14 * s, 16 * s), fill(P["skin"]))
+    if scarf:
+        sw = wobble(t, 1.4, 3.0, 1.0)
+        tail = spline([(hx - 470 * s, hy + 330 * s), (hx - 300 * s, hy + 300 * s + sw * 8 * s),
+                       (hx - 230 * s, hy + 360 * s + sw * 14 * s), (hx - 300 * s, hy + 400 * s),
+                       (hx - 470 * s, hy + 400 * s)])
+        cv.drawPath(tail, fill(P["scarf"], shader=lin((hx - 470 * s, 0), (hx - 230 * s, 0),
+                                                       [P["scarf_sh"], P["scarf"], P["scarf_hi"]])))

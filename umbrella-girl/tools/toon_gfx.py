@@ -212,7 +212,11 @@ def to_bgr_float(surface):
 
 
 def to_bgra_float(surface):
-    arr = surface.makeImageSnapshot().toarray(colorType=skia.kBGRA_8888_ColorType)
+    """skia surface -> float32 BGRA in [0,1], premultiplied (what over_premul expects).
+    toarray() defaults to unpremultiplied pixels; Parts 1-2 were rendered with that,
+    which blew faint light-coloured soft edges up to full brightness."""
+    arr = surface.makeImageSnapshot().toarray(colorType=skia.kBGRA_8888_ColorType,
+                                              alphaType=skia.kPremul_AlphaType)
     return arr.astype(np.float32) / 255.0
 
 

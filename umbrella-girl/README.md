@@ -4,7 +4,9 @@
   - Script, shot list, upload text: `part1/script.md`
 - **Part 2, "The Note":** `part2/UmbrellaGirl_Part2.mp4` (1080×1920, 30 fps, 60 s, ready to upload)
   - Script, shot list, hidden clues, upload text: `part2/script.md`
-- **Plan for Parts 3–4:** `SERIES.md`
+- **Part 3, "It Was Never My Umbrella" (his side):** `part3/UmbrellaGirl_Part3.mp4` (1080×1920, 30 fps, 77.7 s, ready to upload)
+  - Script, shot list, hidden clues, upload text: `part3/script.md`
+- **Plan for Parts 4–5 (the series ends with Part 5):** `SERIES.md`
 
 ## How Part 1 was made
 
@@ -111,16 +113,59 @@ ffmpeg -i part2/out/toon_noaudio.mp4 -i part2/audio/mix_part2.wav -map 0:v -map 
     -movflags +faststart part2/UmbrellaGirl_Part2.mp4
 ```
 
-## Making Part 3 (and later parts)
+## How Part 3 was made
 
-1. **Script.** Write it from `SERIES.md`: about 150 words of voiceover, which is roughly 55 s.
-2. **Voiceover.** Part 2 uses Kokoro `af_heart` (free, local), so Part 3 should use it too: `python3 tools/tts_kokoro.py MODEL_DIR partN/audio/voiceover_script.txt partN/audio`. Tune the pauses in its `OVERRIDE` table.
+Part 3 reuses everything above and adds:
+
+| Step | Tool |
+|---|---|
+| Characters: Maya seen from behind (walking, running, holding her umbrella, scarf flying); the boy holding an open umbrella or a closed one like a cane; a train ticket in his apron pocket | `tools/toon_chars.py`, `tools/toon_cafe.py` |
+| Sets and props: the chalkboard he writes, an umbrella held over him from off-screen, the one-way train ticket, bus 14's splash | `tools/toon_cafe.py`, `part3/toon_edit.py` |
+| The "past" look for the 1-year-ago flashback: warm faded film, glow, gate weave, dust and scratches | `tools/toon.py` (`grade="past"`) |
+| Shot list: 42 shots, with a slow-motion hook, a recap made of real Part 1 and Part 2 shots, the flashback, the twist and the ticket | `part3/toon_edit.py` |
+| Voiceover in two voices: Kokoro `am_fenrir` (Leo) and `af_heart` (Maya), switched per line with `[leo]` / `[maya]` tags; speeds and pauses in `part3/audio/tts.json` | `tools/tts_kokoro.py` → `part3/audio/voiceover.wav`, `…_words.json` |
+| Music on the word cues | `tools/compose_part3.py` |
+| Sound effects: splash, footsteps in puddles, chalk, tape rewind, film projector, umbrella opening, rain on nylon | `tools/make_sfx_p3.py` |
+| Mix: rain follows each shot; the umbrella patter and the projector are automated from the edit; ducking; −14 LUFS | `tools/mix_part3.py` |
+
+**Renderer fix in Part 3.** `toon_gfx.to_bgra_float` now reads premultiplied pixels. Before, faint light-coloured soft edges were blown up to full brightness (a thin glow around blurred shapes). Parts 1 and 2 were rendered before the fix; re-rendering them now gives almost the same picture without those halos.
+
+### Build Part 3
+
+Run these from `umbrella-girl/`.
+
+```bash
+export PYTHONPATH=tools
+# voiceover (only to re-record; reads part3/audio/tts.json)
+python3 tools/tts_kokoro.py MODEL_DIR part3/audio/voiceover_script.txt part3/audio
+# music
+python3 tools/compose_part3.py part3/toon_edit.py part3/audio/score_part3.mid
+fluidsynth -ni -q -g 0.7 -r 44100 -F part3/audio/score_part3_dry.wav \
+    /usr/share/sounds/sf2/FluidR3_GM.sf2 part3/audio/score_part3.mid
+ffmpeg -y -i part3/audio/score_part3_dry.wav -i part1/audio/ir_hall.wav -filter_complex \
+ "[0:a]aformat=sample_fmts=fltp:channel_layouts=stereo[d];[d]asplit[a][b];[b][1:a]afir=dry=10:wet=10[w];[a][w]amix=inputs=2:weights='1 0.55':normalize=0,highpass=f=50,lowpass=f=12000,atrim=0:80[o]" \
+ -map "[o]" -ar 44100 part3/audio/score_part3.wav
+# sound effects + mix
+python3 tools/make_sfx_p3.py part3/audio
+python3 tools/mix_part3.py part3/toon_edit.py part3/audio/mix_part3.wav
+# picture
+python3 tools/toon.py sheet part3/toon_edit.py /tmp/sheet.jpg 1 17 23 31 60 71   # check frames
+python3 tools/toon.py video part3/toon_edit.py part3/out/toon_noaudio.mp4       # ~15 min on 4 cores
+ffmpeg -i part3/out/toon_noaudio.mp4 -i part3/audio/mix_part3.wav -map 0:v -map 1:a -c:v libx264 \
+    -preset slow -b:v 8M -maxrate 12M -bufsize 16M -pix_fmt yuv420p -c:a aac -b:a 192k -shortest \
+    -movflags +faststart part3/UmbrellaGirl_Part3.mp4
+```
+
+## Making Parts 4 and 5
+
+1. **Script.** Write it from `SERIES.md`. Part 3 showed that 70–80 s works when the story needs it: about 200 words, plus a ~10 s "PREVIOUSLY" recap for new viewers.
+2. **Voiceover.** Put a `tts.json` next to `partN/audio/voiceover_script.txt` (copy `part3/audio/tts.json`). Tag lines with `[maya]` / `[leo]` to switch voices, and tune speeds and pauses per sentence under `"override"`. Then run `python3 tools/tts_kokoro.py MODEL_DIR partN/audio/voiceover_script.txt partN/audio`.
    - ElevenLabs "Belle B" (Part 1's voice) also works when there are enough credits; ask for word timestamps and save them as `partN/audio/voiceover_words.json` in the same `[word, start, end]` format.
-   - If you want no AI anywhere, record your own voice instead and get the word timings with any forced-aligner (for example `whisperx`).
-3. **New sets and props.** Café Lumen's interior, the note close-ups and the barista already exist in `tools/toon_cafe.py`. Add new places as `draw_*` / `render_*` functions there or in `tools/toon_world.py`; the characters in `tools/toon_chars.py` are reused as they are.
-4. **Edit.** Copy `part2/toon_edit.py` to `partN/toon_edit.py` (it cues every cut to words with `at("phrase")`, and can reuse Part 1 and 2 shots for a recap). Each shot is a small function `fn(u, t)` that returns:
+   - If you want no AI anywhere, record your own voice instead and get the word timings with any forced aligner (for example `whisperx`).
+3. **New sets and props.** Add new places (Part 4's train station and platform, for example) as `draw_*` / `render_*` functions in `tools/toon_cafe.py` or `tools/toon_world.py`. The characters in `tools/toon_chars.py`, including Maya's back view and the umbrella poses, are reused as they are.
+4. **Edit.** Copy `part3/toon_edit.py` to `partN/toon_edit.py`. It cues every cut to words with `at("phrase")`, and replays shots from earlier parts for the recap (`replay(...)` loads Part 1, 2 and 3 edits). Each shot is a small function `fn(u, t)` that returns:
    - the camera `(x, y, zoom)`;
-   - time of day, rain and focus;
-   - the characters' positions and poses (`turn`, `look`, `smile`, `blink`, `arms`, `step`…).
-5. **Music.** Copy `tools/compose_part2.py`, change the chords and melody, and put the swell where the twist lands.
-6. **Mix and render** with the commands above.
+   - time of day, rain, focus and grade (`"memory"` for recaps, `"past"` for flashbacks);
+   - the characters' positions and poses (`turn`, `look`, `smile`, `blink`, `arms`, `step`, `run`…).
+5. **Music, effects and mix.** Copy `tools/compose_part3.py`, `tools/make_sfx_p3.py` and `tools/mix_part3.py`, change the chords and cues, and put the swell where the twist lands.
+6. **Render** with the commands above.

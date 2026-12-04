@@ -13,6 +13,13 @@ Model files (not in the repo, ~350 MB):
 
 usage: python3 tools/tts_kokoro.py MODEL_DIR part2/audio/voiceover_script.txt part2/audio
   -> voiceover.wav (44.1 kHz) + voiceover_words.json ([word, start, end])
+
+Per-part settings: if a `tts.json` sits next to the script it overrides the
+defaults below: {"voices": {"leo": "am_fenrir", "maya": "af_heart"},
+"default": "leo", "speed": 0.95, "speeds": {"maya": 0.88}, "lead_in": 0.3,
+"pause": {...}, "override": {sentence: {speed, pause}}} (see part3/audio/tts.json).
+A speaker tag such as [maya] in the script switches the voice from there on;
+any other [tag] is a delivery note and is not spoken.
 """
 import json
 import os
@@ -43,13 +50,18 @@ OVERRIDE = {
 }
 
 
-def sentences(text):
-    """split the script into spoken sentences (keeping the end punctuation)"""
+def sentences(text, speakers=(), default=None):
+    """split the script into spoken sentences (keeping the end punctuation);
+    returns [(sentence, speaker)]"""
     out = []
+    who = default
     for line in text.strip().splitlines():
+        for tag in re.findall(r"\[([^\]]*)\]", line):
+            if tag.strip().lower() in speakers:
+                who = tag.strip().lower()
         line = re.sub(r"\[[^\]]*\]", "", line).replace('"', "").strip()
         parts = re.findall(r".+?(?:\.\.\.|[.?!:](?=\s|$)|$)", line)
-        out += [p.strip() for p in parts if p.strip()]
+        out += [(p.strip(), who) for p in parts if p.strip()]
     return out
 
 
@@ -110,12 +122,20 @@ def main(model_dir, script_path, out_dir):
     from kokoro_onnx import Kokoro
     k = Kokoro(os.path.join(model_dir, "kokoro-v1.0.onnx"), os.path.join(model_dir, "voices-v1.0.bin"))
     text = open(script_path).read()
-    t = 0.25
+    cfg_path = os.path.join(os.path.dirname(os.path.abspath(script_path)), "tts.json")
+    cfg = json.load(open(cfg_path)) if os.path.exists(cfg_path) else {}
+    voices = cfg.get("voices", {})
+    speed0 = cfg.get("speed", SPEED)
+    pause_tab = dict(PAUSE, **cfg.get("pause", {}))
+    overrides = cfg.get("override", OVERRIDE)
+    t = cfg.get("lead_in", 0.25)
     sr = 24000
     pieces, words_out = [], []
-    for s in sentences(text):
-        o = OVERRIDE.get(s, {})
-        x, sr = k.create(s, voice=VOICE, speed=o.get("speed", SPEED), lang="en-us", trim=False)
+    for s, who in sentences(text, voices, cfg.get("default")):
+        o = overrides.get(s, {})
+        voice = voices.get(who, VOICE)
+        sp = o.get("speed", cfg.get("speeds", {}).get(who, speed0))
+        x, sr = k.create(s, voice=voice, speed=sp, lang="en-us", trim=False)
         x = trim(x.astype(np.float32), sr)
         dur = len(x) / sr
         words = s.split()
@@ -124,9 +144,9 @@ def main(model_dir, script_path, out_dir):
         for w, (a, b) in zip(words, word_times(words, phon, segs, dur)):
             words_out.append([w, round(t + a, 3), round(t + b, 3)])
         pieces.append((t, x))
-        end = next((p for p in PAUSE if s.endswith(p)), ".")
-        t += dur + o.get("pause", PAUSE[end])
-        print(f"{t:6.2f}  {s}")
+        end = next((p for p in pause_tab if s.endswith(p)), ".")
+        t += dur + o.get("pause", pause_tab[end])
+        print(f"{t:6.2f}  {who or '':5s} {s}")
     total = int((t + 0.3) * sr)
     out = np.zeros(total, np.float32)
     for t0, x in pieces:
