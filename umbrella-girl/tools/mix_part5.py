@@ -58,7 +58,7 @@ def main(edit_path, out_path):
     dad = decode(os.path.join(A4, "voiceover.wav"),
                  "atrim=26.22:28.45,asetpts=PTS-STARTPTS,highpass=f=85,"
                  "acompressor=threshold=-24dB:ratio=3:attack=8:release=180:makeup=3dB," + MEMORY)
-    place(vox, dad, c["dad"], -3.5, fade_out=0.6)
+    place(vox, dad, c["dad"], 1.5, fade_out=0.6)
     ve = follower(vox.mean(axis=1))
 
     # ---- per-shot automation sampled from the edit
