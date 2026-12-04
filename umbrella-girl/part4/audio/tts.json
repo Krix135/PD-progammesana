@@ -1,0 +1,149 @@
+{
+  "voices": {
+    "maya": "af_heart",
+    "dad": "bm_george"
+  },
+  "default": "maya",
+  "speed": 0.97,
+  "speeds": {
+    "dad": 0.92
+  },
+  "lead_in": 0.3,
+  "pause": {
+    "...": 0.42,
+    "?": 0.45,
+    ".": 0.3,
+    ":": 0.18
+  },
+  "override": {
+    "He said I ran off laughing...": {
+      "speed": 0.95,
+      "pause": 0.44
+    },
+    "I wasn't laughing.": {
+      "speed": 0.9,
+      "pause": 1.0
+    },
+    "It was me.": {
+      "speed": 0.93,
+      "pause": 0.4
+    },
+    "For good.": {
+      "speed": 0.93,
+      "pause": 0.48
+    },
+    "But that's his side.": {
+      "pause": 0.24
+    },
+    "This is mine.": {
+      "speed": 0.93,
+      "pause": 0.48
+    },
+    "My dad was getting on the nine-forty train.": {
+      "pause": 0.4
+    },
+    "Keep it dry for me, kiddo.": {
+      "speed": 0.93,
+      "pause": 0.24
+    },
+    "I'll be back for your birthday.": {
+      "speed": 0.93,
+      "pause": 0.44
+    },
+    "He'd carved an M in the handle, so I'd never lose it.": {
+      "pause": 0.4
+    },
+    "He never came back.": {
+      "speed": 0.9,
+      "pause": 0.6
+    },
+    "There was a boy there.": {
+      "pause": 0.24
+    },
+    "Soaked.": {
+      "pause": 0.2
+    },
+    "Shaking.": {
+      "pause": 0.4
+    },
+    "I pushed the umbrella into his hands...": {
+      "pause": 0.28
+    },
+    "and ran, so he wouldn't see me cry.": {
+      "pause": 0.48
+    },
+    "I never saw him.": {
+      "speed": 0.93,
+      "pause": 0.28
+    },
+    "That's why I didn't remember.": {
+      "speed": 0.95,
+      "pause": 0.56
+    },
+    "And for a whole year...": {
+      "speed": 0.93,
+      "pause": 0.32
+    },
+    "he's been giving my dad's umbrella back to me.": {
+      "speed": 0.91,
+      "pause": 0.68
+    },
+    "Now someone I love is getting on a train.": {
+      "speed": 0.95,
+      "pause": 0.28
+    },
+    "Again.": {
+      "speed": 0.9,
+      "pause": 0.56
+    },
+    "Wednesday.": {
+      "pause": 0.24
+    },
+    "Don't get on that train.": {
+      "speed": 0.93,
+      "pause": 0.48
+    },
+    "Thursday.": {
+      "pause": 0.24
+    },
+    "The note was still there.": {
+      "pause": 0.32
+    },
+    "And the café sign was wiped clean.": {
+      "pause": 0.48
+    },
+    "Friday.": {
+      "pause": 0.24
+    },
+    "Seven thirty-eight.": {
+      "pause": 0.28
+    },
+    "I hadn't been to that station in a year.": {
+      "pause": 0.32
+    },
+    "I ran.": {
+      "speed": 1.05,
+      "pause": 0.24
+    },
+    "Platform three.": {
+      "speed": 1.05,
+      "pause": 0.12
+    },
+    "Seat fourteen.": {
+      "speed": 1.05,
+      "pause": 0.32
+    },
+    "The doors were closing...": {
+      "speed": 1.0,
+      "pause": 0.32
+    },
+    "and seat fourteen...": {
+      "speed": 0.9,
+      "pause": 0.48
+    },
+    "was empty.": {
+      "speed": 0.87,
+      "pause": 0.32
+    }
+  }
+}

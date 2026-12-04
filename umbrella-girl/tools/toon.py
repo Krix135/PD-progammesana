@@ -27,6 +27,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import engine as E  # noqa: E402  (rain, captions, text, grain, vignette)
 import toon_cafe as CF  # noqa: E402  (Part 2 sets: note inserts, cafe inside)
 import toon_chars as C  # noqa: E402
+import toon_station as ST  # noqa: E402  (Part 4: the station, the tracks, close-up inserts)
 import toon_world as WD  # noqa: E402
 from toon_gfx import (ADD, Layer, W, H, ellipse, fill, lin, new_surface, rad, rgb, smooth, stroke,  # noqa: E402
                       to_bgra_float, to_bgr_float)
@@ -170,6 +171,12 @@ class Renderer:
             img = CF.render_cafe(self, st, t)
         elif kind == "chalk":
             img = CF.render_chalk(self, st, t)
+        elif kind == "station":
+            img = ST.render_station(self, st, t)
+        elif kind == "tracks":
+            img = ST.render_tracks(self, st, t)
+        elif kind == "insert":
+            img = ST.render_insert(self, st, t)
         else:
             img = self._render_stop(st, t)
         return self._post(img, st, t)

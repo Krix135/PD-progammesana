@@ -233,7 +233,7 @@ def wood_planks(cv, P, t, rain, y0=-400, y1=2400, plank=360, gap=20, seed=0):
         cv.restore()
 
 
-def carved_handle(cv, x, y, L, ang, P, carve=True):
+def carved_handle(cv, x, y, L, ang, P, carve=True, carve_k=1.0):
     """Close-up of the umbrella's curved wooden handle (J hook) at (x, y),
     the straight part pointing along `ang` degrees.  A small 'M' is carved
     into the wood (a clue for Part 3)."""
@@ -267,6 +267,19 @@ def carved_handle(cv, x, y, L, ang, P, carve=True):
             m.lineTo(mx, my + ms * 0.12)
             m.lineTo(mx + ms * 0.38, my - ms * 0.4)
             m.lineTo(mx + ms * 0.45, my + ms * 0.4)
+            k = clamp(carve_k)
+            if k < 1.0:   # Part 4: the M being carved, stroke by stroke, with a few shavings
+                if k <= 0.0:
+                    return
+                m2 = skia.Path()
+                skia.TrimPathEffect.Make(0.0, k).filterPath(m2, m, skia.StrokeRec(skia.StrokeRec.kHairline_InitStyle), None)
+                tip = m2.getPoint(m2.countPoints() - 1) if m2.countPoints() else skia.Point(mx, my)
+                for i in range(6):
+                    a = hash01(i, int(k * 40)) * 6.28
+                    r = ms * (0.15 + 0.5 * hash01(i, 3, int(k * 40)))
+                    cv.drawCircle(tip.x() + math.cos(a) * r, tip.y() + math.sin(a) * r + ms * 0.3,
+                                  1.2 + 1.5 * hash01(i, 4), fill("#e9c99f", 0.8))
+                m = m2
             cv.drawPath(m, stroke("#5a3a22", 3.2, cap="round"))
             with Xf(cv, 0, 1.6):
                 cv.drawPath(m, stroke("#f0d2a8", 1.2, a=0.6, cap="round"))
@@ -348,7 +361,7 @@ def render_note(R, st, t):
                 extra(cv)
             hx, hy, hl, ha = st.get("handle", (250, 400, 520, 28)) or (0, 0, 0, 0)
             if hl:
-                carved_handle(cv, hx, hy, hl, ha, L, carve=st.get("carve", True))
+                carved_handle(cv, hx, hy, hl, ha, L, carve=st.get("carve", True), carve_k=st.get("carve_k", 1.0))
             # folded canopy continuing off-frame
             with Xf(cv, hx, hy, rot=ha) if hl else Layer(cv, alpha=0.0):
                 fold = skia.Path()
@@ -569,11 +582,20 @@ def boy_back(cv, x, y, s, st):
     # hood bunched at the nape
     cv.drawPath(spline([p(*q) for q in [(-64, 66), (0, 52), (64, 66), (74, 116), (0, 132), (-74, 116)]]),
                 fill(P["hood_sh"]))
-    # apron straps crossing on his back + neck loop
-    ap = "#2a1d17"
-    for sd in (-1, 1):
-        cv.drawLine(*p(sd * 24, 92), *p(-sd * 96, 400), stroke(ap, 16 * s))
-    cv.drawLine(*p(-30, 70), *p(30, 70), stroke(ap, 9 * s))
+    if st.get("wet", 0.0) > 0:   # soaked: darker, with water running down
+        cv.save()
+        cv.clipPath(torso, doAntiAlias=True)
+        cv.drawPath(torso, fill(P["hood_wet"], 0.6 * st["wet"]))
+        for i in range(10):
+            xx = -110 + 220 * hash01(i, 91)
+            cv.drawLine(*p(xx, 120 + 60 * hash01(i, 92)), *p(xx + 4, 300 + 100 * hash01(i, 93)),
+                        stroke("#cfe3ff", 2.0 * s, a=0.25 * st["wet"]))
+        cv.restore()
+    if st.get("apron", True):   # apron straps crossing on his back + neck loop
+        ap = "#2a1d17"
+        for sd in (-1, 1):
+            cv.drawLine(*p(sd * 24, 92), *p(-sd * 96, 400), stroke(ap, 16 * s))
+        cv.drawLine(*p(-30, 70), *p(30, 70), stroke(ap, 9 * s))
     # neck
     cv.drawPath(rrect(*p(-16, 30), 32 * s, 50 * s, 12 * s), fill(P["skin_sh"]))
     # head from behind: ears + a full head of wet, clumped black hair
@@ -817,8 +839,25 @@ def render_chalk(R, st, t):
         for i in range(40):   # old chalk smudges
             cv.drawPath(ellipse(20 + 1040 * hash01(i, 11), 200 + 1740 * hash01(i, 12), 120, 30),
                         fill("#ffffff", 0.03, blur=20))
+        wiped = st.get("wiped", 0.0)
         lines = ["Rainy-day", "cocoa"]
-        pen = chalk_text(cv, lines, 540, 560, 230, st.get("progress", 1e9), seed=5, line_h=250)
+        if wiped > 0:   # Part 4: wiped clean - only smears are left ... and one small line in the corner
+            with Layer(cv, alpha=0.18 * wiped):
+                chalk_text(cv, lines, 540, 560, 230, 1e9, seed=5, line_h=250)
+                umbrella_doodle(cv, 380, 1010, 110, "#f4f1e8", a=0.85, w=9)
+            for i in range(14):
+                y = 260 + i * 120 + 30 * hash01(i, 13)
+                sm = skia.Path()
+                sm.moveTo(-40, y)
+                sm.cubicTo(300, y - 80, 700, y + 90, 1120, y - 20)
+                cv.drawPath(sm, stroke("#cfd6cf", 120, a=0.05 * wiped, blur=26))
+            note_k = st.get("note", 1.0)
+            if note_k > 0:
+                with Layer(cv, alpha=note_k):
+                    chalk_text(cv, ["see you when it rains"], 905, 1790, 40, 1e9, seed=8, align="center")
+                    umbrella_doodle(cv, 1000, 1850, 16, "#f4f1e8", a=0.85, w=3)
+                    chalk_text(cv, ["- L"], 940, 1880, 36, 1e9, seed=9, align="left")
+        pen = chalk_text(cv, lines, 540, 560, 230, st.get("progress", 1e9) if not wiped else 0, seed=5, line_h=250)
         u = st.get("doodle", 0.0)
         if u > 0:
             with Layer(cv, alpha=u):
