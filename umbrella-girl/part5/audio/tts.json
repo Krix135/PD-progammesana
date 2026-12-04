@@ -1,0 +1,184 @@
+{
+  "voices": {
+    "leo": "am_fenrir",
+    "maya": "af_heart"
+  },
+  "default": "leo",
+  "speed": 0.95,
+  "speeds": {
+    "maya": 0.97
+  },
+  "lead_in": 0.3,
+  "pause": {
+    "...": 0.42,
+    "?": 0.45,
+    ".": 0.32,
+    ":": 0.18
+  },
+  "override": {
+    "Seat fourteen was empty...": {
+      "speed": 0.9,
+      "pause": 0.35
+    },
+    "because I was standing right behind her.": {
+      "speed": 0.92,
+      "pause": 0.9
+    },
+    "It was hers.": {
+      "pause": 0.22
+    },
+    "She gave it to me in a storm, a year ago...": {
+      "pause": 0.25
+    },
+    "the night my dad got on a train...": {
+      "speed": 0.93,
+      "pause": 0.22
+    },
+    "and never came back.": {
+      "speed": 0.93,
+      "pause": 0.45
+    },
+    "And today, I had a ticket.": {
+      "pause": 0.2
+    },
+    "Seat fourteen.": {
+      "pause": 0.75
+    },
+    "Six fifty this morning.": {
+      "pause": 0.3
+    },
+    "Her umbrella was on the bench...": {
+      "pause": 0.22
+    },
+    "with a note.": {
+      "pause": 0.35
+    },
+    "Don't get on that train.": {
+      "speed": 0.9,
+      "pause": 0.5
+    },
+    "I didn't even know her name.": {
+      "pause": 0.22
+    },
+    "Just one letter.": {
+      "pause": 0.2
+    },
+    "M.": {
+      "speed": 0.85,
+      "pause": 0.55
+    },
+    "I thought she just felt sorry for me.": {
+      "pause": 0.25
+    },
+    "So I went anyway.": {
+      "pause": 0.55
+    },
+    "Seven thirty-eight.": {
+      "pause": 0.25
+    },
+    "The doors were open.": {
+      "pause": 0.2
+    },
+    "I almost got on.": {
+      "pause": 0.6
+    },
+    "Then I heard someone running.": {
+      "speed": 1.0,
+      "pause": 0.3
+    },
+    "A yellow scarf ran right past me.": {
+      "speed": 1.0,
+      "pause": 0.35
+    },
+    "She didn't see me.": {
+      "pause": 0.2
+    },
+    "She never does.": {
+      "speed": 0.92,
+      "pause": 0.5
+    },
+    "So I tore my ticket in half.": {
+      "pause": 0.55
+    },
+    "The doors closed...": {
+      "pause": 0.3
+    },
+    "and I was three steps behind her.": {
+      "pause": 0.45
+    },
+    "But before I could say a word...": {
+      "pause": 0.2
+    },
+    "she ran.": {
+      "pause": 0.25
+    },
+    "Just like a year ago.": {
+      "pause": 0.6
+    },
+    "This time, I knew where she was going.": {
+      "speed": 0.92,
+      "pause": 0.75
+    },
+    "I went back to the only place I knew.": {
+      "pause": 0.35
+    },
+    "For the first time...": {
+      "pause": 0.2
+    },
+    "there was no umbrella on the bench.": {
+      "pause": 0.6
+    },
+    "Bus fourteen came.": {
+      "pause": 0.2
+    },
+    "I didn't get on.": {
+      "pause": 0.5
+    },
+    "like he did, a year ago.": {
+      "pause": 0.6
+    },
+    "And then the rain stopped falling on me.": {
+      "speed": 0.9,
+      "pause": 0.85
+    },
+    "I think this is yours.": {
+      "speed": 0.88,
+      "pause": 0.65
+    },
+    "It's you.": {
+      "speed": 0.86,
+      "pause": 0.6
+    },
+    "Hi.": {
+      "speed": 0.9,
+      "pause": 0.2
+    },
+    "I'm Leo.": {
+      "speed": 0.9,
+      "pause": 0.45
+    },
+    "I'm Maya.": {
+      "speed": 0.9,
+      "pause": 0.45
+    },
+    "M...": {
+      "speed": 0.85,
+      "pause": 2.7
+    },
+    "Every time it rained, someone left me an umbrella.": {
+      "speed": 0.93,
+      "pause": 0.4
+    },
+    "This time...": {
+      "speed": 0.9,
+      "pause": 0.25
+    },
+    "I stayed to find out who.": {
+      "speed": 0.86,
+      "pause": 0.3
+    },
+    "I just stood there in the rain...": {
+      "pause": 0.22
+    }
+  }
+}

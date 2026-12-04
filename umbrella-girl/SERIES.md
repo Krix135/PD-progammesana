@@ -18,7 +18,7 @@ Keep the characters, wardrobe, the navy umbrella with its wooden handle and carv
 | 2 | Maya | Kokoro `af_heart` (open source, made locally with `tools/tts_kokoro.py`) |
 | 3 | Leo (Maya speaks two lines) | Kokoro `am_fenrir` for Leo, `af_heart` for Maya, chosen per line with `[leo]` / `[maya]` tags (`part3/audio/tts.json`) |
 | 4 | Maya (her dad speaks two lines) | Kokoro `af_heart` for Maya, `bm_george` for her dad, `bf_emma` for the station announcer (`part4/audio/tts.json`) |
-| 5 | both | `af_heart` + `am_fenrir` |
+| 5 | Leo, then Maya (her dad's line from Part 4 comes back once) | Kokoro `am_fenrir` for Leo, `af_heart` for Maya (`part5/audio/tts.json`) |
 
 ---
 
@@ -66,20 +66,23 @@ Keep the characters, wardrobe, the navy umbrella with its wooden handle and carv
   - Her dad's train and Leo's train: same platform, same destination, two minutes to go on the clock both times.
 - **Cliffhanger:** End card: *"So where is Leo? 😳 · FINAL PART ☂"*
 
-## Part 5: "The Last Rain" (finale, both voices)
+## Part 5: "The Last Rain" ✅ (done, the finale, both sides, 94 s)
 
-Part 4 decided how the finale starts: Leo tore his ticket and stayed, and the only message he left is *"see you when it rains – L"*.
-
-- **Hook (Leo):** *"Seat fourteen was empty… because I was standing right behind her."* On screen: *"He was RIGHT THERE 😭"*.
-- **Previously (≈12 s):** the umbrella on the bench, *"It was always hers"*, *"I wasn't laughing"*, the doors closing, the empty seat.
+- **Hook (Leo):** Part 4's last shot (the train pulls out, seat 14 empty, Maya alone), then the camera pulls back: Leo is standing right behind her. *"Seat fourteen was empty… because I was standing right behind her."* On screen: *"Seat 14 was empty… …because he was RIGHT THERE 😭"*.
+- **Previously (15 s, both voices):** the umbrella on the bench, him leaving it, it was hers, the storm, her dad's train, the ticket, seat 14.
 - **Story:**
-  - Leo's side of Friday morning. At dawn he passes the bus stop with his suitcase. Her note is still on the umbrella; the rain has made the ink run, but he can read it: *"Don't get on that train."* (That is why it was "still there" on Thursday: he hadn't been back since he wiped the sign.)
-  - At the station he tears his ticket in half on platform 3. She runs past him without seeing him, again, all the way to seat 14. By the time he reaches her, the train has gone and so has she.
-  - Maya goes back to the bus stop. It starts to rain, the last rain of the autumn. For the first time there is no umbrella on the bench. She lets bus 14 leave without her and stands in the rain, soaked, like he was a year ago.
-- **Twist / payoff:** The rain stops falling on her. Someone is holding the navy umbrella with the "M" over her head, exactly as she did for him. This time she turns around and sees his face. Leo: *"I came back to that stop every day for a year. I wasn't going to stop now."* Maya: *"Hi, Leo."*
-- **Hidden clue:** On the café sign behind them, the chalk line in the corner has changed to *"see you every time it rains"*. The bus that leaves without her shows "NOT IN SERVICE".
-- **Final line (Maya):** *"Every time it rained, someone left me an umbrella. This time, I stayed to find out who."*
-- **Ending:** They walk off together under one umbrella. End card: *"The Umbrella Girl · THE END ☂️ · Comment ☂️ if you watched all 5"*.
+  - **His side.** FRIDAY 06:50: her umbrella is on the bench with a note, *"Don't get on that train."* He doesn't even know her name, only the letter M. He thinks she just feels sorry for him, so he takes the umbrella and goes anyway.
+  - 07:38 at platform 3: the doors are open and he almost gets on. Then someone comes running: a yellow scarf runs right past him. She doesn't see him; she never does. He tears his ticket in half. The doors close, and he is three steps behind her… but before he can say a word, she runs, just like a year ago. *"This time, I knew where she was going."*
+  - **Her side.** She goes back to the bus stop. For the first time, there is no umbrella on the bench. Bus 14 comes and she doesn't get on. She stands in the rain, soaked, like he did a year ago.
+- **Payoff:** The rain stops falling on her. *"I think this is yours."* She turns around and, for the first time, sees his face. *"It's you."* · *"Hi. I'm Leo."* · *"I'm Maya."* · *"M…"* Her dad's voice from Part 4, far away: *"Keep it dry for me, kiddo."*
+- **Hidden clues:**
+  - In the first shot, her note is still tied to the umbrella in his hand: he had read "Don't get on that train" before he got to the station.
+  - He holds the other half of the torn ticket from Part 4's last shot.
+  - She stands at the spot where he stood soaked a year ago, and he holds the umbrella over her the way she once did for him.
+  - Bus 14 leaves without her; seat 14 left without him.
+- **Final line (Maya):** *"Every time it rained, someone left me an umbrella. This time… I stayed to find out who."* Part 1's theme resolves to C major for the first time in the series.
+- **Ending:** Two people under one umbrella; the camera cranes up as the rain thins out and the day brightens, and the birds come back. End card: *"The Umbrella Girl · THE END ☂ · Watched all 5? 💛 Comment ☂"*.
+- **Changed from the plan:** the line *"I came back to that stop every day for a year…"* became the simpler *"Hi. I'm Leo." / "I'm Maya." / "M…"*, which pays off the name he never knew. The chalk-sign and "NOT IN SERVICE" clues were replaced by the note in his hand and the half-ticket, which are easier to spot on a phone.
 
 ---
 
