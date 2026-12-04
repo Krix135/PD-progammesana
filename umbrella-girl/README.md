@@ -1,8 +1,10 @@
 # The Umbrella Girl ☂️: YouTube Shorts romance series
 
 - **Part 1, "Every Time It Rained":** `part1/UmbrellaGirl_Part1.mp4` (1080×1920, 30 fps, 60 s, ready to upload)
-- **Script, shot list, upload text:** `part1/script.md`
-- **Plan for Parts 2–4:** `SERIES.md`
+  - Script, shot list, upload text: `part1/script.md`
+- **Part 2, "The Note":** `part2/` (animation, music and sound done; the final MP4 is built once the voiceover is in, see below)
+  - Script, shot list, hidden clues, upload text: `part2/script.md`
+- **Plan for Parts 3–4:** `SERIES.md`
 
 ## How Part 1 was made
 
@@ -61,7 +63,44 @@ ffmpeg -i part1/audio/score_part1_dry.wav -i part1/audio/ir_hall.wav -filter_com
  -map "[o]" -ar 44100 part1/audio/score_part1.wav
 ```
 
-## Making Part 2 (and later parts)
+## How Part 2 was made
+
+Part 2 is built the same way and reuses the characters, the street and the renderer.
+
+| Step | Tool |
+|---|---|
+| New sets: note close-ups with handwriting that writes itself on, the carved umbrella handle, inside Café Lumen, the boy as barista (back and front view, mug), the café's A-frame chalkboard sign | `tools/toon_cafe.py` (handwriting fonts in `assets/fonts`, SIL OFL) |
+| Characters: apron, wet hair for Maya, blush, raised brows | `tools/toon_chars.py` |
+| Shot list (30 shots, including a "PREVIOUSLY" recap made of real Part 1 shots) | `part2/toon_edit.py` |
+| Word cues: every cut is `at("phrase")` in the voiceover, so the edit re-times itself to any recording | `part2/audio/voiceover_words.json`, or `…_provisional.json` until it exists |
+| Music placed on those cues | `tools/compose_part2.py` |
+| Sound effects: paper, pen, door bell, heartbeat, riser, mug crash | `tools/make_sfx_p2.py` |
+| Mix (rain follows each shot and is muffled inside the café; ducking; −14 LUFS) | `tools/mix_part2.py` |
+
+### Build Part 2
+
+Run these from `umbrella-girl/`.
+
+1. **Voiceover:** record `part2/audio/voiceover_script.txt`. Save it as `part2/audio/voiceover.wav` (or `.mp3`) and its word timings as `part2/audio/voiceover_words.json` (`[word, start, end]`).
+2. Run the build:
+
+```bash
+python3 tools/compose_part2.py part2/toon_edit.py part2/audio/score_part2.mid
+fluidsynth -ni -q -g 0.7 -r 44100 -F part2/audio/score_part2_dry.wav \
+    /usr/share/sounds/sf2/FluidR3_GM.sf2 part2/audio/score_part2.mid
+ffmpeg -y -i part2/audio/score_part2_dry.wav -i part1/audio/ir_hall.wav -filter_complex \
+ "[0:a]aformat=sample_fmts=fltp:channel_layouts=stereo[d];[d]asplit[a][b];[b][1:a]afir=dry=10:wet=10[w];[a][w]amix=inputs=2:weights='1 0.55':normalize=0,highpass=f=50,lowpass=f=12000,atrim=0:64[o]" \
+ -map "[o]" -ar 44100 part2/audio/score_part2.wav
+python3 tools/make_sfx_p2.py part2/audio
+python3 tools/mix_part2.py part2/toon_edit.py part2/audio/mix_part2.wav
+python3 tools/toon.py sheet part2/toon_edit.py /tmp/sheet.jpg 1 5 20 28 47 55   # check frames
+python3 tools/toon.py video part2/toon_edit.py part2/out/toon_noaudio.mp4       # ~10 min on 4 cores
+ffmpeg -i part2/out/toon_noaudio.mp4 -i part2/audio/mix_part2.wav -map 0:v -map 1:a -c:v libx264 \
+    -preset slow -b:v 8M -maxrate 12M -bufsize 16M -pix_fmt yuv420p -c:a aac -b:a 192k -shortest \
+    -movflags +faststart part2/UmbrellaGirl_Part2.mp4
+```
+
+## Making Part 3 (and later parts)
 
 1. **Script.** Write it from `SERIES.md`: about 150 words of voiceover, which is roughly 55 s.
 2. **Voiceover.** Use the same voice ("Belle B", eleven_v4) and ask for word timestamps. Save them as `partN/audio/voiceover_words.json` in the same `[word, start, end]` format.

@@ -18,31 +18,35 @@ The narrator changes in Part 3. This gives the series a second "season" without 
 - **Hidden clue:** He is hidden in 8 shots before the reveal: in the bokeh, under the lamp, turning away, as a time-lapse blur taking the umbrella, walking off in the rain, and in the café window.
 - **Cliffhanger:** "Did you spot him in every scene? · PART 2"
 
-## Part 2: "The Note"
+## Part 2: "The Note" ✅ (done)
 
-- **Hook (first 2 s):** Maya holding the umbrella with a folded note inside. Line: *"After that day, I did something I'd never done before."*
+- **Hook (first 2 s):** Her note, *"Who are you?"*, tied to the umbrella handle, then his reply slides in. On-screen text: *"She left him a note… and he wrote back 😳"*.
+- **For new viewers:** A 14-second "PREVIOUSLY ⏪" recap made of real Part 1 shots.
 - **Story:**
-  - The next rainy morning she doesn't take the umbrella. She ties a note to the handle: *"Who are you?"*
-  - The next morning the umbrella is back with a reply in small neat handwriting: *"Someone who likes the way you smile at the rain."*
-  - They write back and forth for a week. Each note is shown as a close-up insert:
-    - *"Your scarf is the colour of the café's lamps."*
-    - *"Why don't you ever have an umbrella?"* / *"I only have one."*
-  - Then the umbrella doesn't come back for three rainy days.
-- **Twist:** On the fourth day Maya crosses the street into the café to get out of the rain. The barista turning around is **him**, with his hair still wet.
-- **Hidden clue:** From the very first shot of Part 2, the café's chalkboard menu in the background says *"Today's special: rainy-day cocoa, made by L."* His name starts with L.
-- **Cliffhanger:** He drops the cup. End card: *"He didn't expect her to walk in… PART 3"*
-- **Pinned comment:** "What do you think his name is? 👀 (it's been hidden in the background the whole video)"
+  - She ties a note to the handle, and the next morning he has answered: *"Someone who likes the way you smile at the rain."*
+  - They write all week: *"Why are you always soaked?"* / *"I only have one umbrella."*
+  - His last note says: ***"You still don't remember me… do you?"***
+  - Then come three rainy days with no umbrella, no notes and no him.
+  - On DAY 4 she runs into Café Lumen.
+- **Twist:** The barista turns around. It's **him**, with his hair still wet. He drops the mug.
+- **Hidden clues:**
+  - The café's chalkboard sign is in his handwriting.
+  - The blur that brings the umbrella back wears the café apron.
+  - He watches from the café window on the empty days.
+  - A small **"M" is carved into the umbrella handle**, set up for Part 3.
+- **Cliffhanger:** *"Why would she remember him? 🤔 · PART 3"*
+- **Pinned comment:** "Pause on the café's chalkboard sign… whose handwriting is that? 👀☂️ (and did anyone notice the little 'M' on the umbrella?)"
 
 ## Part 3: "Why He Never Had an Umbrella" (his point of view)
 
-- **Hook:** The boy, soaked, in the café's back room: *"She thinks I started this. She has no idea."*
+- **Hook:** Pick up the second the mug smashes. His point of view now, as he stands frozen behind the counter: *"She thinks I started this. She has no idea."*
 - **Story:**
   - Rewind one year. On a stormy evening a soaked teenage boy (him) waits at bus 14. Nobody stops.
   - A girl in a mustard scarf (Maya, a year younger) hands him her own umbrella and runs off into the rain laughing.
   - He has carried it ever since. **It's the same navy umbrella.**
   - He took the café job across the street just to see her again. Every rainy morning he leaves her umbrella back at her stop.
 - **Twist:** *"It was never my umbrella. I was just giving hers back."*
-- **Hidden clue:** In the flashback the girl is seen only from behind, but her **mustard-yellow scarf** gives her away. Part 1 viewers recognise Maya before he says it. Also plant a small scratched letter "M" on the wooden handle in a close-up early in Part 3, then pay it off at the end.
+- **Hidden clue:** In the flashback the girl is seen only from behind, but her **mustard-yellow scarf** gives her away. Part 1 viewers recognise Maya before he says it. The **"M" carved on the handle** (in every note close-up of Part 2) is hers: M for Maya. The menu's "– L" pays off when he finally says his name.
 - **Cliffhanger:** Maya finds the old bus-14 ticket he kept, dated a year ago. *"She remembered. PART 4"*
 
 ## Part 4: "The Last Rain" (finale)

@@ -14,7 +14,9 @@ Pose state (dict) keys, all optional:
           | 'phone' | 'chest' | 'pockets' | 'reach'
   open    0..1 umbrella openness when arms == 'umbrella'
   body    draw the body (False for head-only close-ups)
-  wet     0..1 (boy) how soaked
+  wet     0..1 how soaked (boy always a bit; Maya in Part 2's rainy days)
+  blush   0..1 extra blush, brow_up 0..1 raised brows (surprise)
+  apron   (boy) wears the Cafe Lumen apron
   rim     (colour, strength, side) warm/cool rim light
 """
 import math
@@ -22,7 +24,7 @@ import math
 import skia
 
 from toon_gfx import (ADD, SCREEN, SRC_ATOP, Layer, Xf, bez, blink_curve, clamp, ellipse, fill, hash01,
-                      lin, lerp, poly, quad, rad, rgb, rrect, shade, spline, stroke, wobble)
+                      lin, lerp, mix, poly, quad, rad, rgb, rrect, shade, spline, stroke, wobble)
 
 # ----------------------------------------------------------------- palettes
 MAYA = dict(
@@ -169,10 +171,12 @@ def head(cv, c, s, P, st, female=True):
     # under-fringe shadow
     cv.drawPath(ellipse(*_p(c, s, dx, -38), 60 * s, 16 * s), fill(P["skin_dk"], 0.45, blur=7 * s))
     # cheeks
-    if female or st.get("cold", 0) > 0:
-        a = 0.38 if female else 0.3 * st.get("cold", 0)
+    if female or st.get("cold", 0) > 0 or st.get("blush", 0) > 0:
+        bl = st.get("blush", 0.0)
+        a = (0.38 if female else 0.3 * st.get("cold", 0)) + 0.4 * bl
         for sd in (-1, 1):
-            cv.drawPath(ellipse(*_p(c, s, sd * 27 + dx, 25), 11 * s, 5.5 * s), fill(P["blush"], a, blur=4 * s))
+            cv.drawPath(ellipse(*_p(c, s, sd * 27 + dx, 25), (11 + 5 * bl) * s, (5.5 + 2 * bl) * s),
+                        fill(P["blush"], min(a, 0.85), blur=(4 + 2 * bl) * s))
     cv.restore()
     # nose
     nx = dx * 1.25
@@ -197,7 +201,8 @@ def head(cv, c, s, P, st, female=True):
         nar = 1 - 0.28 * max(0.0, sd * turn)
         ex = sd * 21.5 * (1 - 0.15 * max(0, sd * turn)) + dx
         eye(cv, c[0] / s + ex, c[1] / s + 6, s, sd, P, st, wscale=nar, female=female)
-        brow(cv, c[0] / s + ex - sd * 0.5, c[1] / s - 11 - (2 if female else 0), s, sd, P, st, female)
+        brow(cv, c[0] / s + ex - sd * 0.5, c[1] / s - 11 - (2 if female else 0) - 5 * st.get("brow_up", 0.0), s, sd,
+             P, st, female)
 
 
 def mouth(cv, c, s, P, st, mx, female):
@@ -223,7 +228,7 @@ def mouth(cv, c, s, P, st, mx, female):
 
 # ----------------------------------------------------------------- Maya's hair
 def maya_hair_back(cv, c, s, st):
-    P = MAYA
+    P = st.get("pal", MAYA)
     t = st.get("t", 0.0)
     turn = st.get("turn", 0.0)
     sw = wobble(t, 0.35, 1.0, 3.0) + st.get("wind", 0.0) * 6
@@ -250,7 +255,7 @@ def _lock(cv, c, s, root_l, root_r, tip, bend, paint):
 
 
 def maya_hair_front(cv, c, s, st):
-    P = MAYA
+    P = st.get("pal", MAYA)
     t = st.get("t", 0.0)
     turn = st.get("turn", 0.0)
     dx = turn * 13
@@ -471,6 +476,15 @@ def maya(cv, x, y, s, st):
     bt = turn * 0.35
     st = dict(st)
     st.setdefault("blink", blink_curve(t, 1.3))
+    wet = st.get("wet", 0.0)
+    if wet > 0:
+        P = dict(MAYA)
+        for k in ("hair", "hair_hi", "hair_sh"):
+            P[k] = shade(MAYA[k], 1 - 0.35 * wet)
+        P["hair_hi"] = mix(P["hair_hi"], "#8fa6c8", 0.35 * wet)
+        for k in ("coat", "coat_sh", "coat_hi", "scarf", "scarf_sh", "scarf_hi"):
+            P[k] = shade(MAYA[k], 1 - 0.22 * wet)
+    st["pal"] = P
 
     maya_hair_back(cv, c, s, st)
     if body:
@@ -480,11 +494,57 @@ def maya(cv, x, y, s, st):
     # neck shadow is part of body; head on top
     head(cv, c, s, P, st, female=True)
     maya_hair_front(cv, c, s, st)
+    if wet > 0.3:
+        _maya_wet(cv, c, s, st, wet)
     if body and arms in ("umbrella", "cane", "phone", "chest", "reach", "hold"):
         _maya_arms_front(cv, c, s, st, breathe, bt, arms)
     rim = st.get("rim")
     if rim:
         _rim(cv, c, s, rim, body)
+
+
+def _maya_wet(cv, c, s, st, wet):
+    """Drops gathering at the tips of her wet hair and running down her cheek."""
+    t = st.get("t", 0.0)
+    turn = st.get("turn", 0.0)
+    dx = turn * 13 * 0.45
+    tips = [(-62, 118), (-44, 96), (60, 118), (46, 100), (-30, -26), (20, -28)]
+    for i, (x, y) in enumerate(tips):
+        ph = hash01(i, 141)
+        period = 1.2 + ph
+        u = ((t + ph * 3) % period) / period
+        tx, ty = x + dx, y
+        if u < 0.7:
+            r = 1.0 + 1.5 * (u / 0.7)
+            cv.drawPath(ellipse(*_p(c, s, tx, ty + r), r * s * 0.85, r * s * 1.15), fill("#cfe3ff", 0.7 * wet))
+            cv.drawCircle(*_p(c, s, tx - r * 0.3, ty + r * 0.6), r * 0.35 * s, fill("#ffffff", 0.85 * wet))
+        else:
+            v = (u - 0.7) / 0.3
+            cv.drawPath(ellipse(*_p(c, s, tx, ty + 3 + v * v * 110), 1.3 * s, 3.0 * s), fill("#cfe3ff", 0.65 * (1 - v)))
+    # a drop running down her cheek
+    u = (t * 0.3 + 0.2) % 1.0
+    p0 = _p(c, s, -34 + turn * 10, 0 + u * 50)
+    cv.drawLine(*p0, p0[0], p0[1] + 7 * s, stroke("#ffffff", 1.1 * s, a=0.3 * wet * (1 - u)))
+
+
+def _apron(cv, c, s, by=0.0, bottom=470, k=1.0):
+    """Cafe Lumen apron: dark brown bib with a neck strap, pocket, pen and name tag."""
+    ap, ap_sh = "#3b2a22", "#2a1d17"
+    for sd in (-1, 1):
+        cv.drawLine(*_p(c, s, sd * 22, 64), *_p(c, s, sd * 44 * k, 150 + by), stroke(ap_sh, 7 * s))
+    bib = spline([_p(c, s, x, y) for x, y in [(-48 * k, 148 + by), (48 * k, 148 + by), (56 * k, 250),
+                                               (96 * k, 320), (100 * k, bottom), (-100 * k, bottom),
+                                               (-96 * k, 320), (-56 * k, 250)]], tension=0.3)
+    cv.drawPath(bib, fill(ap, shader=lin(_p(c, s, 0, 150), _p(c, s, 0, bottom), [shade(ap, 1.2), ap, ap_sh])))
+    cv.drawPath(bib, stroke("#1c130f", 1.6 * s, a=0.7))
+    # stitching, chest pocket with a navy pen, name tag
+    cv.drawPath(rrect(*_p(c, s, 10 * k, 190 + by), 36 * s * k, 30 * s, 3 * s), stroke("#6a5040", 1.2 * s, a=0.8))
+    cv.drawLine(*_p(c, s, 30 * k, 176 + by), *_p(c, s, 31 * k, 200 + by), stroke("#1c2f6b", 4.5 * s))
+    cv.drawCircle(*_p(c, s, 30 * k, 176 + by), 2.4 * s, fill("#c8ccd2"))
+    cv.drawPath(rrect(*_p(c, s, -44 * k, 180 + by), 30 * s * k, 16 * s, 3 * s), fill("#efe6d2"))
+    cv.drawLine(*_p(c, s, -36 * k, 184 + by), *_p(c, s, -36 * k, 192 + by), stroke("#1c2f6b", 1.6 * s))
+    cv.drawLine(*_p(c, s, -36 * k, 192 + by), *_p(c, s, -31 * k, 192 + by), stroke("#1c2f6b", 1.6 * s))
+    cv.drawLine(*_p(c, s, -90 * k, 330), *_p(c, s, 90 * k, 330), stroke("#6a5040", 1.0 * s, a=0.5))
 
 
 def _rim(cv, c, s, rim, body):
@@ -497,7 +557,7 @@ def _rim(cv, c, s, rim, body):
 
 def _maya_shoulders(cv, c, s, st, breathe, bt):
     """Head-and-shoulders version for close-ups (coat collar + scarf)."""
-    P = MAYA
+    P = st.get("pal", MAYA)
     dx = bt * 10
     by = breathe
     cv.drawPath(rrect(*_p(c, s, -13 + dx * 0.6, 50), 26 * s, 50 * s, 10 * s), fill(P["skin_sh"]))
@@ -515,7 +575,7 @@ def _maya_shoulders(cv, c, s, st, breathe, bt):
 
 
 def _scarf(cv, c, s, dx, by, st):
-    P = MAYA
+    P = st.get("pal", MAYA)
     t = st.get("t", 0.0)
     sw = wobble(t, 0.3, 4.0, 2.0)
     wrap = spline([_p(c, s, x, y) for x, y in [(-46 + dx, 70 + by), (-10 + dx, 82 + by), (40 + dx, 66 + by),
@@ -548,7 +608,7 @@ def _scarf(cv, c, s, dx, by, st):
 
 
 def _maya_body(cv, c, s, st, breathe, bt, arms):
-    P = MAYA
+    P = st.get("pal", MAYA)
     t = st.get("t", 0.0)
     dx = bt * 10
     by = breathe
@@ -615,7 +675,7 @@ def _maya_body(cv, c, s, st, breathe, bt, arms):
 
 def _maya_arms_front(cv, c, s, st, breathe, bt, arms):
     """Her right arm (screen-left) bent forward: holding the umbrella, phone etc."""
-    P = MAYA
+    P = st.get("pal", MAYA)
     dx = bt * 10
     t = st.get("t", 0.0)
     shoulder = _p(c, s, -84 + dx, 132)
@@ -719,6 +779,8 @@ def _boy_shoulders(cv, c, s, st, breathe):
         cv.drawLine(*_p(c, s, sd * 70, 116), *_p(c, s, sd * 80, 330), stroke(P["pack"], 16 * s))
     if wet > 0.3:
         _wet_patches(cv, c, s, jacket)
+    if st.get("apron"):
+        _apron(cv, c, s, by, bottom=330)
 
 
 def _wet_patches(cv, c, s, clip):
@@ -772,6 +834,8 @@ def _boy_body(cv, c, s, st, breathe):
                      tension=0.4)
         cv.drawPath(arm, fill(P["denim"], shader=lin(_p(c, s, sx, 120), _p(c, s, sx, 400),
                                                       [P["denim_hi"], P["denim_sh"]])))
+    if st.get("apron"):
+        _apron(cv, c, s, by, bottom=470)
     if wet > 0.3:
         _wet_patches(cv, c, s, jacket)
         # drips falling from the jacket hem

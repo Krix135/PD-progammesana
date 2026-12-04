@@ -64,6 +64,16 @@ PAL = {
         pave_far="#4d4450", curb="#6a5e66", asphalt="#2a2630", asphalt2="#38323e", lane="#c9b9a0",
         near="#5a4e58", near2="#4e444e", near_joint="#3a323b", metal="#2a2630", glass_a=0.12,
         shelter_light=0.3, amb=(0.92, 0.78, 0.78), key="#ffcf9a", key_k=0.35, refl=0.8, sun=0.4),
+    # Part 2: grey rainy morning (overcast daylight, the cafe glowing warm across the street)
+    "rainday": dict(
+        sky0="#4c5d74", sky1="#7d8da1", sky2="#a9adb0", cloud="#93a0b0",
+        bld="#4a5361", bld2="#58606e", bld_hi="#727c89", win_warm="#ffd08a", win_cool="#b5c6d8",
+        win_off="#3b4452", cafe_wall="#574440", cafe_win="#ffbf6a", cafe_in="#8a5a36", awning="#7a2f2d",
+        awning2="#d6cab2", lamp="#1c2128", lamp_on=0.0,
+        trunk="#3d2b22", leaf0="#b8602d", leaf1="#d98d3c", leaf2="#8f3e25", leaf3="#e0b04c",
+        pave_far="#5e646d", curb="#80858c", asphalt="#262a32", asphalt2="#343942", lane="#c4c1b4",
+        near="#5f636a", near2="#53575e", near_joint="#42454b", metal="#30353c", glass_a=0.14,
+        shelter_light=0.2, amb=(0.84, 0.88, 0.97), key="#eef3ff", key_k=0.12, refl=0.7, sun=0.0),
 }
 
 
@@ -213,9 +223,23 @@ def draw_far(cv, P, t, boy_fn=None, leaves=True, umbrella_far=None):
     # cafe glow spilling out
     if P["lamp_on"] > 0.1 or P["sun"] < 0.5:
         cv.drawRect(skia.Rect.MakeLTRB(-200, 760, 560, 1060), fill(P["cafe_win"], 0.18, blur=50, blend=ADD))
-    # door
-    cv.drawRect(skia.Rect.MakeLTRB(488, 800, 552, FAR_BASE), fill("#24160f"))
-    cv.drawRect(skia.Rect.MakeLTRB(498, 812, 542, 900), fill(P["cafe_win"], 0.8))
+    # door (Part 2: it can swing open, spilling warm light onto the pavement)
+    door_open = P.get("door_open", 0.0)
+    if door_open > 0:
+        cv.drawRect(skia.Rect.MakeLTRB(488, 800, 552, FAR_BASE), fill("#ffcf8a"))
+        cv.drawRect(skia.Rect.MakeLTRB(488, 800, 552, FAR_BASE), fill("#7a4320", 0.35))
+        dw = 64 * (1 - 0.8 * door_open)
+        cv.drawRect(skia.Rect.MakeLTRB(488, 796, 488 + dw, FAR_BASE + 4), fill("#24160f"))
+        cv.drawPath(poly([(488, FAR_BASE), (552, FAR_BASE), (600, FAR_BASE + 40), (470, FAR_BASE + 40)]),
+                    fill("#ffcf8a", 0.35 * door_open, blur=10, blend=ADD))
+    else:
+        cv.drawRect(skia.Rect.MakeLTRB(488, 800, 552, FAR_BASE), fill("#24160f"))
+        cv.drawRect(skia.Rect.MakeLTRB(498, 812, 542, 900), fill(P["cafe_win"], 0.8))
+    if P.get("bell", None) is not None:
+        sw = P["bell"]
+        with Xf(cv, 520, 792, rot=sw):
+            cv.drawLine(0, 0, 0, 8, stroke("#c9a64a", 2))
+            cv.drawPath(poly([(-6, 16), (6, 16), (3, 6), (-3, 6)]), fill("#d9b45a"))
     # awning (striped, scalloped)
     aw = skia.Path()
     aw.moveTo(-140, 720)
@@ -254,6 +278,10 @@ def draw_far(cv, P, t, boy_fn=None, leaves=True, umbrella_far=None):
     cv.drawRect(skia.Rect.MakeLTRB(-1000, CURB_FAR - 8, 2200, CURB_FAR), fill(P["curb"]))
     # autumn tree between cafe and lamp
     draw_tree(cv, 690, FAR_BASE, 1.0, P, t, leaves)
+    # Part 2: the cafe's A-frame chalkboard, written in the same hand as his notes
+    if P.get("aframe"):
+        from toon_cafe import aframe_sign
+        aframe_sign(cv, 420, FAR_BASE + 2, P)
     # the boy (behind the lamp post so he can be half-hidden)
     if boy_fn:
         boy_fn(cv)

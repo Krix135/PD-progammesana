@@ -25,6 +25,7 @@ import skia
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import engine as E  # noqa: E402  (rain, captions, text, grain, vignette)
+import toon_cafe as CF  # noqa: E402  (Part 2 sets: note inserts, cafe inside)
 import toon_chars as C  # noqa: E402
 import toon_world as WD  # noqa: E402
 from toon_gfx import (ADD, Layer, W, H, ellipse, fill, lin, new_surface, rad, rgb, smooth, stroke,  # noqa: E402
@@ -50,6 +51,8 @@ class ToonEdit:
     hook: dict = None       # {"lines": [...items], "t1": s}
     end_card: dict = None
     caption_y: int = 1270
+    overlays: list = field(default_factory=list)   # [{t0, t1, item, anim: 'stamp'|'fade'|'pop'}]
+    caption_mute: list = field(default_factory=list)   # [(t0, t1)] no captions (e.g. the note says it already)
 
 
 # ----------------------------------------------------------------- focus
@@ -161,6 +164,10 @@ class Renderer:
         kind = st.get("set", "stop")
         if kind == "kiosk":
             img = self._render_kiosk(st, t)
+        elif kind == "note":
+            img = CF.render_note(self, st, t)
+        elif kind == "cafe":
+            img = CF.render_cafe(self, st, t)
         else:
             img = self._render_stop(st, t)
         return self._post(img, st, t)
@@ -214,9 +221,24 @@ class Renderer:
             cv.clear(skia.Color4f(0, 0, 0, 0))
             if boy:
                 with cam.layer(cv, WD.D_FAR):
+                    if boy.get("clip"):
+                        cv.clipRect(skia.Rect.MakeLTRB(*boy["clip"]), doAntiAlias=True)
                     with lit(cv, boy.get("amb", tuple(v * 0.82 for v in P["amb"])), "#ffd38a", boy.get("key_k", 0.25),
                              cam.to_screen(WD.D_FAR, WD.LAMP_X, WD.FAR_BASE - 420), 420 * cam.zoom ** cam.q(WD.D_FAR)):
-                        C.boy(cv, boy["x"], boy["y"], boy["s"], boy)
+                        who = boy.get("who", "boy")
+                        if boy.get("rot"):   # lean (e.g. running): rotate about the feet
+                            fx, fy = boy["x"], boy["y"] + 820 * boy["s"]
+                            cv.translate(fx, fy)
+                            cv.rotate(boy["rot"])
+                            cv.translate(-fx, -fy)
+                        if who == "maya":
+                            C.maya(cv, boy["x"], boy["y"], boy["s"], boy)
+                        elif who == "barista":
+                            CF.barista(cv, boy["x"], boy["y"], boy["s"], boy)
+                        else:
+                            C.boy(cv, boy["x"], boy["y"], boy["s"], boy)
+                        for extra in boy.get("extra", []):
+                            extra(cv)
             if bus:
                 with cam.layer(cv, 0.7):
                     WD.draw_bus(cv, bus["x"], P, t, door=bus.get("door", 0.0), driver_nod=bus.get("nod"))
@@ -308,6 +330,12 @@ class Renderer:
             img = 0.5 + (img - 0.5) * 1.15
         elif g == "warm":
             img = img * np.array([0.9, 1.0, 1.1], np.float32)
+        elif g == "memory":
+            # "previously": washed-out, slightly sepia, soft and a little flickery
+            lum = img.mean(axis=2, keepdims=True)
+            img = lum * 0.6 + img * 0.4
+            img = img * np.array([0.86, 0.98, 1.1], np.float32) * (0.97 + 0.03 * math.sin(t * 37))
+            img = 0.06 + img * 0.92
         img = E.bloom(np.clip(img, 0, 1.5), st.get("bloom", 0.6), 0.7)
         lg = st.get("lightning", 0.0)
         if lg > 0:
@@ -350,7 +378,8 @@ class Renderer:
         img = img * E.vignette()
         img = E.grain(img, fi, 0.022)
         items = []
-        if t < e.caption_until and self.chunks:
+        muted = any(a <= t < b for a, b in e.caption_mute)
+        if t < e.caption_until and self.chunks and not muted:
             for it in E.caption_items(self.chunks, t):
                 it["cy"] = e.caption_y
                 items.append(it)
@@ -364,6 +393,24 @@ class Renderer:
                 it["alpha"] = min(k, (e.hook["t1"] - t) / 0.3)
                 it["scale"] = 0.85 + 0.15 * k
                 items.append(it)
+        for ov in e.overlays:
+            if not (ov["t0"] <= t < ov["t1"]):
+                continue
+            age, left = t - ov["t0"], ov["t1"] - t
+            it = dict(ov["item"])
+            anim = ov.get("anim", "fade")
+            fade_out = min(1.0, left / ov.get("out", 0.2))
+            if anim == "stamp":
+                k = E.ease_out(min(age / 0.18, 1.0))
+                it["scale"] = 1.0 + 0.6 * (1 - k)
+                it["alpha"] = min(k * 1.2, 1.0) * fade_out
+            elif anim == "pop":
+                k = E.ease_out(min(age / 0.25, 1.0))
+                it["scale"] = 0.85 + 0.15 * k
+                it["alpha"] = k * fade_out
+            else:
+                it["alpha"] = min(age / 0.25, 1.0) * fade_out
+            items.append(it)
         if e.end_card and t >= e.end_card["t0"]:
             for ln in e.end_card["lines"]:
                 age = t - ln["t"]
