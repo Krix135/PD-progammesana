@@ -2,7 +2,7 @@
 
 - **Part 1, "Every Time It Rained":** `part1/UmbrellaGirl_Part1.mp4` (1080×1920, 30 fps, 60 s, ready to upload)
   - Script, shot list, upload text: `part1/script.md`
-- **Part 2, "The Note":** `part2/` (animation, music and sound done; the final MP4 is built once the voiceover is in, see below)
+- **Part 2, "The Note":** `part2/UmbrellaGirl_Part2.mp4` (1080×1920, 30 fps, 60 s, ready to upload)
   - Script, shot list, hidden clues, upload text: `part2/script.md`
 - **Plan for Parts 3–4:** `SERIES.md`
 
@@ -72,7 +72,8 @@ Part 2 is built the same way and reuses the characters, the street and the rende
 | New sets: note close-ups with handwriting that writes itself on, the carved umbrella handle, inside Café Lumen, the boy as barista (back and front view, mug), the café's A-frame chalkboard sign | `tools/toon_cafe.py` (handwriting fonts in `assets/fonts`, SIL OFL) |
 | Characters: apron, wet hair for Maya, blush, raised brows | `tools/toon_chars.py` |
 | Shot list (30 shots, including a "PREVIOUSLY" recap made of real Part 1 shots) | `part2/toon_edit.py` |
-| Word cues: every cut is `at("phrase")` in the voiceover, so the edit re-times itself to any recording | `part2/audio/voiceover_words.json`, or `…_provisional.json` until it exists |
+| Voiceover with word timings: Kokoro (open-source TTS, Apache-2.0, voice `af_heart`), run locally on the CPU. It is an AI voice, and a different one from Part 1's narrator | `tools/tts_kokoro.py` → `part2/audio/voiceover.wav`, `…_words.json` |
+| Word cues: every cut is `at("phrase")` in the voiceover, so the edit re-times itself to any recording | `part2/audio/voiceover_words.json` (`…_provisional.json` is the fallback when there is no recording) |
 | Music placed on those cues | `tools/compose_part2.py` |
 | Sound effects: paper, pen, door bell, heartbeat, riser, mug crash | `tools/make_sfx_p2.py` |
 | Mix (rain follows each shot and is muffled inside the café; ducking; −14 LUFS) | `tools/mix_part2.py` |
@@ -81,10 +82,20 @@ Part 2 is built the same way and reuses the characters, the street and the rende
 
 Run these from `umbrella-girl/`.
 
-1. **Voiceover:** record `part2/audio/voiceover_script.txt`. Save it as `part2/audio/voiceover.wav` (or `.mp3`) and its word timings as `part2/audio/voiceover_words.json` (`[word, start, end]`).
+1. **Voiceover.** The committed `part2/audio/voiceover.wav` and `voiceover_words.json` came from Kokoro:
+
+   ```bash
+   pip install kokoro-onnx soundfile
+   # model files (~350 MB) from github.com/thewh1teagle/kokoro-onnx/releases (model-files-v1.0):
+   #   kokoro-v1.0.onnx, voices-v1.0.bin  -> put both in MODEL_DIR
+   python3 tools/tts_kokoro.py MODEL_DIR part2/audio/voiceover_script.txt part2/audio
+   ```
+
+   To use another voice (ElevenLabs, or your own recording), replace both files. The words file is `[word, start, end]`, and every shot re-times itself.
 2. Run the build:
 
 ```bash
+export PYTHONPATH=tools
 python3 tools/compose_part2.py part2/toon_edit.py part2/audio/score_part2.mid
 fluidsynth -ni -q -g 0.7 -r 44100 -F part2/audio/score_part2_dry.wav \
     /usr/share/sounds/sf2/FluidR3_GM.sf2 part2/audio/score_part2.mid
@@ -103,12 +114,13 @@ ffmpeg -i part2/out/toon_noaudio.mp4 -i part2/audio/mix_part2.wav -map 0:v -map 
 ## Making Part 3 (and later parts)
 
 1. **Script.** Write it from `SERIES.md`: about 150 words of voiceover, which is roughly 55 s.
-2. **Voiceover.** Use the same voice ("Belle B", eleven_v4) and ask for word timestamps. Save them as `partN/audio/voiceover_words.json` in the same `[word, start, end]` format.
+2. **Voiceover.** Part 2 uses Kokoro `af_heart` (free, local), so Part 3 should use it too: `python3 tools/tts_kokoro.py MODEL_DIR partN/audio/voiceover_script.txt partN/audio`. Tune the pauses in its `OVERRIDE` table.
+   - ElevenLabs "Belle B" (Part 1's voice) also works when there are enough credits; ask for word timestamps and save them as `partN/audio/voiceover_words.json` in the same `[word, start, end]` format.
    - If you want no AI anywhere, record your own voice instead and get the word timings with any forced-aligner (for example `whisperx`).
-3. **New sets and props.** Part 2 needs the inside of Café Lumen and the notes tied to the umbrella. Add them to `tools/toon_world.py` as new `draw_*` functions; the characters in `tools/toon_chars.py` are reused as they are.
-4. **Edit.** Copy `part1/toon_edit.py` to `partN/toon_edit.py`. Each shot is a small function `fn(u, t)` that returns:
+3. **New sets and props.** Café Lumen's interior, the note close-ups and the barista already exist in `tools/toon_cafe.py`. Add new places as `draw_*` / `render_*` functions there or in `tools/toon_world.py`; the characters in `tools/toon_chars.py` are reused as they are.
+4. **Edit.** Copy `part2/toon_edit.py` to `partN/toon_edit.py` (it cues every cut to words with `at("phrase")`, and can reuse Part 1 and 2 shots for a recap). Each shot is a small function `fn(u, t)` that returns:
    - the camera `(x, y, zoom)`;
    - time of day, rain and focus;
    - the characters' positions and poses (`turn`, `look`, `smile`, `blink`, `arms`, `step`…).
-5. **Music.** Copy `tools/compose_music.py`, change the chords and melody, and put the swell where the twist lands.
+5. **Music.** Copy `tools/compose_part2.py`, change the chords and melody, and put the swell where the twist lands.
 6. **Mix and render** with the commands above.

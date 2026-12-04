@@ -10,6 +10,8 @@ Keep the characters, wardrobe, the navy umbrella with its wooden handle, bus 14,
 
 The narrator changes in Part 3. This gives the series a second "season" without new characters.
 
+**Voices:** Part 1 is ElevenLabs "Belle B". Part 2 is Kokoro `af_heart` (free, open source, made locally with `tools/tts_kokoro.py`). For his point of view in Part 3, use a Kokoro male voice such as `am_michael` or `am_adam` (set `VOICE` in the script), and keep `af_heart` for Maya's lines.
+
 ---
 
 ## Part 1: "Every Time It Rained" ✅ (done)
