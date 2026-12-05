@@ -177,6 +177,9 @@ class Renderer:
             img = ST.render_tracks(self, st, t)
         elif kind == "insert":
             img = ST.render_insert(self, st, t)
+        elif kind == "custom":
+            # a set drawn by another project's module: st["render"](renderer, st, t)
+            img = st["render"](self, st, t)
         else:
             img = self._render_stop(st, t)
         return self._post(img, st, t)
@@ -437,6 +440,8 @@ class Renderer:
                 k = E.ease_out(min(age / 0.18, 1.0))
                 it["scale"] = 1.0 + 0.6 * (1 - k)
                 it["alpha"] = min(k * 1.2, 1.0) * fade_out
+            elif anim == "cut":      # no fade at all (a counter rolling frame by frame)
+                it["alpha"] = 1.0
             elif anim == "pop":
                 k = E.ease_out(min(age / 0.25, 1.0))
                 it["scale"] = 0.85 + 0.15 * k

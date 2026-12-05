@@ -1,0 +1,63 @@
+{
+  "voices": {
+    "rose": "af_heart",
+    "tom": "am_michael",
+    "tomold": "am_michael"
+  },
+  "default": "rose",
+  "speed": 0.94,
+  "speeds": {
+    "tom": 0.9,
+    "tomold": 0.78
+  },
+  "lead_in": 0.3,
+  "pause": {
+    "...": 0.4,
+    "?": 0.45,
+    ".": 0.32,
+    ":": 0.2
+  },
+  "override": {
+    "He sent me a paper plane every morning...": {"speed": 0.9, "pause": 0.3},
+    "for sixty-two years.": {"speed": 0.88, "pause": 0.85},
+    "The first one hit my window when I was eighteen.": {"pause": 0.45},
+    "Good morning.": {"pause": 0.6},
+    "Third floor.": {"pause": 0.25},
+    "I didn't even know his name.": {"pause": 0.5},
+    "So I folded one back...": {"pause": 0.45},
+    "It didn't make it.": {"pause": 0.75},
+    "Sharper wings.": {"pause": 0.2},
+    "Try again tomorrow.": {"pause": 0.6},
+    "Every morning...": {"pause": 0.25},
+    "another plane.": {"pause": 0.6},
+    "On my worst day, I didn't even open the window.": {"speed": 0.9, "pause": 0.55},
+    "You look sad today.": {"pause": 0.55},
+    "The next one said:": {"pause": 0.3},
+    "Smile for me.": {"pause": 0.6},
+    "So I did.": {"speed": 0.88, "pause": 0.7},
+    "Rain.": {"speed": 1.0, "pause": 0.12},
+    "Snow.": {"speed": 1.0, "pause": 0.12},
+    "Birthdays.": {"speed": 1.0, "pause": 0.12},
+    "Bad days.": {"speed": 1.0, "pause": 0.25},
+    "Every single morning...": {"pause": 0.3},
+    "a plane.": {"pause": 0.9},
+    "Then one morning...": {"speed": 0.88, "pause": 0.55},
+    "nothing.": {"speed": 0.85, "pause": 0.9},
+    "I waited by the window all day.": {"speed": 0.9, "pause": 0.6},
+    "At sunset, one plane came.": {"pause": 0.35},
+    "The writing was shaking.": {"speed": 0.9, "pause": 0.6},
+    "Sorry I'm late.": {"pause": 0.35},
+    "My hands aren't what they used to be.": {"pause": 1.5},
+    "We were eighteen when it started.": {"speed": 0.9, "pause": 0.55},
+    "We're eighty now.": {"speed": 0.88, "pause": 1.0},
+    "Married fifty-nine years.": {"pause": 0.3},
+    "He never missed a morning.": {"pause": 0.6},
+    "Now our rooms are across a courtyard again...": {"pause": 0.25},
+    "just like when we were eighteen.": {"pause": 0.65},
+    "So every morning, he still sends me a plane.": {"pause": 0.4},
+    "And every morning...": {"pause": 0.3},
+    "I send one back.": {"pause": 1.4},
+    "It took me sixty-two years...": {"pause": 0.3},
+    "but mine make it now.": {"speed": 0.9, "pause": 0.5}
+  }
+}
