@@ -809,7 +809,8 @@ def draw_plane(cv, x, y, s, fwd=(1, 0, 0), roll=0.0, col=PAPER, ink=None, shadow
         X = v[0] * f[0] + v[1] * left[0] + v[2] * u2[0]
         Y = v[0] * f[1] + v[1] * left[1] + v[2] * u2[1]
         Z = v[0] * f[2] + v[1] * left[2] + v[2] * u2[2]
-        return (x + X * s * 0.62, y - Z * s * 0.62 * 0.95 - Y * s * 0.62 * 0.3), Y * 0.94 + Z * 0.3
+        # seen from a little above, so the wings always read
+        return (x + X * s * 0.62, y - (Z * 0.8 + Y * 0.58) * s * 0.62), Y * 0.8 - Z * 0.58
 
     P2 = {k: proj(v) for k, v in _PLANE_V.items()}
     faces = []
@@ -830,7 +831,7 @@ def draw_plane(cv, x, y, s, fwd=(1, 0, 0), roll=0.0, col=PAPER, ink=None, shadow
     for depth, a_, b_, c_, lum in faces:
         pth = poly([P2[a_][0], P2[b_][0], P2[c_][0]])
         cv.drawPath(pth, fill(shade(col, lum), alpha))
-        cv.drawPath(pth, stroke(shade(col, 0.62), max(0.8, s * 0.012), a=0.5 * alpha))
+        cv.drawPath(pth, stroke(shade(col, 0.55), max(1.2, s * 0.014), a=(0.85 if s < 120 else 0.5) * alpha))
     if ink and s > 60:   # a hint of the writing showing through the wing
         p0, p1 = P2["N"][0], P2["T"][0]
         for k in range(3):
@@ -1633,6 +1634,18 @@ def _floor(cv, P, era, t, snow=0.0, wet=0.0):
         cv.drawRect(skia.Rect.MakeLTRB(-1200, 900, W + 1200, H + 1400), fill(P["sky_top"], 0.25 * wet))
 
 
+def plane_trail(cv, pts, s, alpha=1.0):
+    """the dotted line a plane leaves behind it, like the doodle on his notes"""
+    if len(pts) < 2:
+        return
+    n = len(pts)
+    for i in range(n - 1):
+        a = (i + 1) / n
+        p = stroke("#ffffff", max(2.0, s * 0.05), a=0.6 * a * alpha, cap="round")
+        p.setPathEffect(skia.DashPathEffect.Make([max(4.0, s * 0.12), max(6.0, s * 0.16)], 0))
+        cv.drawLine(*pts[i], *pts[i + 1], p)
+
+
 def _planes(cv, cam, planes, lo=-1e9, hi=1e9):
     """planes: [(plane dict, depth)]; depth None = screen space (a chase camera)"""
     for pl, depth in planes:
@@ -1644,6 +1657,8 @@ def _planes(cv, cam, planes, lo=-1e9, hi=1e9):
             cv.save()
         else:
             cam.layer(cv, depth).__enter__()
+        if pl.get("trail"):
+            plane_trail(cv, pl["trail"], pl["s"], pl.get("alpha", 1.0))
         draw_plane(cv, pl["x"], pl["y"], pl["s"], pl.get("fwd", (1, 0, 0)), pl.get("roll", 0.0),
                    ink=pl.get("ink"), alpha=pl.get("alpha", 1.0), shadow=pl.get("shadow"))
         cv.restore()

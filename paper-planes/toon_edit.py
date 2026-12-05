@@ -120,11 +120,13 @@ C = dict(
 C["last"] = end("make it now") + 0.15
 C["endcard"] = C["last"] + 0.95
 DURATION = round(C["endcard"] + 4.7, 2)
+C["duration"] = DURATION
+CUES = C                                       # the name the music and mix scripts look for
 C["hit"] = at("hit") - 0.05                    # the first plane taps her window
 C["tap2"] = at("didn't even open") + 0.35       # the plane in the rain
 C["release_t"] = at("sends me") - 0.1           # old Tom lets go
 C["release_r"] = at("send one back") + 0.15     # old Rose lets go
-C["arrive"] = at("make it") + 0.05              # her plane reaches his hand
+C["arrive"] = at("make it now") + 0.05              # her plane reaches his hand
 
 DAWN, DAY_, RAIN, SNOW, SUNSET = "dawn", "day", "rain", "snow", "sunset"
 YOUNG, NOW = "young", "now"
@@ -183,9 +185,25 @@ def wide_cam(z=1.0, cx=540, cy=1000):
     return WD.Camera(cx, cy, z)
 
 
-def fly(u, p0, p1, **kw):
-    """a flight in the corner view (world coordinates) as a plane dict"""
-    return PP.flight(u, p0, p1, **kw)
+def track_cam(pl, z, follow=0.7, base=(540, 980)):
+    """a camera that leans toward the plane, so it stays big in frame"""
+    return WD.Camera(lerp(base[0], pl["x"], follow), lerp(base[1], pl["y"], follow), z)
+
+
+def fly(u, p0, p1, trail=0.28, **kw):
+    """a flight in the corner view (world coordinates) as a plane dict, with
+    the dotted trail of where it has just been"""
+    pl = PP.flight(u, p0, p1, **kw)
+    if trail:
+        pts = []
+        for i in range(12, 0, -1):
+            v = u - trail * i / 12
+            if v >= 0:
+                q = PP.flight(v, p0, p1, **kw)
+                pts.append((q["x"], q["y"]))
+        pts.append((pl["x"], pl["y"]))
+        pl["trail"] = pts
+    return pl
 
 
 def blend(a, b, k):
@@ -199,7 +217,7 @@ def h_chase(u, t):
     k = u / (C["wide"])
     cx = lerp(HIS_SILL[0] - 60, lerp(HIS_SILL[0], HER_SILL[0], 0.45), ease_io(k))
     cy = lerp(HIS_SILL[1] - 60, HIS_SILL[1] - 140, k)
-    pl = dict(x=560 + 20 * math.sin(t * 2.2), y=980 + 26 * math.sin(t * 1.7 + 1), s=420,
+    pl = dict(x=560 + 20 * math.sin(t * 2.2), y=980 + 26 * math.sin(t * 1.7 + 1), s=520,
               fwd=(-1, -0.45, 0.06 + 0.05 * math.sin(t * 1.7)), roll=-12 + 8 * math.sin(t * 1.4))
     return corner(tod=DAWN, era=NOW, season="autumn", cam=WD.Camera(cx, cy, 2.3), planes=[(pl, None)],
                   rose=None, tom=None, open_rose=1.0, open_tom=1.0, sun=(540, 470, 36, "#ffd59a"), care=False,
@@ -209,8 +227,8 @@ def h_chase(u, t):
 def h_wide(u, t):
     k = (t - C["wide"]) / (C["catch"] - C["wide"])
     v = lerp(0.42, 1.0, k)
-    pl = fly(v, HIS_HAND, HER_SILL, arc=-170, s0=46, s1=40)
-    return corner(tod=DAWN, era=NOW, season="autumn", cam=wide_cam(lerp(1.08, 1.16, k), 540, 1020),
+    pl = fly(v, HIS_HAND, HER_SILL, arc=-170, s0=100, s1=90)
+    return corner(tod=DAWN, era=NOW, season="autumn", cam=track_cam(pl, lerp(1.45, 1.6, k), 0.45),
                   planes=[(pl, 1.0)] if v < 0.99 else [], rose=None, tom=None, care=False,
                   sun=(540, 470, 36, "#ffd59a"))
 
@@ -327,14 +345,14 @@ def s_fold(u, t):
 
 def s_fail(u, t):
     k = clamp(u / 1.35)
-    pl = fly(k, HER_HAND, HIS_SILL, arc=-120, s0=44, s1=50, dive=1.35)
+    pl = fly(k, HER_HAND, HIS_SILL, arc=-120, s0=90, s1=100, dive=1.35)
     pl["y"] = min(pl["y"], 1760)
     if pl["y"] >= 1760:
         pl["fwd"] = (1, 0.2, -0.02)
         pl["roll"] = 20
     who_r = rose(0.0, arms="throw", k=clamp(0.55 + u * 1.2), smile=0.3, look=0.4)
     who_t = tom(0.0, arms="rest", smile=0.5 * ramp(u, 1.0, 1.4), look=0.0)
-    return corner(tod=DAY_, era=YOUNG, cam=wide_cam(1.25, 560, 1250), rose=who_r, tom=who_t,
+    return corner(tod=DAY_, era=YOUNG, cam=track_cam(pl, 1.9, 0.75, base=(300, 1000)), rose=who_r, tom=who_t,
                   planes=[(pl, 1.0)], sun=None)
 
 
@@ -360,8 +378,8 @@ def s_every_a(u, t):
 
 def s_every_b(u, t):
     k = (t - C["every_b"]) / (C["worst"] - C["every_b"])
-    pl = fly(clamp(k * 1.1), HIS_HAND, HER_SILL, arc=-200, s0=46, s1=40)
-    return corner(tod=DAY_, era=YOUNG, cam=wide_cam(lerp(1.1, 1.2, k), 540, 1050),
+    pl = fly(clamp(k * 1.1), HIS_HAND, HER_SILL, arc=-200, s0=100, s1=90)
+    return corner(tod=DAY_, era=YOUNG, cam=track_cam(pl, lerp(1.3, 1.4, k), 0.35),
                   rose=rose(0.0, arms="wave", smile=0.6), tom=tom(0.0, arms="rest", smile=0.6),
                   planes=[(pl, 1.0)] if k < 0.9 else [])
 
@@ -421,9 +439,9 @@ def s_did(u, t):
 # =================================================================== seasons
 def montage_corner(k, tod, season="summer", era=YOUNG, snow=0.0, rain=0.0, leaves=0.0, zoom=1.15, u0=0.15,
                    u1=0.95, who=True, **kw):
-    pl = fly(lerp(u0, u1, k), HIS_HAND, HER_SILL, arc=-200, s0=46, s1=40)
+    pl = fly(lerp(u0, u1, k), HIS_HAND, HER_SILL, arc=-200, s0=100, s1=90)
     st = corner(tod=tod, era=era, season=season, snow=snow, snowfall=snow, rain=rain, leaves=leaves,
-                cam=wide_cam(zoom + 0.05 * k, 540, 1040), planes=[(pl, 1.0)],
+                cam=track_cam(pl, zoom + 0.2 + 0.05 * k, 0.3), planes=[(pl, 1.0)],
                 rose=rose(0.0, arms="sill", smile=0.5) if who else None,
                 tom=tom(0.0, arms="rest", smile=0.5) if who else None, washing=rain == 0 and snow == 0,
                 drops=rain)
@@ -482,8 +500,9 @@ def s_aplane(u, t):
 
     def bg(cv, tt):
         P = PP.palette(DAWN)
-        PP.sky(cv, P, tt * 3, rect=(0, 0, 1080, 1920), sun=(300, 1200, 70, "#ffd59a"), clouds=1.0, seed=3)
-    return insert(tod=DAWN, items=[item], bg=("#e6a083", "#fde1bf"), bokeh=10, seed=11, bg_fn=bg, bg_blur=4)
+        P.update(sky_top="#b4585a", sky_bot="#f6b77c")
+        PP.sky(cv, P, tt * 3, rect=(0, 0, 1080, 1920), sun=(300, 1250, 70, "#ffe0a8"), clouds=1.0, seed=3)
+    return insert(tod=DAWN, items=[item], bg=("#b4585a", "#f6b77c"), bokeh=10, seed=11, bg_fn=bg, bg_blur=3)
 
 
 # =================================================================== nothing
@@ -631,8 +650,8 @@ def s_sendback(u, t):
 def s_took(u, t):
     d = C["makeit"] - C["took"]
     k = u / d
-    pl = fly(lerp(0.05, 0.8, k), HER_HAND, HIS_SILL, arc=-230, s0=40, s1=46)
-    return corner(tod=DAWN, era=NOW, season="autumn", cam=wide_cam(lerp(1.15, 1.25, k), lerp(500, 600, k), 1060),
+    pl = fly(lerp(0.05, 0.8, k), HER_HAND, HIS_SILL, arc=-230, s0=90, s1=100)
+    return corner(tod=DAWN, era=NOW, season="autumn", cam=track_cam(pl, lerp(1.5, 1.7, k), 0.55),
                   rose=rose(1.0, arms="sill", smile=0.8), tom=tom(1.0, arms="catch", k=0.3, smile=0.7),
                   planes=[(pl, 1.0)], sun=(540, 470, 36, "#ffd59a"), leaves=0.25, care=True, walk=1.0)
 
@@ -663,7 +682,7 @@ def s_last(u, t):
 
 def s_end(u, t):
     k = u / (DURATION - C["endcard"])
-    pl = fly(clamp(k * 0.9 + 0.05), HIS_HAND, HER_SILL, arc=-200, s0=46, s1=40)
+    pl = fly(clamp(k * 0.9 + 0.05), HIS_HAND, HER_SILL, arc=-200, s0=100, s1=90)
     st = corner(tod=DAWN, era=NOW, season="autumn", cam=wide_cam(lerp(1.2, 1.0, ease_out(k)), 540, 1000),
                 rose=rose(1.0, arms="sill", smile=0.8), tom=tom(1.0, arms="wave", smile=0.8),
                 planes=[(pl, 1.0)] if k < 0.95 else [], sun=(540, 470, 36, "#ffd59a"), leaves=0.25)
@@ -779,7 +798,7 @@ def build():
         dict(t=t0 + 1.45, item=dict(font=E.F_XBOLD, size=56, text="you'd fold one for", cx=W2, cy=1074, stroke=5,
                                     fill=WHITE, emoji=("\U0001F49B", 52))),
     ])
-    mute = [(c["note1"], c["pov"]), (c["note2"], c["every"]), (c["sad"], c["nxt"]), (c["smile"], c["did"]),
+    mute = [(0.0, c["first"]), (c["note1"], c["pov"]), (c["note2"], c["every"]), (c["sad"], c["nxt"]), (c["smile"], c["did"]),
             (c["bday"], c["bad"]), (c["shaking"], c["eighteen"])]
     return T.ToonEdit(duration=DURATION, shots=shots, words=WORDS, caption_until=c["endcard"] - 0.05, hook=hook,
                       end_card=end_card, caption_y=1290, overlays=overlays, caption_mute=mute)
