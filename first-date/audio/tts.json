@@ -1,0 +1,178 @@
+{
+  "voices": {
+    "lily": "af_bella",
+    "henry": "bm_george",
+    "ellie": "bf_emma"
+  },
+  "langs": {
+    "henry": "en-gb",
+    "ellie": "en-gb"
+  },
+  "default": "lily",
+  "speed": 0.95,
+  "speeds": {
+    "henry": 0.9,
+    "ellie": 0.9
+  },
+  "lead_in": 0.25,
+  "pause": {
+    "...": 0.38,
+    "?": 0.5,
+    ".": 0.38,
+    ":": 0.2
+  },
+  "override": {
+    "My grandpa has been on twelve hundred first dates...": {
+      "speed": 0.92,
+      "pause": 0.3
+    },
+    "with the same woman.": {
+      "speed": 0.88,
+      "pause": 0.6
+    },
+    "Every morning at ten, he puts on his best suit, buys one yellow rose...": {
+      "pause": 0.22
+    },
+    "and walks to the bench by the lake.": {
+      "pause": 0.55
+    },
+    "Excuse me.": {
+      "pause": 0.2
+    },
+    "Is this seat taken?": {
+      "pause": 0.5
+    },
+    "It is now.": {
+      "pause": 0.5
+    },
+    "Would you...": {
+      "pause": 0.3
+    },
+    "go on a date with me?": {
+      "pause": 0.55
+    },
+    "I don't usually do this...": {
+      "pause": 0.35
+    },
+    "but yes.": {
+      "pause": 0.7
+    },
+    "So how can it be a first date...": {
+      "pause": 0.25
+    },
+    "every time?": {
+      "pause": 0.5
+    },
+    "Because by tonight...": {
+      "speed": 0.9,
+      "pause": 0.45
+    },
+    "she won't remember him.": {
+      "speed": 0.88,
+      "pause": 0.8
+    },
+    "They've been married fifty-five years.": {
+      "pause": 0.45
+    },
+    "First she forgot her keys...": {
+      "pause": 0.25
+    },
+    "then our names...": {
+      "pause": 0.35
+    },
+    "then him.": {
+      "speed": 0.85,
+      "pause": 0.75
+    },
+    "So Grandpa stopped trying to make her remember...": {
+      "pause": 0.25
+    },
+    "and started making her fall in love.": {
+      "pause": 0.2
+    },
+    "Every single morning.": {
+      "pause": 0.55
+    },
+    "He writes down every date.": {
+      "pause": 0.45
+    },
+    "Date one.": {
+      "pause": 0.3
+    },
+    "She said yes.": {
+      "pause": 0.4
+    },
+    "Date nine hundred and seven.": {
+      "pause": 0.3
+    },
+    "She held my hand.": {
+      "pause": 0.7
+    },
+    "Until date twelve hundred and one.": {
+      "speed": 0.88,
+      "pause": 1.0
+    },
+    "I'm sorry...": {
+      "pause": 0.35
+    },
+    "I'm waiting for someone.": {
+      "pause": 0.8
+    },
+    "Who?": {
+      "speed": 0.85,
+      "pause": 0.7
+    },
+    "My husband.": {
+      "pause": 0.4
+    },
+    "He comes every morning at ten...": {
+      "pause": 0.25
+    },
+    "with a yellow rose.": {
+      "pause": 0.6
+    },
+    "I can't remember his face...": {
+      "pause": 0.35
+    },
+    "but I know he'll come.": {
+      "pause": 1.5
+    },
+    "Then...": {
+      "pause": 0.35
+    },
+    "may I wait with you?": {
+      "pause": 1.3
+    },
+    "She looked at the rose...": {
+      "speed": 0.9,
+      "pause": 0.5
+    },
+    "then at him.": {
+      "speed": 0.9,
+      "pause": 1.0
+    },
+    "You're late, Henry.": {
+      "speed": 0.85,
+      "pause": 1.1
+    },
+    "I'm here now, love.": {
+      "speed": 0.85,
+      "pause": 0.9
+    },
+    "Just for a moment...": {
+      "speed": 0.9,
+      "pause": 0.35
+    },
+    "she remembered.": {
+      "speed": 0.88,
+      "pause": 0.9
+    },
+    "Tomorrow is date twelve hundred and two.": {
+      "pause": 0.35
+    },
+    "He's already bought the rose.": {
+      "speed": 0.9,
+      "pause": 0.5
+    }
+  }
+}

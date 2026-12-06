@@ -18,6 +18,8 @@ Per-part settings: if a `tts.json` sits next to the script it overrides the
 defaults below: {"voices": {"leo": "am_fenrir", "maya": "af_heart"},
 "default": "leo", "speed": 0.95, "speeds": {"maya": 0.88}, "lead_in": 0.3,
 "pause": {...}, "override": {sentence: {speed, pause}}} (see part3/audio/tts.json).
+Optional "langs": {"henry": "en-gb"} sets a speaker's phonemizer language
+(British voices sound right with "en-gb"; the default is "en-us").
 A speaker tag such as [maya] in the script switches the voice from there on;
 any other [tag] is a delivery note and is not spoken.
 """
@@ -135,7 +137,8 @@ def main(model_dir, script_path, out_dir):
         o = overrides.get(s, {})
         voice = voices.get(who, VOICE)
         sp = o.get("speed", cfg.get("speeds", {}).get(who, speed0))
-        x, sr = k.create(s, voice=voice, speed=sp, lang="en-us", trim=False)
+        lang = cfg.get("langs", {}).get(who, "en-us")
+        x, sr = k.create(s, voice=voice, speed=sp, lang=lang, trim=False)
         x = trim(x.astype(np.float32), sr)
         dur = len(x) / sr
         words = s.split()
