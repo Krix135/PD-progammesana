@@ -20,6 +20,8 @@ defaults below: {"voices": {"leo": "am_fenrir", "maya": "af_heart"},
 "pause": {...}, "override": {sentence: {speed, pause}}} (see part3/audio/tts.json).
 Optional "langs": {"henry": "en-gb"} sets a speaker's phonemizer language
 (British voices sound right with "en-gb"; the default is "en-us").
+A voice may also be a blend of Kokoro voices, "am_michael:0.6+am_onyx:0.4"
+(their style vectors are mixed by weight).
 A speaker tag such as [maya] in the script switches the voice from there on;
 any other [tag] is a delivery note and is not spoken.
 """
@@ -119,6 +121,15 @@ def word_times(words, phon, segs, dur):
     return out
 
 
+def voice_style(k, voice):
+    """a Kokoro voice name, or a weighted blend "a:0.6+b:0.4" of voices"""
+    if "+" not in voice:
+        return voice
+    parts = [(v.split(":")[0], float(v.split(":")[1]) if ":" in v else 1.0) for v in voice.split("+")]
+    tot = sum(w for _, w in parts)
+    return sum(k.get_voice_style(v) * (w / tot) for v, w in parts).astype(np.float32)
+
+
 def main(model_dir, script_path, out_dir):
     import soundfile as sf
     from kokoro_onnx import Kokoro
@@ -135,7 +146,7 @@ def main(model_dir, script_path, out_dir):
     pieces, words_out = [], []
     for s, who in sentences(text, voices, cfg.get("default")):
         o = overrides.get(s, {})
-        voice = voices.get(who, VOICE)
+        voice = voice_style(k, voices.get(who, VOICE))
         sp = o.get("speed", cfg.get("speeds", {}).get(who, speed0))
         lang = cfg.get("langs", {}).get(who, "en-us")
         x, sr = k.create(s, voice=voice, speed=sp, lang=lang, trim=False)
