@@ -1,0 +1,166 @@
+{
+  "voices": {
+    "nar": "am_fenrir:0.6+am_puck:0.4",
+    "her": "af_bella",
+    "drv": "bm_george"
+  },
+  "default": "nar",
+  "speed": 0.94,
+  "speeds": {
+    "her": 0.9,
+    "drv": 0.9
+  },
+  "langs": {
+    "drv": "en-gb"
+  },
+  "lead_in": 0.2,
+  "pause": {
+    "...": 0.32,
+    "?": 0.35,
+    ".": 0.32,
+    ":": 0.2,
+    "!": 0.4
+  },
+  "override": {
+    "I had one night left to tell her...": {
+      "speed": 0.9,
+      "pause": 0.55
+    },
+    "For seven months, I took the last bus home.": {
+      "pause": 0.2
+    },
+    "The eleven forty.": {
+      "pause": 0.4
+    },
+    "Third row.": {
+      "pause": 0.2
+    },
+    "Window seat.": {
+      "pause": 0.2
+    },
+    "Always a book.": {
+      "pause": 0.4
+    },
+    "I sat two rows back.": {
+      "pause": 0.2
+    },
+    "But I noticed things.": {
+      "pause": 0.3
+    },
+    "She always said goodnight to the driver.": {
+      "pause": 0.55
+    },
+    "Then I got a job...": {
+      "pause": 0.2
+    },
+    "in another city.": {
+      "pause": 0.3
+    },
+    "Tomorrow, I'd be gone.": {
+      "speed": 0.92,
+      "pause": 0.55
+    },
+    "So I wrote her a note.": {
+      "pause": 0.35
+    },
+    "It took me eleven tries.": {
+      "pause": 0.5
+    },
+    "Her stop was next.": {
+      "pause": 0.22
+    },
+    "My hands were shaking.": {
+      "pause": 0.35
+    },
+    "I stood up...": {
+      "speed": 0.92,
+      "pause": 0.25
+    },
+    "and she turned around first.": {
+      "speed": 0.9,
+      "pause": 0.6
+    },
+    "She pressed a note into my hand...": {
+      "pause": 0.2
+    },
+    "and got off.": {
+      "pause": 0.6
+    },
+    "Hi.": {
+      "speed": 0.86,
+      "pause": 0.25
+    },
+    "I'm the girl in the third row.": {
+      "speed": 0.88,
+      "pause": 0.3
+    },
+    "I've wanted to say hello for seven months.": {
+      "speed": 0.86,
+      "pause": 0.5
+    },
+    "It was my note.": {
+      "speed": 0.9,
+      "pause": 0.3
+    },
+    "Almost word for word.": {
+      "speed": 0.9,
+      "pause": 0.55
+    },
+    "The doors were closing.": {
+      "pause": 0.3
+    },
+    "Well?": {
+      "speed": 0.9,
+      "pause": 0.2
+    },
+    "Go on, son.": {
+      "speed": 0.88,
+      "pause": 0.35
+    },
+    "So I jumped.": {
+      "pause": 0.55
+    },
+    "She was waiting under the streetlight.": {
+      "pause": 0.4
+    },
+    "Took you long enough.": {
+      "speed": 0.92,
+      "pause": 0.45
+    },
+    "Hers took twelve tries.": {
+      "pause": 0.55
+    },
+    "Turns out, the driver told her I was moving.": {
+      "pause": 0.55
+    },
+    "I still moved.": {
+      "pause": 0.3
+    },
+    "A year later...": {
+      "speed": 0.92,
+      "pause": 0.2
+    },
+    "so did she.": {
+      "pause": 0.6
+    },
+    "Now we take the last bus home...": {
+      "speed": 0.9,
+      "pause": 0.2
+    },
+    "in the same row.": {
+      "speed": 0.86,
+      "pause": 0.5
+    },
+    "Two hundred and twelve nights...": {
+      "speed": 0.92,
+      "pause": 0.2
+    },
+    "and I never said a word.": {
+      "pause": 0.45
+    },
+    "I'm the guy two rows back.": {
+      "speed": 0.9,
+      "pause": 0.25
+    }
+  }
+}
