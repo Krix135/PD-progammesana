@@ -1,0 +1,194 @@
+{
+  "voices": {
+    "mia": "af_heart",
+    "theo": "am_michael:0.55+am_puck:0.45"
+  },
+  "default": "mia",
+  "speed": 0.99,
+  "speeds": {
+    "theo": 0.93
+  },
+  "lead_in": 0.2,
+  "pause": {
+    "...": 0.32,
+    "?": 0.35,
+    ".": 0.32,
+    ":": 0.2,
+    "!": 0.4
+  },
+  "override": {
+    "We shared a locker for a whole year...": {
+      "speed": 0.95,
+      "pause": 0.26
+    },
+    "and never met.": {
+      "speed": 0.95,
+      "pause": 0.51
+    },
+    "I work days.": {
+      "pause": 0.17
+    },
+    "He works nights.": {
+      "pause": 0.34
+    },
+    "We missed each other by twenty minutes.": {
+      "pause": 0.21
+    },
+    "Every single day.": {
+      "pause": 0.42
+    },
+    "Locker one-seventeen.": {
+      "pause": 0.26
+    },
+    "Top shelf, mine.": {
+      "pause": 0.17
+    },
+    "Bottom shelf, his.": {
+      "pause": 0.34
+    },
+    "It started with a sticky note.": {
+      "pause": 0.38
+    },
+    "Sorry, I borrowed your good pen.": {
+      "speed": 0.93,
+      "pause": 0.17
+    },
+    "Night guy.": {
+      "speed": 0.91,
+      "pause": 0.38
+    },
+    "So I wrote back.": {
+      "pause": 0.3
+    },
+    "Keep it.": {
+      "speed": 0.97,
+      "pause": 0.13
+    },
+    "Also, bed six steals pudding.": {
+      "speed": 0.97,
+      "pause": 0.17
+    },
+    "Day girl.": {
+      "speed": 0.95,
+      "pause": 0.38
+    },
+    "After that...": {
+      "pause": 0.13
+    },
+    "it was every day.": {
+      "pause": 0.3
+    },
+    "Notes.": {
+      "pause": 0.1
+    },
+    "Snacks.": {
+      "pause": 0.1
+    },
+    "Terrible jokes.": {
+      "pause": 0.34
+    },
+    "He left me coffee.": {
+      "pause": 0.13
+    },
+    "Still warm.": {
+      "pause": 0.3
+    },
+    "I left him clementines with little faces.": {
+      "pause": 0.42
+    },
+    "After the worst shift of my life, I wrote one word.": {
+      "speed": 0.95,
+      "pause": 0.26
+    },
+    "Rough.": {
+      "speed": 0.91,
+      "pause": 0.51
+    },
+    "The next morning...": {
+      "speed": 0.97,
+      "pause": 0.3
+    },
+    "You did everything right.": {
+      "speed": 0.91,
+      "pause": 0.21
+    },
+    "Eat something.": {
+      "speed": 0.91,
+      "pause": 0.21
+    },
+    "I'm proud of you.": {
+      "speed": 0.89,
+      "pause": 0.51
+    },
+    "I didn't know his face.": {
+      "pause": 0.17
+    },
+    "Only his handwriting.": {
+      "pause": 0.42
+    },
+    "Once, I stayed late to meet him.": {
+      "pause": 0.21
+    },
+    "Then a code was called.": {
+      "pause": 0.38
+    },
+    "By the time I got back...": {
+      "pause": 0.17
+    },
+    "he was gone.": {
+      "pause": 0.51
+    },
+    "Three hundred and sixty-four notes.": {
+      "pause": 0.38
+    },
+    "Then, one morning, there was only one.": {
+      "speed": 0.95,
+      "pause": 0.51
+    },
+    "Look up.": {
+      "speed": 0.89,
+      "pause": 0.68
+    },
+    "He was standing right there.": {
+      "speed": 0.97,
+      "pause": 0.26
+    },
+    "Two coffees.": {
+      "pause": 0.21
+    },
+    "And a day shift badge.": {
+      "pause": 0.42
+    },
+    "He'd swapped to my shift...": {
+      "speed": 0.95,
+      "pause": 0.17
+    },
+    "just to meet me.": {
+      "speed": 0.93,
+      "pause": 0.51
+    },
+    "Hi.": {
+      "speed": 0.91,
+      "pause": 0.21
+    },
+    "I'm the night guy.": {
+      "speed": 0.91,
+      "pause": 0.42
+    },
+    "You're taller than your handwriting.": {
+      "speed": 0.99,
+      "pause": 0.51
+    },
+    "Now we work the same shift...": {
+      "speed": 0.97,
+      "pause": 0.21
+    },
+    "and we still leave notes.": {
+      "pause": 0.26
+    },
+    "On our fridge.": {
+      "speed": 0.93,
+      "pause": 0.42
+    }
+  }
+}
