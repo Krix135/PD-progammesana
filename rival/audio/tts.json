@@ -1,0 +1,61 @@
+{
+  "voices": {
+    "iris": "af_bella:0.7+af_heart:0.3",
+    "leo": "am_fenrir:0.5+am_michael:0.5"
+  },
+  "default": "iris",
+  "speed": 1.02,
+  "speeds": {
+    "leo": 0.96
+  },
+  "lead_in": 0.15,
+  "pause": {
+    "...": 0.28,
+    "?": 0.32,
+    ".": 0.26,
+    ":": 0.18,
+    "!": 0.32
+  },
+  "override": {
+    "He was my biggest enemy...": {"speed": 0.97, "pause": 0.22},
+    "for four years.": {"speed": 0.97, "pause": 0.36},
+    "Leo Hart.": {"pause": 0.2},
+    "Number one...": {"pause": 0.16},
+    "I got a ninety-eight.": {"pause": 0.22},
+    "He got a ninety-nine.": {"pause": 0.34},
+    "He turned around...": {"pause": 0.24},
+    "and smiled at me.": {"pause": 0.34},
+    "That meant war.": {"speed": 0.96, "pause": 0.4},
+    "Every test.": {"pause": 0.1},
+    "Every quiz.": {"pause": 0.1},
+    "Every science fair.": {"pause": 0.32},
+    "When I won, I left him a note.": {"pause": 0.14},
+    "Lucky.": {"speed": 0.95, "pause": 0.26},
+    "When he won, I got one back.": {"pause": 0.36},
+    "There were twenty empty tables.": {"pause": 0.3},
+    "This one has the best light.": {"speed": 0.94, "pause": 0.42},
+    "Senior year.": {"pause": 0.16},
+    "The final exam.": {"pause": 0.22},
+    "The winner gives the graduation speech.": {"pause": 0.36},
+    "Ninety-nine...": {"speed": 0.92, "pause": 0.42},
+    "to ninety-eight.": {"speed": 0.97, "pause": 0.28},
+    "I beat him by one point.": {"pause": 0.46},
+    "Graduation day.": {"pause": 0.16},
+    "I walked up to the stage.": {"pause": 0.3},
+    "He passed me a note.": {"pause": 0.18},
+    "I thought it said lucky.": {"pause": 0.4},
+    "I only studied so hard so I'd have a reason to sit next to you in the library every night.": {"speed": 0.9, "pause": 0.55},
+    "Four years...": {"speed": 0.96, "pause": 0.2},
+    "he wasn't fighting me.": {"speed": 0.97, "pause": 0.28},
+    "He was just trying to stay close.": {"speed": 0.96, "pause": 0.44},
+    "So I changed my speech.": {"pause": 0.36},
+    "To Leo Hart.": {"speed": 0.95, "pause": 0.24},
+    "My rival.": {"speed": 0.95, "pause": 0.26},
+    "Same table tomorrow?": {"speed": 0.95, "pause": 0.5},
+    "He said yes.": {"pause": 0.44},
+    "Now we sit at that table...": {"pause": 0.18},
+    "side by side.": {"pause": 0.34},
+    "He still swears it was for the light.": {"pause": 0.26},
+    "That lamp was broken for four years.": {"speed": 0.98, "pause": 0.3}
+  }
+}
