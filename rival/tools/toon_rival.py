@@ -897,7 +897,15 @@ def sepia(img, k=1.0, grain=0.0, t=0.0, vig=0.5):
 
 
 def _finish(img, st, t, cam):
-    """the shared tail of every set: flash, sepia, darken, the overlays"""
+    """the shared tail of every set: confetti, flash, sepia, darken, the overlays"""
+    cf = st.get("confetti")
+    if cf:
+        from toon import over_premul
+        s3 = new_surface()
+        c3 = s3.getCanvas()
+        c3.clear(skia.Color4f(0, 0, 0, 0))
+        confetti(c3, t, cf[0], t0=cf[1])
+        img = over_premul(img, to_bgra_float(s3))
     if st.get("flash", 0) > 0:
         img = img + st["flash"] * np.array([0.95, 0.98, 1.0], np.float32)
     if st.get("sepia", 0) > 0:
@@ -962,6 +970,22 @@ def vs_badge(cv, x, y, s, k=1.0, t=0.0, a=1.0):
         cv.restore()
 
 
+def heart(cv, x, y, s, t=0.0, col="#e8283a"):
+    if s <= 0:
+        return
+    sc = s * (1 + 0.06 * math.sin(t * 7))
+    with Xf(cv, x, y, s=sc):
+        hp = skia.Path()
+        hp.moveTo(0, 110)
+        hp.cubicTo(-190, -10, -110, -170, 0, -70)
+        hp.cubicTo(110, -170, 190, -10, 0, 110)
+        cv.drawCircle(0, -10, 170, fill("#ffd0d8", 0.35, blur=60))
+        cv.drawPath(hp, stroke("#1a1208", 34))
+        cv.drawPath(hp, fill(col, shader=lin((0, -150), (0, 110), ["#ff5a6a", col])))
+        cv.drawPath(hp, stroke(GOLD, 9))
+        cv.drawPath(ellipse(-60, -70, 30, 18), fill("#ffffff", 0.5))
+
+
 def render_vs(R, st, t):
     """the hook: a split screen, her on red and him on blue, lightning down the
     seam.  st: iris / leo (bust dicts, x y s), slide (0..1, they slide in),
@@ -1023,7 +1047,10 @@ def render_vs(R, st, t):
         if pk > 0:
             name_plate(c3, 275, 1530, 0.95, "IRIS BELL", "RANK #1", RED, "#6a0a14", side=-1, k=pk)
             name_plate(c3, 805, 1680, 0.95, "LEO HART", "RANK #1", BLUE, "#0a2050", side=1, k=clamp(pk * 1.3 - 0.3))
-        vs_badge(c3, sx, st.get("vs_y", 1290), 0.95, k=st.get("vs", 1.0), t=t)
+        if st.get("heart"):
+            heart(c3, sx, st.get("vs_y", 1290) - 40, 1.0 * ease_out(clamp(st["heart"])), t)
+        else:
+            vs_badge(c3, sx, st.get("vs_y", 1290), 0.95, k=st.get("vs", 1.0), t=t)
     img = over_premul(img, to_bgra_float(s3))
     return _finish(img, st, t, cam)
 
@@ -1332,7 +1359,7 @@ LAMP_GREEN, LAMP_GREEN_SH, LAMP_GREEN_HI = "#2f7a52", "#1c4e33", "#5aa87a"
 TABLE_Y = 1250.0     # the near edge of their table's top (table view)
 
 
-def pendant(cv, x, y, s, on=1.0, tag=False, t=0.0, cord_top=-600, tag_k=1.0):
+def pendant(cv, x, y, s, on=1.0, tag=False, t=0.0, cord_top=-600, tag_k=1.0, since=False):
     """a green enamel pendant lamp, (x, y) the rim's centre; on (0..1)"""
     cv.drawLine(x, cord_top, x, y - 80 * s, stroke("#1a1c20", 4 * s + 1))
     cv.drawPath(rrect(x - 14 * s, y - 96 * s, 28 * s, 26 * s, 6 * s), fill("#b8962a"))
@@ -1355,11 +1382,15 @@ def pendant(cv, x, y, s, on=1.0, tag=False, t=0.0, cord_top=-600, tag_k=1.0):
         with Xf(cv, x + 80 * s, y + 4 * s, rot=sw):
             cv.drawLine(0, 0, 0, 70 * s * tag_k, stroke("#e8e0c8", 2 * s))
             with Xf(cv, 0, 70 * s * tag_k, rot=-4):
-                cv.drawPath(rrect(-62 * s, 0, 124 * s, 62 * s, 6 * s), fill("#f6f0dc"))
-                cv.drawPath(rrect(-62 * s, 0, 124 * s, 62 * s, 6 * s), stroke("#b8a888", 2 * s))
+                th = 92 if since else 62
+                cv.drawPath(rrect(-62 * s, 0, 124 * s, th * s, 6 * s), fill("#f6f0dc"))
+                cv.drawPath(rrect(-62 * s, 0, 124 * s, th * s, 6 * s), stroke("#b8a888", 2 * s))
                 cv.drawCircle(0, 9 * s, 4 * s, fill("#8a7a5a"))
                 text(cv, "OUT OF", 0, 32 * s, F_XBOLD, 17 * s, "#c8283a")
                 text(cv, "ORDER", 0, 52 * s, F_XBOLD, 17 * s, "#c8283a")
+                if since:
+                    CF.handwriting(cv, ["since 2022"], 0, 82 * s, HIS_FONT, 18 * s, "#5a5a6a", seed=4,
+                                   align="center")
 
 
 def light_cone(cv, x, y, s, on=1.0, floor=None):
@@ -1763,9 +1794,6 @@ def render_stage(R, st, t):
             c3.drawPath(ellipse(px, 1010, 260, 50), fill("#fff2c8", 0.3 * spot, blur=20))
         if spot > 0 and view == "podium":
             c3.drawCircle(540, 760, 520, fill("#fff2c8", 0.16 * spot, blur=140))
-        cf = st.get("confetti")
-        if cf:
-            confetti(c3, t, cf[0], t0=cf[1])
     img = img + to_bgra_float(s3)[..., :3]
     if view == "podium" and spot > 0:     # the rest of the room falls away
         yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
@@ -2004,7 +2032,7 @@ def his_note(cv, x, y, sc, progress=1e9, rot=-2.0, unfold=1.0, sign=True, a=1.0,
             CF.handwriting(cv, lines, 30, y0, font, 82, ink, progress=progress, line_h=lh, seed=5, align="center",
                            alpha=aa)
             nch = CF.chars(lines)
-            if sign and progress >= nch:
+            if sign and progress >= nch - 3:
                 CF.handwriting(cv, ["- Leo"], 170, y0 + len(lines) * lh + 30, font, 76, ink, seed=9, align="center",
                                alpha=aa)
                 # the little lamp doodle
@@ -2089,7 +2117,8 @@ def scoreboard(cv, x, y, sc, a_score, b_score, pulse_a=0.0, pulse_b=0.0, alpha=1
                 cv.drawCircle(px, 0, 60 + 40 * pul, fill("#ffffff", 0.35 * pul * alpha, blur=16))
             text(cv, str(sc_), px, sz * 0.36, F_XBOLD, sz, "#ffffff", a=alpha, outline="#111318", ow=6)
         if label:
-            cv.drawPath(rrect(-120, 62, 240, 50, 12), fill("#111318", 0.85 * alpha))
+            lw = _font(F_XBOLD, 30).measureText(label) + 44
+            cv.drawPath(rrect(-lw / 2, 62, lw, 50, 12), fill("#111318", 0.85 * alpha))
             text(cv, label, 0, 98, F_XBOLD, 30, GOLD, a=alpha)
 
 
@@ -2097,3 +2126,42 @@ def broken_pencil_item(x, y, s, snap_fn):
     def fn(cv, t):
         pencil(cv, x, y, s, rot=-10, L=420, snapped=snap_fn(t))
     return fn
+
+
+# ================================================================= a HUD over any set
+def render_hud(R, st, t):
+    """st inner (the set's render function) drawn as usual, then st hud
+    [fn(cv, t)] on top in screen space (the scoreboard)"""
+    img = st["inner"](R, st, t)
+    hud = st.get("hud") or []
+    if not hud:
+        return img
+    from toon import over_premul
+    s3 = new_surface()
+    c3 = s3.getCanvas()
+    c3.clear(skia.Color4f(0, 0, 0, 0))
+    for fn in hud:
+        fn(c3, t)
+    return over_premul(img, to_bgra_float(s3))
+
+
+def render_closeup(R, st, t):
+    """a close-up insert (as toon_snow's): st items [fn(cv, t)] drawn through
+    cam on a coloured ground, plus amb, key_k, key_at, blur; and this film's
+    flash, confetti, sepia, darken"""
+    t = st.get("tw", t)
+    from toon import lit
+    import toon_world as WD
+    cam = st.get("cam") or WD.Camera()
+    s = new_surface()
+    cv = s.getCanvas()
+    top, bot = st.get("bg", ("#1a2030", "#0c0f16"))
+    cv.drawRect(skia.Rect.MakeWH(W, H), fill("#000", shader=lin((0, 0), (0, H), [top, bot])))
+    with cam.layer(cv, 1.0), lit(cv, st.get("amb", (1.0, 1.0, 1.0)), st.get("key", "#ffe2b0"), st.get("key_k", 0.25),
+                                 st.get("key_at", (200, 200)), 1600):
+        for item in st.get("items", []):
+            item(cv, t)
+    img = to_bgr_float(s)
+    if st.get("blur", 0) > 0.5:
+        img = cv2.GaussianBlur(img, (0, 0), st["blur"])
+    return _finish(img, st, t, cam)
