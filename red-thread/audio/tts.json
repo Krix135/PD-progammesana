@@ -1,0 +1,157 @@
+{
+  "voices": {
+    "hana": "af_heart:0.6+af_nicole:0.4",
+    "ren": "am_michael:0.5+am_puck:0.3+am_fenrir:0.2"
+  },
+  "default": "hana",
+  "speed": 0.98,
+  "speeds": {
+    "ren": 0.92
+  },
+  "lead_in": 0.15,
+  "pause": {
+    "...": 0.32,
+    "?": 0.36,
+    ".": 0.3,
+    ":": 0.2,
+    "!": 0.34
+  },
+  "override": {
+    "One morning...": {
+      "speed": 0.9,
+      "pause": 0.22
+    },
+    "I could see the red string of fate.": {
+      "speed": 0.92,
+      "pause": 0.5
+    },
+    "They say an invisible red thread ties you to the one you're meant to find.": {
+      "pause": 0.3
+    },
+    "It can stretch.": {
+      "pause": 0.14
+    },
+    "It can tangle.": {
+      "pause": 0.16
+    },
+    "But it never breaks.": {
+      "speed": 0.94,
+      "pause": 0.42
+    },
+    "Mine was tied to my little finger.": {
+      "pause": 0.18
+    },
+    "And it was glowing.": {
+      "speed": 0.94,
+      "pause": 0.36
+    },
+    "Nobody else could see it.": {
+      "pause": 0.16
+    },
+    "So I followed it.": {
+      "pause": 0.36
+    },
+    "Down my street.": {
+      "pause": 0.14
+    },
+    "Over the river.": {
+      "pause": 0.24
+    },
+    "Through the rain.": {
+      "pause": 0.14
+    },
+    "Through the crowds.": {
+      "pause": 0.24
+    },
+    "Across the whole city.": {
+      "pause": 0.42
+    },
+    "But something was strange.": {
+      "pause": 0.26
+    },
+    "The thread kept moving...": {
+      "speed": 0.94,
+      "pause": 0.22
+    },
+    "like someone on the other end...": {
+      "speed": 0.94,
+      "pause": 0.2
+    },
+    "was walking too.": {
+      "speed": 0.92,
+      "pause": 0.55
+    },
+    "Hours later, it led me somewhere I knew.": {
+      "pause": 0.3
+    },
+    "My bus stop.": {
+      "speed": 0.94,
+      "pause": 0.42
+    },
+    "Every morning, the same shy boy said good morning.": {
+      "pause": 0.2
+    },
+    "And every morning...": {
+      "pause": 0.2
+    },
+    "I put my earphones in.": {
+      "pause": 0.5
+    },
+    "He was there.": {
+      "speed": 0.94,
+      "pause": 0.18
+    },
+    "Soaked.": {
+      "pause": 0.12
+    },
+    "Out of breath.": {
+      "pause": 0.32
+    },
+    "And on his little finger...": {
+      "speed": 0.94,
+      "pause": 0.3
+    },
+    "the other end.": {
+      "speed": 0.9,
+      "pause": 0.5
+    },
+    "He'd followed it all day.": {
+      "pause": 0.16
+    },
+    "From the other side of the city.": {
+      "pause": 0.32
+    },
+    "We met exactly halfway.": {
+      "speed": 0.92,
+      "pause": 0.55
+    },
+    "I've said good morning to you...": {
+      "speed": 0.9,
+      "pause": 0.22
+    },
+    "every day for a year.": {
+      "speed": 0.9,
+      "pause": 0.5
+    },
+    "Good morning.": {
+      "speed": 0.88,
+      "pause": 0.6
+    },
+    "The thread faded that night.": {
+      "pause": 0.22
+    },
+    "We don't need it anymore.": {
+      "pause": 0.36
+    },
+    "Now we wait for the bus together...": {
+      "pause": 0.2
+    },
+    "and we share my earphones.": {
+      "speed": 0.95,
+      "pause": 0.3
+    },
+    "People walked right through it.": {
+      "pause": 0.32
+    }
+  }
+}
