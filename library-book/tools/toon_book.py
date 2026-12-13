@@ -1069,6 +1069,7 @@ def draw_page(cv, spec, t=0.0, age=1.0, notes_a=1.0):
         pg = n.get("progress", 1e9)
         pen = pencil_text(cv, n["lines"], n["x"], n["y"], who, n.get("size", 40), progress=pg,
                           rot=n.get("rot", 0.0), a=a, seed=num * 7 + i)
+        pens[n.get("name", who) + "_at"] = pen
         if pg < CF.chars(n["lines"]):
             pens[n.get("name", who)] = pen
         dd = n.get("doodle")
@@ -1505,7 +1506,7 @@ def render_book(Rr, st, t):
         py = (H * hash01(i, 72) + 18 * t * (0.5 + hash01(i, 73))) % H
         c3.drawCircle(px, py, 1.5 + 2.5 * hash01(i, 74), fill("#fff0d0", 0.45 * light * hash01(i, 75), blur=1))
     img = img + to_bgra_float(s3)[..., :3]
-    return T._finish_t(img, st, t, cam)
+    return _finish_b(img, st, t, cam)
 
 
 def book_item(left, right, cx=540.0, cy=960.0, flip=0.0, nxt=None, stack=(6, 6), age=1.0, notes_a=1.0):
@@ -1839,8 +1840,9 @@ def pull_hand(k, who="nora", push=False):
         v = smooth(clamp((k - 0.35) / 0.65))
         tip = cam.to_screen(1.0, ox, ob - oh - 4 + 80 * v)
         z = cam.zoom
-        wx, wy = tip[0] + lerp(120, 70, u) * z, tip[1] + lerp(900, 215, u) * z + 160 * v * z
-        book_hand(cv, wx, wy, 0.95 * z, -14, who, side=1, curl=lerp(0.1, 0.6, u), thumb=0.3)
+        hs = 0.72 * z
+        wx, wy = tip[0] + lerp(240, 150, u) * z, tip[1] + lerp(900, 200, u) * z + 160 * v * z
+        book_hand(cv, wx, wy, hs, -30, who, side=1, curl=lerp(0.1, 0.62, u), thumb=0.3)
     return fn
 
 
@@ -2226,3 +2228,37 @@ def render_park(Rr, st, t):
                     bust(c2, p.get("x", 540), p.get("y", 900), p.get("s", 1.0), q)
     img = over_premul(bg, R._people_layer(draw, (0.95, 0.92, 0.9), 0.35, key_at=(820, 300), key="#fff0d0"))
     return _finish_b(img, st, t, cam)
+
+
+def point_hand(who, at_fn, s=1.0, rot=-25.0):
+    """a hands entry: a finger pointing at (tracing) a spot; at_fn(t) -> world point"""
+    def fn(cv, t, pens, cam):
+        p = at_fn(t)
+        if p is None:
+            return
+        x, y = cam.to_screen(1.0, *p)
+        P = pal(who)
+        k1, k2 = SLEEVE_OF[who]
+        z = s * cam.zoom
+        r = math.radians(rot)
+        L = 300 * z          # from the fingertip back to the wrist
+        wx, wy = x - math.sin(r) * L, y + math.cos(r) * L
+        cv.drawPath(ellipse(wx + 60 * z, wy + 60 * z, 160 * z, 110 * z), fill("#000", 0.15, blur=30))
+        T.close_hand(cv, wx, wy, z, rot, P, curls=(0.0, 1.0, 1.0, 1.0), side=1, sleeve=P[k1], sleeve_sh=P[k2],
+                     arm_len=1400, thumb=0.8, bow=False)
+    return fn
+
+
+def turn_hand(who, flip_fn, cx=540.0, cy=960.0, s=0.9):
+    """a hands entry: a hand at the free corner of the page being turned"""
+    def fn(cv, t, pens, cam):
+        f = flip_fn(t)
+        if f is None:
+            return
+        u = smooth(clamp(f))
+        ex = cx + math.cos(u * math.pi) * PAGE_W
+        ey = cy + PAGE_H / 2 - 120 - 60 * math.sin(u * math.pi)
+        x, y = cam.to_screen(1.0, ex, ey)
+        z = s * cam.zoom
+        book_hand(cv, x + 120 * z, y + 260 * z, z, lerp(-30, 10, u), who, side=1, curl=0.35, thumb=0.6)
+    return fn
