@@ -1,0 +1,180 @@
+{
+  "voices": {
+    "nora": "af_heart:0.6+af_kore:0.4",
+    "sam": "am_puck:0.6+am_michael:0.4",
+    "june": "bf_emma:0.6+bf_isabella:0.4",
+    "gran": "bf_emma"
+  },
+  "langs": {
+    "june": "en-gb",
+    "gran": "en-gb"
+  },
+  "default": "nora",
+  "speed": 1.03,
+  "speeds": {
+    "sam": 0.98,
+    "june": 1.0,
+    "gran": 0.84
+  },
+  "lead_in": 0.15,
+  "pause": {
+    "...": 0.3,
+    "?": 0.34,
+    ".": 0.26,
+    ":": 0.2,
+    "!": 0.3
+  },
+  "override": {
+    "Someone left love notes in a library book...": {
+      "speed": 0.94,
+      "pause": 0.2
+    },
+    "fifty years ago.": {
+      "speed": 0.9,
+      "pause": 0.5
+    },
+    "I found it on the bottom shelf.": {
+      "pause": 0.14
+    },
+    "Nobody had borrowed it since nineteen seventy-six.": {
+      "pause": 0.4
+    },
+    "On page twenty-three, someone had underlined a line.": {
+      "pause": 0.16
+    },
+    "And in the margin, in pencil...": {
+      "pause": 0.3
+    },
+    "Whoever underlined this...": {
+      "pause": 0.12
+    },
+    "you have good taste.": {
+      "pause": 0.36
+    },
+    "Three pages later, someone wrote back.": {
+      "pause": 0.3
+    },
+    "Whoever wrote that...": {
+      "pause": 0.12
+    },
+    "you have terrible handwriting.": {
+      "pause": 0.3
+    },
+    "Rude.": {
+      "pause": 0.14
+    },
+    "But fair.": {
+      "pause": 0.4
+    },
+    "They kept going.": {
+      "pause": 0.1
+    },
+    "They never signed their names.": {
+      "pause": 0.16
+    },
+    "He drew a little flower.": {
+      "pause": 0.12
+    },
+    "She drew a little star.": {
+      "pause": 0.42
+    },
+    "And on the very last page, next to the line, Reader, I married him...": {
+      "speed": 0.95,
+      "pause": 0.36
+    },
+    "Saturday.": {
+      "speed": 0.94,
+      "pause": 0.16
+    },
+    "The fountain in the park.": {
+      "speed": 0.94,
+      "pause": 0.16
+    },
+    "I'll wear a blue scarf.": {
+      "speed": 0.94,
+      "pause": 0.5
+    },
+    "That was it.": {
+      "pause": 0.12
+    },
+    "No answer.": {
+      "speed": 0.94,
+      "pause": 0.4
+    },
+    "I had to know if she went.": {
+      "pause": 0.22
+    },
+    "So I showed it to my grandma.": {
+      "pause": 0.36
+    },
+    "She turned the pages...": {
+      "pause": 0.2
+    },
+    "and went quiet.": {
+      "pause": 0.3
+    },
+    "Then she started crying.": {
+      "speed": 0.95,
+      "pause": 0.5
+    },
+    "That's your grandpa's handwriting.": {
+      "pause": 0.55
+    },
+    "And the little stars...": {
+      "speed": 0.94,
+      "pause": 0.24
+    },
+    "were hers.": {
+      "speed": 0.9,
+      "pause": 0.55
+    },
+    "Fifty years ago, they fell in love in this book...": {
+      "pause": 0.16
+    },
+    "before they ever met.": {
+      "speed": 0.95,
+      "pause": 0.42
+    },
+    "I never wrote back.": {
+      "pause": 0.2
+    },
+    "I just...": {
+      "pause": 0.3
+    },
+    "went.": {
+      "pause": 0.55
+    },
+    "Grandpa's been gone two years.": {
+      "speed": 0.94,
+      "pause": 0.4
+    },
+    "So we borrowed the book one last time...": {
+      "pause": 0.16
+    },
+    "and Grandma finally wrote back.": {
+      "pause": 0.42
+    },
+    "Yes.": {
+      "pause": 0.3
+    },
+    "Every Saturday since.": {
+      "pause": 0.6
+    },
+    "Then we put it back on the shelf...": {
+      "pause": 0.16
+    },
+    "for whoever finds it next.": {
+      "speed": 0.94,
+      "pause": 0.3
+    },
+    "The whole book.": {
+      "pause": 0.22
+    },
+    "Every week, one of them borrowed it...": {
+      "pause": 0.12
+    },
+    "and wrote back.": {
+      "pause": 0.26
+    }
+  }
+}
