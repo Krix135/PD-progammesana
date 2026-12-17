@@ -36,11 +36,11 @@ Story (told by Nora, 26, her first Christmas alone in a new city)
 
 Hidden clues, for rewatchers
   * the hook's lights really blink ARE YOU LONELY TOO (the decoder shows it)
-  * two mugs on his windowsill every night; one on hers -- until the end
+  * two mugs on his windowsill every night: he always meant to bring her one
   * a printed Morse chart is taped to his window: he's a beginner
-  * grandpa's telegraph key and his photo are on her bookshelf from the start
-  * the hall clock says 10:00 when the blinking starts
+  * grandpa's telegraph key is on her bookshelf from the start
   * on Christmas Eve, footprints lead from his door across the street
+  * her answer and her lights at the end are real Morse too: -.-- . ...
 """
 import json
 import math
