@@ -1,0 +1,152 @@
+{
+  "voices": {
+    "nora": "af_aoede:0.5+af_heart:0.3+af_nicole:0.2",
+    "grandpa": "am_onyx:0.7+am_echo:0.3",
+    "ben": "am_liam:0.6+am_michael:0.4"
+  },
+  "default": "nora",
+  "speed": 1.03,
+  "speeds": {
+    "grandpa": 0.95,
+    "ben": 0.98
+  },
+  "lead_in": 0.15,
+  "pause": {
+    "...": 0.3,
+    "?": 0.3,
+    ".": 0.26,
+    ":": 0.16,
+    "!": 0.3
+  },
+  "override": {
+    "My neighbor's Christmas lights were sending me a secret message...": {
+      "speed": 0.97,
+      "pause": 0.2
+    },
+    "and I was the only one who could read it.": {
+      "speed": 0.95,
+      "pause": 0.5
+    },
+    "No friends.": {
+      "pause": 0.14
+    },
+    "My first Christmas alone.": {
+      "speed": 0.95,
+      "pause": 0.4
+    },
+    "Every night at ten, they started blinking.": {
+      "pause": 0.3
+    },
+    "Not twinkling.": {
+      "pause": 0.08
+    },
+    "Blinking.": {
+      "pause": 0.22
+    },
+    "When I was eight, my grandpa taught me Morse code.": {
+      "pause": 0.3
+    },
+    "That's an A, kiddo.": {
+      "pause": 0.4
+    },
+    "So I grabbed a pen...": {
+      "pause": 0.14
+    },
+    "and wrote it down.": {
+      "pause": 0.3
+    },
+    "Are you lonely too?": {
+      "speed": 0.9,
+      "pause": 0.6
+    },
+    "Every night, the same question.": {
+      "pause": 0.14
+    },
+    "Nobody ever answered.": {
+      "speed": 0.95,
+      "pause": 0.4
+    },
+    "So on December twenty-third, I grabbed my desk lamp...": {
+      "pause": 0.14
+    },
+    "and answered.": {
+      "speed": 0.95,
+      "pause": 0.3
+    },
+    "Long, short, long, long.": {
+      "speed": 0.92,
+      "pause": 0.14
+    },
+    "Short.": {
+      "speed": 0.92,
+      "pause": 0.14
+    },
+    "Short, short, short.": {
+      "speed": 0.92,
+      "pause": 0.4
+    },
+    "Yes.": {
+      "speed": 0.9,
+      "pause": 0.6
+    },
+    "His lights went dark.": {
+      "pause": 0.55
+    },
+    "Then every single bulb lit up at once.": {
+      "pause": 0.45
+    },
+    "On Christmas Eve, his window was dark.": {
+      "pause": 0.4
+    },
+    "Then someone knocked on my door.": {
+      "pause": 0.3
+    },
+    "He was holding two hot chocolates.": {
+      "pause": 0.4
+    },
+    "I've been asking that question for two Christmases.": {
+      "pause": 0.16
+    },
+    "You're the first one who answered.": {
+      "speed": 0.94,
+      "pause": 0.45
+    },
+    "His name is Ben.": {
+      "pause": 0.14
+    },
+    "He learned Morse code just to ask.": {
+      "pause": 0.4
+    },
+    "This year, there are lights in my window too.": {
+      "pause": 0.16
+    },
+    "They only say one word.": {
+      "speed": 0.94,
+      "pause": 0.3
+    },
+    "Short, long...": {
+      "speed": 0.92,
+      "pause": 0.18
+    },
+    "short, long, short.": {
+      "speed": 0.92,
+      "pause": 0.34
+    },
+    "A, R, E.": {
+      "speed": 1.0,
+      "pause": 0.16
+    },
+    "Y, O, U.": {
+      "speed": 1.05,
+      "pause": 0.14
+    },
+    "L, O, N, E, L, Y.": {
+      "speed": 1.12,
+      "pause": 0.12
+    },
+    "T, O, O.": {
+      "speed": 1.08,
+      "pause": 0.4
+    }
+  }
+}
