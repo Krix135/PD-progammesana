@@ -550,7 +550,7 @@ def radio(cv, x, y, s, t=0.0, on=1.0, signal=0.0, a=1.0):
 def big_lamp(cv, x, y, s, on=1.0, a=1.0, flip=False, beam=1.0):
     """a desk lamp: (x, y) = the base centre; returns the base button's position"""
     sx = -1 if flip else 1
-    with Xf(cv, x, y, s=s, sx=sx, sy=1.0):
+    with Xf(cv, x, y, sx=sx * s, sy=s):
         cv.drawPath(ellipse(0, 6, 120, 24), fill("#000", 0.3 * a, blur=10))
         cv.drawPath(ellipse(0, -10, 110, 30), fill("#2c4a58", a))
         cv.drawPath(ellipse(0, -18, 104, 24), fill("#3c6070", a))
@@ -825,7 +825,7 @@ def _arms(cv, c, s, P, st, who, dx, by, out):
         ly = lerp(520, 420, k)
         sleeve(L, (-150 * sw + dx, 340), (-60 + dx, ly - 10))
         sleeve(Rr, (150 * sw + dx, 340), (40 + dx, ly - 150))
-        big_lamp(cv, *_P(c, s, dx - 30, ly), s * 0.42, on=st.get("lamp_on", 0.0), beam=0.0)
+        big_lamp(cv, *_P(c, s, dx - 30, ly), s * 0.72, on=st.get("lamp_on", 0.0), beam=0.0)
         hand_at((-64 + dx, ly - 16), 80, open_k=0.5)
         hand_at((36 + dx, ly - 150), -40, flip=True, open_k=0.2)
         return

@@ -661,7 +661,7 @@ def s_burst(u, t):
 
 def s_eve(u, t):
     t0 = C["eve"]
-    cam = cam_path([(t0, (540, 760, 1.55)), (at("dark.", 1), (540, 780, 1.45)), (C["knock"], (600, 1350, 0.95))], t)
+    cam = cam_path([(t0, (540, 760, 1.55)), (at("dark.", 1) - 0.3, (540, 775, 1.45)), (C["knock"] - 0.2, (620, 1560, 0.9))], t)
     return street(t, hud=[timed_chip("DEC 24 · CHRISTMAS EVE", t0 + 0.05, C["knock"], size=44)], cam=cam, his=0.0,
                   others=0.3, frame=1.0, mugs=1, foot=ramp(t, at("dark.", 1) - 0.2, C["knock"] - 0.1))
 
