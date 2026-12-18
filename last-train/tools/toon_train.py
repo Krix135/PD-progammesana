@@ -811,7 +811,7 @@ def _arms(cv, c, s, P, st, who, dx, by, out):
         else:
             right_down()
         shp = Rr if d > 0 else L
-        hd = (d * lerp(130, 250, k) + dx, lerp(430, 330, k))
+        hd = (d * lerp(130, st.get("reach", 250), k) + dx, lerp(430, 330, k))
         sleeve(shp, (d * lerp(150, 200, k) * sw + dx, lerp(330, 330, k)), hd)
         hand_at(hd, d * lerp(172, 100, k), flip=d > 0, open_k=0.55)
         out["reach_hand"] = _P(c, s, *hd)
@@ -1767,11 +1767,12 @@ def calendar(cv, x, y, w, k, a=1.0):
         sy = math.cos(u * math.pi)
         with Xf(cv, x, y):
             cv.save()
-            cv.scale(1, max(0.02, abs(sy)))
+            cv.scale(1, sy if abs(sy) > 0.02 else 0.02)
             if sy > 0:
                 _cal_page(cv, 0, 0, w, h, m, a)
-            else:
+            else:                      # past the top: its back, going up over the rings
                 cv.drawRect(skia.Rect.MakeLTRB(-w / 2, 0, w / 2, h), fill("#e8e2d4", a))
+                cv.drawRect(skia.Rect.MakeLTRB(-w / 2, 0, w / 2, h), fill("#000", 0.15 * a))
             cv.restore()
     else:
         pass
