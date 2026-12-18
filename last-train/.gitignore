@@ -1,0 +1,8 @@
+# render intermediates
+out/
+__pycache__/
+
+# regenerable from the committed sources (see README.md)
+audio/score_dry.wav
+audio/score.wav
+audio/mix.wav

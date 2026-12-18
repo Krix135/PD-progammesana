@@ -1,0 +1,168 @@
+{
+  "voices": {
+    "lena": "af_bella:0.6+af_heart:0.4",
+    "theo": "am_fenrir:0.5+am_puck:0.3+am_michael:0.2"
+  },
+  "default": "lena",
+  "speed": 1.07,
+  "speeds": {
+    "theo": 0.98
+  },
+  "lead_in": 0.15,
+  "pause": {
+    "...": 0.3,
+    "?": 0.3,
+    ".": 0.26,
+    ":": 0.16,
+    "!": 0.3
+  },
+  "override": {
+    "I spent New Year's Eve with a stranger...": {
+      "speed": 0.96,
+      "pause": 0.2
+    },
+    "and never got his name.": {
+      "speed": 0.93,
+      "pause": 0.55
+    },
+    "December thirty-first.": {
+      "pause": 0.14
+    },
+    "Eleven forty-one.": {
+      "pause": 0.3
+    },
+    "I ran down the stairs...": {
+      "pause": 0.12
+    },
+    "just in time to watch the last train leave.": {
+      "pause": 0.3
+    },
+    "So did he.": {
+      "speed": 0.95,
+      "pause": 0.4
+    },
+    "Two strangers.": {
+      "pause": 0.12
+    },
+    "One empty platform.": {
+      "pause": 0.12
+    },
+    "Nineteen minutes to midnight.": {
+      "pause": 0.35
+    },
+    "My phone was dead.": {
+      "pause": 0.14
+    },
+    "He had a bag of clementines.": {
+      "pause": 0.3
+    },
+    "Want one?": {
+      "pause": 0.12
+    },
+    "I bought way too many.": {
+      "pause": 0.35
+    },
+    "We talked about everything.": {
+      "pause": 0.14
+    },
+    "Our worst year.": {
+      "pause": 0.1
+    },
+    "What we'd wish for.": {
+      "pause": 0.3
+    },
+    "We just never said our names.": {
+      "speed": 0.95,
+      "pause": 0.4
+    },
+    "At eleven fifty-nine, we counted down with the station clock.": {
+      "pause": 0.3
+    },
+    "Three.": {
+      "speed": 0.9,
+      "pause": 0.36
+    },
+    "Two.": {
+      "speed": 0.9,
+      "pause": 0.36
+    },
+    "One.": {
+      "speed": 0.9,
+      "pause": 0.35
+    },
+    "And the whole city lit up.": {
+      "pause": 0.4
+    },
+    "Happy New Year, stranger.": {
+      "speed": 0.95,
+      "pause": 0.45
+    },
+    "Then the night buses came.": {
+      "pause": 0.14
+    },
+    "His went north.": {
+      "pause": 0.1
+    },
+    "Mine went south.": {
+      "pause": 0.3
+    },
+    "Neither of us asked for a number.": {
+      "pause": 0.16
+    },
+    "It felt like asking would break the spell.": {
+      "speed": 0.96,
+      "pause": 0.45
+    },
+    "All year, I thought about the stranger from Platform Four.": {
+      "pause": 0.2
+    },
+    "Every clementine.": {
+      "pause": 0.1
+    },
+    "Every empty platform.": {
+      "pause": 0.35
+    },
+    "I ran down the same stairs.": {
+      "pause": 0.3
+    },
+    "The platform was empty.": {
+      "speed": 0.95,
+      "pause": 0.5
+    },
+    "Then I heard someone running behind me.": {
+      "pause": 0.3
+    },
+    "Out of breath.": {
+      "pause": 0.1
+    },
+    "Holding a bag of clementines.": {
+      "pause": 0.4
+    },
+    "I didn't think you'd remember.": {
+      "speed": 0.95,
+      "pause": 0.3
+    },
+    "I didn't think you would either.": {
+      "speed": 0.95,
+      "pause": 0.4
+    },
+    "This time, I asked his name first.": {
+      "pause": 0.3
+    },
+    "It's Theo.": {
+      "speed": 0.94,
+      "pause": 0.45
+    },
+    "This year, we both missed the last train.": {
+      "pause": 0.2
+    },
+    "On purpose.": {
+      "speed": 0.92,
+      "pause": 0.3
+    },
+    "One year later, at eleven fifty-nine...": {
+      "speed": 0.97,
+      "pause": 0.14
+    }
+  }
+}
