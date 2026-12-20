@@ -1,0 +1,145 @@
+{
+  "voices": {
+    "june": "af_heart:0.5+af_kore:0.3+af_sky:0.2",
+    "eli": "am_puck:0.5+am_liam:0.3+am_eric:0.2",
+    "hale": "bm_george:0.7+bm_lewis:0.3"
+  },
+  "langs": {
+    "hale": "en-gb"
+  },
+  "default": "june",
+  "speed": 1.04,
+  "speeds": {
+    "eli": 1.0,
+    "hale": 0.93
+  },
+  "lead_in": 0.15,
+  "pause": {
+    "...": 0.3,
+    "?": 0.3,
+    ".": 0.26,
+    ":": 0.16,
+    "!": 0.3
+  },
+  "override": {
+    "The same boy was next to me in every class photo...": {
+      "speed": 0.97,
+      "pause": 0.2
+    },
+    "for twelve years.": {
+      "speed": 0.92,
+      "pause": 0.7
+    },
+    "The first one, I was six.": {
+      "pause": 0.16
+    },
+    "Crooked bangs.": {
+      "pause": 0.1
+    },
+    "Two missing teeth.": {
+      "pause": 0.3
+    },
+    "And right next to me, a boy I'd never even talked to.": {
+      "pause": 0.16
+    },
+    "Eli.": {
+      "speed": 0.95,
+      "pause": 0.5
+    },
+    "At seven, there he was again.": {
+      "pause": 0.3
+    },
+    "Eight.": {
+      "pause": 0.2
+    },
+    "Nine.": {
+      "pause": 0.2
+    },
+    "Ten.": {
+      "pause": 0.3
+    },
+    "New classrooms.": {
+      "pause": 0.1
+    },
+    "New haircuts.": {
+      "pause": 0.1
+    },
+    "Same boy.": {
+      "pause": 0.14
+    },
+    "Always on my left.": {
+      "pause": 0.35
+    },
+    "At twelve, my friends called him my photo boyfriend.": {
+      "pause": 0.35
+    },
+    "He was still there.": {
+      "pause": 0.35
+    },
+    "At sixteen, I stood at the very end of the row.": {
+      "pause": 0.12
+    },
+    "On purpose.": {
+      "pause": 0.3
+    },
+    "When the photo came back...": {
+      "pause": 0.25
+    },
+    "he was right next to me.": {
+      "pause": 0.12
+    },
+    "Again.": {
+      "speed": 0.95,
+      "pause": 0.55
+    },
+    "I thought it was the world's weirdest coincidence.": {
+      "pause": 0.6
+    },
+    "Then came graduation.": {
+      "pause": 0.14
+    },
+    "The last class photo.": {
+      "pause": 0.3
+    },
+    "Old Mister Hale had taken every single one.": {
+      "pause": 0.25
+    },
+    "After the flash, he pulled me aside.": {
+      "pause": 0.55
+    },
+    "Twelve years, that boy has asked me the same thing.": {
+      "pause": 0.25
+    },
+    "Please, put me next to June.": {
+      "speed": 0.9,
+      "pause": 0.65
+    },
+    "Every single year.": {
+      "pause": 0.14
+    },
+    "Since he was six.": {
+      "speed": 0.95,
+      "pause": 0.55
+    },
+    "I found Eli outside, in his cap and gown.": {
+      "pause": 0.35
+    },
+    "I was too shy to talk to you.": {
+      "pause": 0.2
+    },
+    "So I made sure I was in every picture.": {
+      "speed": 0.97,
+      "pause": 0.45
+    },
+    "So for the last photo, I asked Mister Hale for a favor too.": {
+      "pause": 0.3
+    },
+    "Just the two of us.": {
+      "pause": 0.2
+    },
+    "This time, I was the one who asked.": {
+      "speed": 0.95,
+      "pause": 0.3
+    }
+  }
+}
