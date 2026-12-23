@@ -80,7 +80,7 @@ The mix also uses a few sounds from the earlier films:
 - *The Last Train:* the paper bag and the summer evening. *The Wrong Number:* the pop and the night.
 - *The Blinking Lights:* the quiet room. *The Rival:* the far-off chatter.
 
-**A note on the master.** The loudness pass is the same as in the last few films: a limiter on the voice, then a soft ceiling at 0.62, then a linear two-pass loudnorm to −14 LUFS / −2 dBTP. The finished MP4 measures @LUFS@ LUFS with a @TP@ dBTP true peak.
+**A note on the master.** The loudness pass is the same as in the last few films: a limiter on the voice, then a soft ceiling at 0.62, then a linear two-pass loudnorm to −14 LUFS / −2 dBTP. The finished MP4 measures −14.0 LUFS with a −1.9 dBTP true peak.
 
 While someone is speaking, the music's 250–4500 Hz band dips a further 5 dB. The music also ducks a further 4–12 dB under every section, and deepest under *"Today's my last day."*, *"They were never accidents. I wanted us to share every one."*, *"…the other half."* and the last *"Oops."*
 
