@@ -1,0 +1,41 @@
+{
+  "voices": {
+    "milo": "am_michael:0.5+am_puck:0.3+am_fenrir:0.2",
+    "rosie": "af_heart:0.5+af_nicole:0.1+af_bella:0.4"
+  },
+  "default": "milo",
+  "speed": 1.04,
+  "speeds": {"rosie": 1.0},
+  "lead_in": 0.15,
+  "pause": {"...": 0.3, "?": 0.3, ".": 0.26, ":": 0.2, "!": 0.3},
+  "override": {
+    "Every cookie she gave me was broken...": {"speed": 0.97, "pause": 0.3},
+    "now I know why.": {"speed": 0.93, "pause": 0.65},
+    "Oops.": {"speed": 0.9, "pause": 0.32},
+    "This one broke.": {"pause": 0.16},
+    "It's on the house.": {"pause": 0.35},
+    "Just half.": {"pause": 0.4},
+    "Tuesday.": {"pause": 0.14},
+    "Wednesday.": {"pause": 0.14},
+    "Broken.": {"pause": 0.24},
+    "Chocolate chip.": {"pause": 0.14},
+    "Ginger.": {"pause": 0.16},
+    "Oatmeal.": {"pause": 0.22},
+    "Always broken.": {"pause": 0.12},
+    "Always half.": {"pause": 0.4},
+    "Clumsy me.": {"pause": 0.35},
+    "The coffee was terrible.": {"pause": 0.35},
+    "Tomorrow.": {"speed": 0.92, "pause": 0.5},
+    "Then, one Friday in February...": {"pause": 0.25},
+    "there was no oops.": {"pause": 0.5},
+    "Today's my last day.": {"speed": 0.9, "pause": 0.7},
+    "I was out of tomorrows.": {"speed": 0.95, "pause": 0.5},
+    "All halves.": {"pause": 0.35},
+    "Rain.": {"speed": 0.92, "pause": 0.55},
+    "They were never accidents.": {"speed": 0.93, "pause": 0.3},
+    "I wanted us to share every one.": {"speed": 0.9, "pause": 0.7},
+    "All winter, she'd been keeping the other half.": {"pause": 0.95},
+    "It wasn't broken.": {"pause": 0.5},
+    "So I broke it in two, and gave her half.": {"speed": 0.97, "pause": 0.6}
+  }
+}
