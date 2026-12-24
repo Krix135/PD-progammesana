@@ -122,7 +122,7 @@ Times are from the final cut.
 | Ambience | The history room: a quiet class, and the same class further away whenever we're in the phone. The lockers: a school hall. The kitchen: a quiet room. The bus stop: rain. The prom: a crowd |
 | Music | An original score (`tools/compose_playlist.py` → FluidSynth → hall reverb), placed on the word cues. **The message is in the music too.**<br>• every song owns one note, and it rings when the song lands<br>• a lo-fi beat with an electric piano; for each suspect a sneaking bass and a shrug<br>• the bus stop: the whole band<br>• "?": the beat drops out, and an F sharp hangs<br>• **the letters: all 21 notes in order, and they're a tune**<br>• W, I, L, L (D, G, B, A) is his theme<br>• **Y, E, S (B, D, G) finish the tune**, and the prom plays all of it |
 | SFX | Procedural (`tools/make_sfx_playlist.py`): a song landing, the clock, the scroll, a letter leaving the list. The rest are reused from the earlier films (listed in `README.md`) |
-| Master | `tools/mix_playlist.py`: ambience automated from where each shot is; music and busy effects ducked under the voice, and further under the key lines; then a soft ceiling and a linear loudnorm pass. −14 LUFS integrated (the MP4 measures @@LUFS@@) |
+| Master | `tools/mix_playlist.py`: ambience automated from where each shot is; music and busy effects ducked under the voice, and further under the key lines; then a soft ceiling and a linear loudnorm pass. −14 LUFS integrated (the MP4 measures −14.1 LUFS, −3.2 dBTP) |
 
 ## Upload text
 

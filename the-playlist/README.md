@@ -97,6 +97,6 @@ The mix also uses a few sounds from the earlier films:
 - *The Rival:* the classroom, the hall, the books and the cheer. *The Last Bus:* the wet footsteps.
 - *The Broken Cookies:* the rain. *The Blinking Lights:* the quiet room.
 
-**A note on the master.** The loudness pass is the same as in the last few films: a limiter on the voice, then a soft ceiling at 0.62, then a linear two-pass loudnorm to −14 LUFS / −2 dBTP. The finished MP4 measures @@LUFS@@.
+**A note on the master.** The loudness pass is the same as in the last few films: a limiter on the voice, then a soft ceiling at 0.62, then a linear two-pass loudnorm to −14 LUFS / −2 dBTP. The finished MP4 measures −14.1 LUFS with a −3.2 dBTP true peak.
 
 While someone is speaking, the music's 250–4500 Hz band dips a further 5 dB, and the music ducks a further 4–11 dB under every section. Measured in the 300–4000 Hz band, the median word of the voiceover is 18.2 dB above everything else, and no word is less than 2.4 dB above it. The closest is *"one"* in *"there was another one"*, which the second song's ping lands on.
