@@ -125,7 +125,7 @@ Times are from the final cut.
 | Ambience | A summer afternoon and a breeze in the gardens; a quiet room for his plan; a crowd at the party |
 | Music | An original score (`tools/compose_dog.py` → FluidSynth → hall reverb), placed on the word cues.<br>• Waffles's tune on plucked strings, at a gallop whenever he runs<br>• **the invitation: two notes (C, F), in the rhythm of two barks, whenever there's a red ball**<br>• the cute neighbor gets a harp and a choir<br>• the bushes: a sneaking bass, then silence for the two barks<br>• the plan: the notes go up, one per step<br>• the lock: Waffles's tune on a music box, slowly<br>• the end: the invitation, and the whole band |
 | SFX | Procedural (`tools/make_sfx_dog.py`): barks, panting, paws, the ball, the hammer, the shovel, the fence. The rest are reused from the earlier films (listed in `README.md`) |
-| Master | `tools/mix_dog.py`: ambience automated from where each shot is; music and busy effects ducked under the voice, and further under the key lines; then a soft ceiling and a linear loudnorm pass. −14 LUFS integrated (the MP4 measures @@LUFS@@ LUFS, @@TP@@ dBTP) |
+| Master | `tools/mix_dog.py`: ambience automated from where each shot is; music and busy effects ducked under the voice, and further under the key lines; then a soft ceiling and a linear loudnorm pass. −14 LUFS integrated (the MP4 measures −14.1 LUFS, −1.9 dBTP) |
 
 ## Upload text
 
