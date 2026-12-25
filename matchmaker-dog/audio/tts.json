@@ -1,0 +1,28 @@
+{
+  "voices": {
+    "penny": "af_heart:0.45+af_nova:0.35+af_sky:0.2",
+    "jonah": "am_michael:0.45+am_eric:0.35+am_fenrir:0.2"
+  },
+  "default": "penny",
+  "speed": 1.1,
+  "speeds": {"jonah": 1.03},
+  "lead_in": 0.15,
+  "pause": {"...": 0.24, "?": 0.3, ".": 0.24, ":": 0.2, "!": 0.3},
+  "override": {
+    "it took me forty-seven days to find out why.": {"pause": 0.5},
+    "I think this one's yours.": {"pause": 0.35},
+    "We don't own a red ball.": {"speed": 1.02, "pause": 0.45},
+    "Five o'clock.": {"pause": 0.35},
+    "She dropped a red ball.": {"pause": 0.3},
+    "She barked twice.": {"pause": 0.75},
+    "Then I heard a whisper.": {"pause": 0.35},
+    "Good girl, Olive.": {"speed": 0.95, "pause": 0.6},
+    "I stood up.": {"pause": 0.45},
+    "I can explain.": {"pause": 0.4},
+    "I trained her.": {"speed": 0.96, "pause": 0.45},
+    "So you'd have to come and get him.": {"speed": 0.98, "pause": 0.5},
+    "But I had to admit something too.": {"pause": 0.45},
+    "I stopped using it on day three.": {"speed": 1.0, "pause": 0.65},
+    "There was a ring tied to it.": {"speed": 0.96, "pause": 0.75}
+  }
+}
