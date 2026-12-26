@@ -1,0 +1,110 @@
+{
+  "voices": {
+    "nico": "am_puck:0.55+am_michael:0.3+am_liam:0.15",
+    "frank": "am_onyx:0.55+bm_george:0.45",
+    "dot": "bf_emma:0.55+af_sarah:0.45",
+    "elena": "af_bella:0.5+af_heart:0.5"
+  },
+  "default": "nico",
+  "speed": 1.21,
+  "speeds": {
+    "frank": 1.08,
+    "dot": 1.05,
+    "elena": 1.07
+  },
+  "lead_in": 0.15,
+  "pause": {
+    "...": 0.17,
+    "?": 0.24,
+    ".": 0.2,
+    ":": 0.18,
+    "!": 0.26
+  },
+  "override": {
+    "I was so wrong.": {
+      "pause": 0.44
+    },
+    "Two coffees, please.": {
+      "speed": 1.12,
+      "pause": 0.25
+    },
+    "And one for nobody.": {
+      "speed": 1.08,
+      "pause": 0.35
+    },
+    "And I drew a little heart on it.": {
+      "pause": 0.4
+    },
+    "Wish me luck.": {
+      "speed": 1.03,
+      "pause": 0.35
+    },
+    "With what?": {
+      "pause": 0.31
+    },
+    "Only one cup.": {
+      "pause": 0.31
+    },
+    "With lipstick on it.": {
+      "speed": 1.08,
+      "pause": 0.53
+    },
+    "So the next morning, I watched.": {
+      "pause": 0.31
+    },
+    "Is this seat taken?": {
+      "pause": 0.4
+    },
+    "Who's asking?": {
+      "pause": 0.44
+    },
+    "I nearly dropped a tray.": {
+      "pause": 0.35
+    },
+    "You should marry her!": {
+      "pause": 0.48
+    },
+    "I did.": {
+      "speed": 0.95,
+      "pause": 0.31
+    },
+    "Fifty-five years ago.": {
+      "speed": 0.93,
+      "pause": 0.44
+    },
+    "What?!": {
+      "pause": 0.35
+    },
+    "And every morning, he asks me out again.": {
+      "pause": 0.4
+    },
+    "But why?": {
+      "pause": 0.4
+    },
+    "Why would I only do it once?": {
+      "speed": 0.97,
+      "pause": 0.57
+    },
+    "I thought about that all night.": {
+      "speed": 1.1,
+      "pause": 0.35
+    },
+    "I made two coffees.": {
+      "speed": 1.08,
+      "pause": 0.4
+    },
+    "Excuse me.": {
+      "speed": 1.12,
+      "pause": 0.16
+    },
+    "Every morning.": {
+      "pause": 0.12
+    },
+    "Eight fifteen.": {
+      "pause": 0.12
+    },
+    "Luck?": {
+      "pause": 0.1
+    }
+  }
+}
