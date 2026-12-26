@@ -142,7 +142,7 @@ Times are from the final cut.
 | Ambience | A café full of people (louder in the rush, quieter after it), a front garden, an empty café at night |
 | Music | An original score (`tools/compose_coffee.py` → FluidSynth → hall reverb), placed on the word cues.<br>• a café waltz for piano, bass and brushes<br>• **its tune is a question that stops one note from home; the missing note comes with *"I did"***<br>• Frank asks on a cello, Dot answers on a celesta<br>• Nico asks on plucked strings, Elena answers on a glockenspiel<br>• the end: the whole band, all the way home |
 | SFX | Procedural (`tools/make_sfx_coffee.py`): cups and saucers, milk, steam, a spoon, the tray, the murmur of the café. The rest are reused from the earlier films (listed in `README.md`) |
-| Master | `tools/mix_coffee.py`: ambience automated from where each shot is; music and busy effects ducked under the voice, and further under the key lines; then a soft ceiling and a linear loudnorm pass. −14 LUFS integrated (the MP4 measures @I@ LUFS, @TP@ dBTP) |
+| Master | `tools/mix_coffee.py`: ambience automated from where each shot is; music and busy effects ducked under the voice, and further under the key lines; then a soft ceiling and a linear loudnorm pass. −14 LUFS integrated (the MP4 measures −14.0 LUFS, −1.7 dBTP) |
 
 ## Upload text
 

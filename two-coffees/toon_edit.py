@@ -635,7 +635,7 @@ def s_leave(u, t):
     t0, t1, f = C["leave"], C["again"], at("five minutes apart.")
     k = ramp(t, t0, t1)
     cam = move((560, 960, 1.05), (520, 960, 1.12), t0, t1, t)
-    fr = per("frank", lerp(1300, 760, ease_out(ramp(t, f - .2, f + .5))), 860 + 8 * math.sin(t * 9), 1.4, legs=2, hat=1, smile=.8, turn=-.5, look=-.8, wink=bump(t, t1 - .5, t1 - .4, t1 + 1, t1 + 2), hl=(-116, 180, .3, -10))
+    fr = per("frank", lerp(1600, 760, ease_out(ramp(t, f - .2, f + .5))), 860 + 8 * math.sin(t * 9), 1.4, legs=2, hat=1, smile=.8, turn=-.5, look=-.8, wink=bump(t, t1 - .5, t1 - .4, t1 + 1, t1 + 2), hl=(-116, 180, .3, -10))
     return base(B.render_street, cam=cam, items=[
         fr, per("dot", lerp(560, 190, k), 900 + 8 * math.sin(t * 8), 1.4, legs=2, smile=.8, turn=-.4, look=-.4, mouth=said(t, "We leave the house five minutes apart."))],
         hud=[chip(lambda tt: "8:05 AM" if tt < f - .1 else "8:10 AM", size=70, y=560)])
