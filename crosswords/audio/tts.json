@@ -1,0 +1,132 @@
+{
+  "voices": {
+    "nell": "bf_isabella:0.55+bf_emma:0.25+af_heart:0.2",
+    "arthur": "bm_george:0.6+bm_lewis:0.4",
+    "poppy": "af_sky:0.6+af_bella:0.4"
+  },
+  "default": "nell",
+  "speed": 1.11,
+  "speeds": {
+    "arthur": 1.05,
+    "poppy": 1.13
+  },
+  "lead_in": 0.15,
+  "pause": {
+    "...": 0.2,
+    "?": 0.24,
+    ".": 0.22,
+    ":": 0.18,
+    "!": 0.26
+  },
+  "override": {
+    "One for every day of the next year.": {
+      "pause": 0.3
+    },
+    "And the last one...": {
+      "pause": 0.28
+    },
+    "gave away his secret.": {
+      "speed": 1.0,
+      "pause": 0.55
+    },
+    "Arthur did the crossword.": {
+      "pause": 0.3
+    },
+    "I'm stuck on the last one.": {
+      "pause": 0.34
+    },
+    "What would I do without you?": {
+      "speed": 1.0,
+      "pause": 0.42
+    },
+    "Just writing letters.": {
+      "speed": 1.0,
+      "pause": 0.5
+    },
+    "Then came winter.": {
+      "speed": 1.02,
+      "pause": 0.35
+    },
+    "And an empty chair.": {
+      "speed": 0.98,
+      "pause": 0.5
+    },
+    "I still made two cups of tea.": {
+      "speed": 1.0,
+      "pause": 0.48
+    },
+    "For Nell.": {
+      "speed": 1.0,
+      "pause": 0.2
+    },
+    "One a day.": {
+      "speed": 1.0,
+      "pause": 0.35
+    },
+    "All by hand.": {
+      "speed": 1.02,
+      "pause": 0.4
+    },
+    "Good.": {
+      "speed": 1.0,
+      "pause": 0.3
+    },
+    "Morning.": {
+      "speed": 1.0,
+      "pause": 0.3
+    },
+    "Gorgeous.": {
+      "speed": 1.0,
+      "pause": 0.45
+    },
+    "To me!": {
+      "pause": 0.45
+    },
+    "And it rained!": {
+      "pause": 0.34
+    },
+    "It was my birthday.": {
+      "pause": 0.34
+    },
+    "Dance around the kitchen.": {
+      "pause": 0.3
+    },
+    "So I did.": {
+      "speed": 1.0,
+      "pause": 0.48
+    },
+    "For a whole year, I had breakfast with my husband.": {
+      "speed": 0.99,
+      "pause": 0.52
+    },
+    "Then, the last one.": {
+      "speed": 1.0,
+      "pause": 0.45
+    },
+    "Never.": {
+      "speed": 0.95,
+      "pause": 0.4
+    },
+    "Stuck.": {
+      "speed": 0.95,
+      "pause": 0.4
+    },
+    "Sweetheart.": {
+      "speed": 0.93,
+      "pause": 0.95
+    },
+    "I just wanted you to sit with me.": {
+      "speed": 0.93,
+      "pause": 1.6
+    },
+    "Except for one word.": {
+      "pause": 0.4
+    },
+    "Poppy?": {
+      "pause": 0.2
+    },
+    "That's easy, Grandma!": {
+      "pause": 0.18
+    }
+  }
+}
