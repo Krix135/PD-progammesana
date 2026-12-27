@@ -272,7 +272,7 @@ def writing(cv, x, y, who="nell", yr=2, s=1.0, tool="pencil", sleeve=None, lift=
     col = sleeve or (OUT[who][yr]["top"])
     wx, wy = x + 150 * s, y + 175 * s
     for w_, c_ in ((118, shade(col, .75)), (104, col)):
-        cv.drawLine(wx + 26 * s, wy + 40 * s, wx + 560 * s, wy + 1000 * s, stroke(c_, w_ * s, cap="round"))
+        cv.drawLine(wx + 26 * s, wy + 40 * s, wx + 1094 * s, wy + 1960 * s, stroke(c_, w_ * s, cap="round"))
     cv.drawLine(wx + 14 * s, wy + 22 * s, wx + 44 * s, wy + 80 * s, stroke(P["skin_sh"], 62 * s, cap="round"))
     with Xf(cv, wx, wy, s=1.55 * s, rot=-36):
         cv.drawPath(spline([(-30, 26), (-36, -30), (-22, -62), (16, -66), (36, -34), (30, 26)], tension=.42), fill(P["skin_sh"]))

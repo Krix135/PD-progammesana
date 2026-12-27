@@ -79,7 +79,7 @@ Times are from the final cut.
 | # | Time (s) | Picture | Voiceover |
 |---|---|---|---|
 | 1 | 0.0–8.8 | **HOOK.** A box, *For Nell, one a day*. The lid comes off. A year of crosswords flies past, **365 DAYS 📅**. The last one, *Day 365*, with its clues 🔍. Nell, in tears. **HIS SECRET 🤫** | "After he died, I found a box of crosswords he made for me. One for every day of the next year. And the last one… gave away his secret." |
-| 2 | 8.8–11.1 | Breakfast in **1979**, **2001** and **TODAY**: the same table, the same two mugs 🔍. **46 YEARS ❤️** | "Every morning, for forty-six years…" |
+| 2 | 8.8–11.1 | Breakfast in **1979**, **2001** and **2025**: the same table, the same two mugs 🔍. **46 YEARS ❤️** | "Every morning, for forty-six years…" |
 | 3 | 11.1–12.8 | Arthur, pen in hand | "…Arthur did the crossword." |
 | 4 | 12.8–14.3 | The newspaper, full but for one word: *Nil, in tennis (4)* 🔍 | "And every morning…" |
 | 5 | 14.3–17.5 | A hand on his chin, and then a little smile 🔍. **STUCK? 🤔** | (Arthur) "Sweetheart? I'm stuck on the last one." |
