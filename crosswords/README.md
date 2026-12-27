@@ -1,6 +1,6 @@
 # The Crosswords ✏️: a one-video YouTube Short
 
-- **The video:** `Crosswords.mp4` (1080×1920, 30 fps, 83.8 s, ready to upload)
+- **The video:** `Crosswords.mp4` (1080×1920, 30 fps, 84.5 s, ready to upload)
 - **Script, shot list, hidden clues, upload text:** `script.md`
 
 Every morning, for forty-six years, Arthur does the newspaper crossword. And every morning he looks up and says: *"Sweetheart? I'm stuck on the last one."* So Nell sits down and finishes it.
@@ -61,7 +61,7 @@ python3 tools/compose_crosswords.py toon_edit.py audio/score.mid
 fluidsynth -ni -q -g 0.7 -r 44100 -F audio/score_dry.wav \
     /usr/share/sounds/sf2/FluidR3_GM.sf2 audio/score.mid
 ffmpeg -y -i audio/score_dry.wav -i ../umbrella-girl/part1/audio/ir_hall.wav -filter_complex \
- "[0:a]aformat=sample_fmts=fltp:channel_layouts=stereo[d];[d]asplit[a][b];[b][1:a]afir=dry=10:wet=10[w];[a][w]amix=inputs=2:weights='1 0.55':normalize=0,highpass=f=50,lowpass=f=12000,atrim=0:83.77[o]" \
+ "[0:a]aformat=sample_fmts=fltp:channel_layouts=stereo[d];[d]asplit[a][b];[b][1:a]afir=dry=10:wet=10[w];[a][w]amix=inputs=2:weights='1 0.55':normalize=0,highpass=f=50,lowpass=f=12000,atrim=0:84.47[o]" \
  -map "[o]" -ar 44100 audio/score.wav
 # sound effects + mix
 python3 tools/make_sfx_crosswords.py audio/sfx
@@ -85,6 +85,6 @@ The mix also uses a few sounds from the earlier films:
 - *The Library Book:* the page and the riffle. *The Wrong Number:* the pop. *The First Date:* the ticking watch.
 - *The Last Train:* the summer morning. *The Time Capsule:* the winter wind. *The Blinking Lights:* the quiet room. *The Rival:* the cheer.
 
-**A note on the master.** A limiter on the voice, then a soft ceiling at 0.78, then a linear two-pass loudnorm to −14 LUFS / −2 dBTP. The finished MP4 measures @LUFS@ LUFS with a @TP@ dBTP true peak.
+**A note on the master.** A limiter on the voice, then a soft ceiling at 0.78, then a linear two-pass loudnorm to −14 LUFS / −2 dBTP. The finished MP4 measures −14.0 LUFS with a −1.9 dBTP true peak.
 
 While someone is speaking, the music's 250–4500 Hz band dips a further 5 dB, and the music ducks a further 4–6 dB under every section. Measured in the 300–4000 Hz band, the median word of the voiceover is 18.5 dB above everything else, and no word is less than 6 dB above it.

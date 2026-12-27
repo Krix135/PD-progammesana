@@ -1,6 +1,6 @@
 # The Crosswords ✏️
 
-- **Format:** YouTube Short, 9:16, 1080×1920, 30 fps, **83.8 s**. One video, no parts.
+- **Format:** YouTube Short, 9:16, 1080×1920, 30 fps, **84.5 s**. One video, no parts.
 - **Story:**
   - Every morning, for forty-six years, Arthur does the newspaper crossword and gets stuck on the last word. Nell sits down and finishes it.
   - After he's gone, she finds a box in his desk: 365 crosswords he made for her, one for each day of the next year. In every one, the answers are a message.
@@ -13,7 +13,7 @@
 - **Holding to the end:**
   - The secret is promised at 0:05 and told at 1:03.
   - In between, there's a new message every few seconds, filled in letter by letter, so you can solve along.
-  - The words he "couldn't get" are shown at 0:18 and pay off at 1:09. Poppy turns the tears into a smile at 1:17.
+  - The words he "couldn't get" are shown at 0:18 and pay off at 1:09. Poppy turns the tears into a smile at 1:18.
   - The film ends with a box lid, and starts with the box, so the loop closes.
 - **Narrator and voices:**
   - Nell tells the story. Arthur and Poppy speak their own lines.
@@ -57,7 +57,7 @@
 > Poppy? I'm stuck on the last one.
 > [poppy] That's easy, Grandma! Move over!
 
-The voiceover is 194 words. Spoken, it runs from 0.17 s to 79.4 s. The text is in `audio/voiceover_script.txt`.
+The voiceover is 194 words. Spoken, it runs from 0.17 s to 80.1 s. The text is in `audio/voiceover_script.txt`.
 
 **Recording:**
 
@@ -109,12 +109,12 @@ Times are from the final cut.
 | 29 | 61.3–63.1 | One card left in the box | "Then, the last one." |
 | 30 | 63.1–67.2 | *Day 365*, letter by letter. The clue for STUCK: *What I said I was*. Then her face | "Never. Stuck. Sweetheart." |
 | 31 | 67.2–69.4 | The card turns over, and there's his handwriting | (Arthur) "I just wanted you to sit with me." |
-| 32 | 69.4–70.8 | Three clippings, 1979, 2001, 2025: **SIT · HERE · LOVE** | – |
-| 33 | 70.8–73.1 | Spring again | "This morning, I did the whole crossword." |
-| 34 | 73.1–74.7 | One word left: *S _ _* 🔍. **ONE WORD 😏** | "Except for one word." |
-| 35 | 74.7–77.2 | The same picture as shot 5 🔍. **STUCK? 😏** | "Poppy? I'm stuck on the last one." |
-| 36 | 77.2–79.9 | Poppy. **MOVE OVER! 😂** | (Poppy) "That's easy, Grandma! Move over!" |
-| 37 | 79.9–83.8 | **END CARD.** Poppy in his chair, in his cardigan 🔍, writing the last word. *"The Crosswords" · "He was never stuck. ✏️" · "Who would YOU get stuck for? 👇"* | – |
+| 32 | 69.4–71.5 | Three clippings, 1979, 2001, 2025: **SIT · HERE · LOVE** | – |
+| 33 | 71.5–73.8 | Spring again | "This morning, I did the whole crossword." |
+| 34 | 73.8–75.4 | One word left: *S _ _* 🔍. **ONE WORD 😏** | "Except for one word." |
+| 35 | 75.4–77.9 | The same picture as shot 5 🔍. **STUCK? 😏** | "Poppy? I'm stuck on the last one." |
+| 36 | 77.9–80.6 | Poppy. **MOVE OVER! 😂** | (Poppy) "That's easy, Grandma! Move over!" |
+| 37 | 80.6–84.5 | **END CARD.** Poppy in his chair, in his cardigan 🔍, writing the last word. *"The Crosswords" · "He was never stuck. ✏️" · "Who would YOU get stuck for? 👇"* | – |
 
 ### Hidden clues (for the pinned comment and replies)
 
@@ -124,7 +124,7 @@ Times are from the final cut.
 4. **The secret is in the hook.** The clues on the last card are there at 0:06: *Not once. What I said I was. You.*
 5. **The clue for SWEETHEART and for GORGEOUS** is the same: *You*.
 6. **The word she leaves for Poppy** at 1:14 starts with S and has three letters. It's SIT, the first word he ever left for her.
-7. **The same picture twice.** Nell gets stuck at 1:14 exactly the way he did at 0:14.
+7. **The same picture twice.** Nell gets stuck at 1:16 exactly the way he did at 0:15.
 8. **Two mugs, A and N.** Forty-six years, the same two. At the end, Poppy has the A, his chair and his cardigan.
 9. **The puzzles are real.** Every crossword in the film works. Try them.
 10. **Listen to it.** The cello never plays the last note of the tune; the little bells do. Until *"Sweetheart."*
@@ -137,7 +137,7 @@ Times are from the final cut.
 | Ambience | The kitchen with birds outside; the same kitchen with the winter wind; his study and its clock; rain on an umbrella |
 | Music | An original score (`tools/compose_crosswords.py` → FluidSynth → hall reverb), placed on the word cues.<br>• **a tune for two: Arthur (a cello) plays all of it but the last note, and Nell (a celesta) plays that**<br>• in the winter the cello stops, and her note comes on its own<br>• the red dress gets a waltz<br>• on *"Sweetheart"* the cello plays the last note itself<br>• the end: Nell leaves the last note out, and a glockenspiel, Poppy, puts it in |
 | SFX | Procedural (`tools/make_sfx_crosswords.py`): **one pencil scratch for every letter she writes**, cards, the lid of the box, tea, a chair. The rest are reused from the earlier films (listed in `README.md`) |
-| Master | `tools/mix_crosswords.py`: ambience automated from where each shot is; music and busy effects ducked under the voice; then a soft ceiling and a linear loudnorm pass. −14 LUFS integrated (the MP4 measures @LUFS@ LUFS, @TP@ dBTP) |
+| Master | `tools/mix_crosswords.py`: ambience automated from where each shot is; music and busy effects ducked under the voice; then a soft ceiling and a linear loudnorm pass. −14 LUFS integrated (the MP4 measures −14.0 LUFS, −1.9 dBTP) |
 
 ## Upload text
 

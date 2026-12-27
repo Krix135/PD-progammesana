@@ -251,7 +251,7 @@ def build(c, ns, path):
         nm = ("F#5", "E5", "D5")[i]
         for ch, v in ((CELESTA, 46), (BOX, 36), (PIANO, 40)):
             sc.note(ch, nm, t, .5 if i < 2 else 1.4, v)
-        pad(sc, (BM, A7, D)[i], t, (.36, .36, c["morning"] - t)[i], strings=30, low=28, cello=36)
+        pad(sc, (BM, A7, D)[i], t, (.45, .45, c["morning"] - t)[i], strings=30, low=28, cello=36)
     sc.chord(OOH, ["A4", "D5", "F#5"], c["clips"][2], c["morning"] - c["clips"][2], 38)
     shimmer(sc, c["clips"][2] + .05, 28)
 

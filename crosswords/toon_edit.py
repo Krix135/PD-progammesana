@@ -119,7 +119,7 @@ C["duration"] = DURATION
 C["lid"] = at("I found a") + 0.1
 C["drawer"] = at("opened his desk.") - 0.1
 C["blank3"] = [lerp(C["finish"], C["without"], i / 3) for i in range(3)]
-C["clips"] = [C["sithere"] + 0.06 + .36 * i for i in range(3)]
+C["clips"] = [C["sithere"] + 0.06 + .45 * i for i in range(3)]
 CUES = C
 
 
@@ -269,7 +269,8 @@ def mug(x, y, s, who, **k):
 
 
 TABLE = F(B.ktable)
-HISCHAIR = F(B.kchair, 290, 1330, 1.36, 1)
+HISPOS = (290, 1330, 1.36)
+HISCHAIR = F(B.kchair, *HISPOS, 1)
 
 
 def home(t, hud=None, **kw):
@@ -636,6 +637,14 @@ def s_idid(u, t):
             hl=(-185, 90 + 60 * sw, .8, -50), hr=(185, 90 - 60 * sw, .8, 50))], hud=[lambda cv, tt: B.notes(cv, 880, 900, tt)])
 
 
+def _chair_fades(cv, g):
+    """his cardigan leaves the chair as he comes to sit in it"""
+    B.kchair(cv, *HISPOS)
+    cv.saveLayerAlpha(None, int(255 * (1 - g)))
+    B.kchair(cv, *HISPOS, 1)
+    cv.restore()
+
+
 def s_breakfast(u, t):
     """for a whole year, I had breakfast with my husband"""
     t0, t1, w = C["breakfast"], C["lastone"], at("with my husband.")
@@ -644,7 +653,8 @@ def s_breakfast(u, t):
     g = ease_io(ramp(t, w - .1, w + .7))
     cam = cam_path([(t0, (540, 980, 1.02)), (w, (540, 970, 1.08)), (t1, (540, 940, 1.22))], t)
     return home(t, cam=cam, season=sea, tint=(.93, .98, 1.03), items=[
-        HISCHAIR, lambda cv, tt: B.person(cv, 290, 860, 1.45, dict(REST, who="arthur", t=tt, a=.72 * g, turn=.4, look=.9, smile=.95, tilt=4, blush=.4)),
+        HISCHAIR if g <= 0 else lambda cv, tt: _chair_fades(cv, g),
+        lambda cv, tt: B.person(cv, 290, 860, 1.45, dict(REST, who="arthur", t=tt, a=.9 * g, turn=.4, look=.9, smile=.95, tilt=4, blush=.4)),
         sit("nell", 800, 890, 1.45, turn=lerp(0, -.4, g), look=lerp(-.2, -.9, g), lookv=.7 * (1 - g), smile=.5 + .5 * g, brow=.6 * g, brow_up=.4, blush=.6, tear=.8 * g, tilt=-5 * g), TABLE, mug(110, 1366, .9, "arthur"), mug(1000, 1360, .85, "nell"),
         F(B.paper_flat, 720, 1330, 1.2, card_=True)],
         hud=[chip(lambda tt: f"DAY {int(lerp(2, 364, n))}", size=80, y=300)])
