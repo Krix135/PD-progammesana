@@ -148,7 +148,7 @@ Times are from the final cut.
 | Ambience | The living room: birds by day, a clock in the evening, and the crackle of the record whenever it plays |
 | Music | An original waltz in F (`tools/compose_song.py` → FluidSynth → hall reverb), placed on the word cues.<br>• the hook: four seconds of it, from the record<br>• **while he forgets, a piano plays it with notes missing**<br>• 1967: the whole band; the broom gets it on pizzicato strings<br>• **the needle goes down, and it starts on an old record; on *"danced"* it opens into a full orchestra**<br>• the last chord is on *"ended"* |
 | SFX | Procedural (`tools/make_sfx_song.py`): the needle, the crackle, the end of the record going round, **a shoe on every beat**, a broom, the label coming off, a heel on a toe. The rest are reused from the earlier films (listed in `README.md`) |
-| Master | `tools/mix_song.py`: the record's narrow sound, which opens when he dances; music and busy effects ducked under the voice; then a soft ceiling and a linear loudnorm pass. −14 LUFS integrated (the MP4 measures @@LUFS@@) |
+| Master | `tools/mix_song.py`: the record's narrow sound, which opens when he dances; music and busy effects ducked under the voice; then a soft ceiling and a linear loudnorm pass. −14 LUFS integrated (the MP4 measures −14.0 LUFS, −1.7 dBTP) |
 
 ## Upload text
 
