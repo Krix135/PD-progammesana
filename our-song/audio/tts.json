@@ -1,0 +1,138 @@
+{
+  "voices": {
+    "joan": "af_kore:0.4+af_sarah:0.35+af_heart:0.25",
+    "ray": "am_michael:0.6+am_onyx:0.4",
+    "finn": "af_sky:0.6+am_puck:0.4"
+  },
+  "default": "joan",
+  "speed": 1.1,
+  "speeds": {
+    "ray": 1.04,
+    "finn": 1.15
+  },
+  "lead_in": 0.15,
+  "pause": {
+    "...": 0.2,
+    "?": 0.24,
+    ".": 0.22,
+    ":": 0.18,
+    "!": 0.26
+  },
+  "override": {
+    "He forgot my name...": {
+      "speed": 1.0,
+      "pause": 0.3
+    },
+    "but not this.": {
+      "speed": 1.0,
+      "pause": 0.35
+    },
+    "Watch his feet.": {
+      "pause": 0.6
+    },
+    "It started small.": {
+      "pause": 0.25
+    },
+    "Then, what day it was.": {
+      "pause": 0.4
+    },
+    "And one morning, he looked at me, so politely.": {
+      "pause": 0.3
+    },
+    "Have we met?": {
+      "speed": 0.98,
+      "pause": 0.5
+    },
+    "We'd been married fifty-eight years.": {
+      "speed": 1.02,
+      "pause": 0.45
+    },
+    "Me.": {
+      "pause": 0.4
+    },
+    "What a pretty name.": {
+      "pause": 0.4
+    },
+    "And every night, it was gone.": {
+      "speed": 1.03,
+      "pause": 0.4
+    },
+    "I wasn't.": {
+      "speed": 0.98,
+      "pause": 0.5
+    },
+    "One.": {
+      "speed": 1.12,
+      "pause": 0.05
+    },
+    "With a broom.": {
+      "pause": 0.35
+    },
+    "I always did.": {
+      "pause": 0.45
+    },
+    "So Finn put the needle down.": {
+      "pause": 0.75
+    },
+    "And Ray's foot started to tap.": {
+      "pause": 0.3
+    },
+    "He stood up.": {
+      "pause": 0.45
+    },
+    "He held out his hand.": {
+      "pause": 0.35
+    },
+    "May I have this dance?": {
+      "speed": 0.96,
+      "pause": 0.5
+    },
+    "And he danced.": {
+      "speed": 0.98,
+      "pause": 1.7
+    },
+    "Every step.": {
+      "pause": 0.35
+    },
+    "Every turn.": {
+      "pause": 0.45
+    },
+    "He didn't miss a single one.": {
+      "pause": 0.35
+    },
+    "I stepped on his toes.": {
+      "pause": 0.45
+    },
+    "You're leading again, Joan.": {
+      "speed": 0.94,
+      "pause": 0.7
+    },
+    "And I wasn't wearing my label.": {
+      "speed": 1.0,
+      "pause": 0.8
+    },
+    "For three minutes, I had my husband back.": {
+      "speed": 0.98,
+      "pause": 0.6
+    },
+    "Then the song ended.": {
+      "speed": 1.0,
+      "pause": 0.7
+    },
+    "Thank you, miss.": {
+      "pause": 0.3
+    },
+    "Not yet.": {
+      "speed": 0.95,
+      "pause": 0.5
+    },
+    "Two.": {
+      "speed": 1.16,
+      "pause": 0
+    },
+    "Three.": {
+      "speed": 1.2,
+      "pause": 0
+    }
+  }
+}

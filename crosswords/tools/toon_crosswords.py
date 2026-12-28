@@ -433,7 +433,7 @@ def person(cv, x, y, s, st):
     female, sw = SS.CAST[who]["female"], SS.CAST[who]["sw"]
     P = pal(who, yr, st.get("wear"))
     st = dict(st, female=female, yr=yr, age=(30, 50, 76)[yr] if who != "poppy" else 9, pal=P)
-    st.setdefault("blink", blink_curve(t + dict(arthur=.3, nell=1.5, poppy=.8)[who], 3.1))
+    st.setdefault("blink", blink_curve(t + dict(arthur=.3, nell=1.5, poppy=.8).get(who, .6), 3.1))
     if st.get("eyes_closed"):
         st["blink"] = st["eyes_closed"]
     if st.get("eyes_wide"):
