@@ -47,6 +47,31 @@ X.WEAR.update({"apron67": dict(kind="open", top="#8aa85a", inner="#f6ecd4"), "ro
 BLINK = dict(ray=.4, joan=1.7, finn=.9)
 
 
+def _say(cv, c, s, P, st):
+    """an open mouth, for talking: st["say"] 0..1"""
+    o = st.get("say", 0.0)
+    if o <= 0:
+        return
+    f = st.get("female", False)
+    mx, y = st.get("turn", 0.0) * 15, 43.5
+    w = 15 - 3.5 * o + 3 * st.get("say_smile", 0)
+    up = 1.5 + 3.5 * st.get("say_smile", 0)
+    h = 3.5 + 15 * o
+    cv.drawPath(ellipse(*_P(c, s, mx, y + 1), 26 * s, 8 * s), fill(P["skin"], .95, blur=2.5 * s))
+    m = skia.Path()
+    m.moveTo(*_P(c, s, mx - w, y - up))
+    m.cubicTo(*_P(c, s, mx - w * .4, y + 1), *_P(c, s, mx + w * .4, y + 1), *_P(c, s, mx + w, y - up))
+    m.cubicTo(*_P(c, s, mx + w * .75, y + h), *_P(c, s, mx - w * .75, y + h), *_P(c, s, mx - w, y - up))
+    m.close()
+    cv.drawPath(m, fill(P["mouth"]))
+    cv.save()
+    cv.clipPath(m, doAntiAlias=True)
+    cv.drawPath(ellipse(*_P(c, s, mx, y - 1.5), w * .82 * s, 4.6 * s), fill("#fbf8f2"))
+    cv.drawPath(ellipse(*_P(c, s, mx, y + h * .85), w * .6 * s, h * .3 * s), fill("#d8686a"))
+    cv.restore()
+    cv.drawPath(m, stroke(P["lips"] if f else P["skin_sh"], (2.8 if f else 2.0) * s))
+
+
 def _ray_back(cv, c, s, P, st):
     dx = st.get("turn", 0.0) * 8
     _sp(cv, c, s, [(-58 + dx, -46), (-61, 6), (-50, 26), (50, 26), (61, 6), (58 + dx, -46), (dx, -98)], fill(P["hair_sh"]))
@@ -54,6 +79,7 @@ def _ray_back(cv, c, s, P, st):
 
 def _ray_front(cv, c, s, P, st):
     """a full head of hair, combed back: black in 1967, white now; thick brows"""
+    _say(cv, c, s, P, st)
     dx = st.get("turn", 0.0) * 13
     hp = _hair_fill(c, s, P, -120, 0)
     up = 14 if st["yr"] == 0 else 0
@@ -86,6 +112,7 @@ def _joan_back(cv, c, s, P, st):
 
 def _joan_front(cv, c, s, P, st):
     """a soft white bob now; a sixties flip with a band of flowers in 1967"""
+    _say(cv, c, s, P, st)
     dx = st.get("turn", 0.0) * 13
     hp = _hair_fill(c, s, P, -116, 40)
     y0 = st["yr"] == 0
@@ -121,6 +148,7 @@ def _finn_back(cv, c, s, P, st):
 
 def _finn_front(cv, c, s, P, st):
     """curls"""
+    _say(cv, c, s, P, st)
     dx = st.get("turn", 0.0) * 13
     for i in range(9):
         a = math.radians(196 + 148 * i / 8)
@@ -166,6 +194,9 @@ def person(cv, x, y, s, st):
         cv.restore()
         return
     st.setdefault("blink", blink_curve(st.get("t", 0.0) + BLINK[who], 3.2))
+    if st.get("mouth", 0) > 0:          # talking: the smile gives way to a real mouth
+        st["say"], st["say_smile"] = max(.12, st["mouth"]), clamp(st.get("smile", 0))
+        st["mouth"], st["smile"], st["grin"] = 0, .2, 0
     if not st.get("noarms") and "bot" not in st and not st.get("sit"):      # standing: the rest of them
         still = ((.5, 0), (.5, 0))
         if who == "joan":

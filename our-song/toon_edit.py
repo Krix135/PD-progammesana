@@ -179,7 +179,7 @@ def talk(t, t0, t1, rate=9.0, amt=0.4):
     return amt * abs(math.sin((t - t0) * rate)) * (0.6 + 0.4 * math.sin((t - t0) * 3.1) ** 2)
 
 
-def said(t, phrase, nth=0, amt=0.4):
+def said(t, phrase, nth=0, amt=0.95):
     return talk(t, at(phrase, nth) - 0.04, end(phrase, nth), amt=amt)
 
 
@@ -397,8 +397,8 @@ def s_pretty(u, t):
     t0, t1 = C["pretty"], C["learned"]
     w = at("What a pretty") - .05
     if t < w:
-        return room(t, cam=move((540, 860, 1.2), (540, 850, 1.3), t0, w, t), blur_bg=6, season="autumn", items=seated("ray", look=.2, lookv=.6, brow=.3, brow_up=.3, smile=.4, tilt=3, mouth=said(t, "Joan. What", amt=.4)))
-    return room(t, cam=move((540, 850, 1.3), (540, 840, 1.44), w, t1, t), blur_bg=6, season="autumn", items=seated("ray", look=.05, smile=1, brow_up=.6, blush=.5, tilt=-3, mouth=said(t, "What a pretty name.", amt=.35)))
+        return room(t, cam=move((540, 860, 1.2), (540, 850, 1.3), t0, w, t), blur_bg=6, season="autumn", items=seated("ray", look=.2, lookv=.6, brow=.3, brow_up=.3, smile=.4, tilt=3, mouth=said(t, "Joan. What")))
+    return room(t, cam=move((540, 850, 1.3), (540, 840, 1.44), w, t1, t), blur_bg=6, season="autumn", items=seated("ray", look=.05, smile=1, brow_up=.6, blush=.5, tilt=-3, mouth=said(t, "What a pretty name.")))
 
 
 def s_learned(u, t):
@@ -674,7 +674,7 @@ def s_again(u, t):
     """You're leading again, Joan."""
     t0, t1 = C["again"], C["joan"]
     return room(t, on=1, blur_bg=4, lights=1, tint=GOLD_T, cam=move((450, 770, 1.9), (450, 750, 2.15), t0, t1, t), items=[
-        pair(t, 540, 690, 1.0, ray=dict(smile=1, grin=.0, mouth=said(t, "You're leading again, Joan.", amt=.4), brow_up=.5, blush=.7, tilt=8, wink=0), joan=dict(smile=.7, brow_up=.4))])
+        pair(t, 540, 690, 1.0, ray=dict(smile=1, grin=.0, mouth=said(t, "You're leading again, Joan."), brow_up=.5, blush=.7, tilt=8, wink=0), joan=dict(smile=.7, brow_up=.4))])
 
 
 def s_joan(u, t):
@@ -793,7 +793,7 @@ def build():
         stamp(c["watch"] + .05, c["keysin"], "WATCH HIS FEET", col=YELLOW, size=104, cy=590, emoji=("👀", 96)),
         stamp(c["keys"] + .12, c["specs"], "THE FRIDGE?!", col=WHITE, size=112, emoji=("🔑", 104)),
         stamp(at("glasses. Then,") + .1, c["day"], "ON HIS HEAD", col=WHITE, size=124, emoji=("👓", 104)),
-        stamp(at("met? We'd") + .1, c["years58"], "MY HUSBAND", col=PINK, size=118, emoji=("💔", 100)),
+        stamp(end("Have we met?") + .06, c["years58"], "MY HUSBAND", col=PINK, size=118, emoji=("💔", 100)),
         stamp(at("fifty-eight years.") - .03, c["labels"], "58 YEARS", col=YELLOW, size=150, emoji=("💍", 120)),
         stamp(at("pretty name.") - .03, c["learned"], "PRETTY NAME", col=YELLOW, size=116, emoji=("🥹", 100)),
         stamp(at("gone. I told") - .03, c["fine"], "GONE", col=WHITE, size=150, emoji=("🌙", 120)),

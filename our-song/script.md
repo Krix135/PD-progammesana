@@ -14,7 +14,7 @@
   - "This" is asked at 0:01 and answered at 0:57.
   - The first half gets sadder every few seconds, with a joke or a picture each time. *"You're leading!"* is set up at 0:42 and pays off at 1:06.
   - After the big moment there are two more turns: the song ends, and *"Not yet."*
-  - The film ends with a needle drop, and starts with one, so the loop closes: he forgets, and it plays again.
+  - The last words are *"Play it again"*, and the film starts with the needle going down, so the loop closes: he forgets, and it plays again.
 - **Narrator and voices:**
   - Joan tells the story. Ray and Finn speak their own lines.
   - All three are Kokoro voices (free, open source, made locally). They are AI voices.
