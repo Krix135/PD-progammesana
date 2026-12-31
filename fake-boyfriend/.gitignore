@@ -1,0 +1,5 @@
+out/
+__pycache__/
+audio/score_dry.wav
+audio/score.wav
+audio/mix.wav
