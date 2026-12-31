@@ -770,7 +770,7 @@ def build():
         stamp(at("latte. Two") - .03, at("Two sugars.") - .05, "OAT LATTE", col=WHITE, size=140, emoji=("☕", 116)),
         stamp(at("sugars. That") - .03, c["thatis"], "2 SUGARS", col=WHITE, size=150),
         stamp(at("usual. Him?") - .03, c["how"], "HOW DID HE KNOW?", col=YELLOW, size=84, emoji=("🤨", 80)),
-        stamp(at("good. And the") - .03, c["pushy"], "HE'S GOOD", col=PINK, size=140, emoji=("😳", 116)),
+        stamp(at("He was good. And the") - .03, c["pushy"], "HE'S GOOD", col=PINK, size=140, emoji=("😳", 116)),
         stamp(c["poof"] + .08, c["saved"], "GONE", col=WHITE, size=180, emoji=("👋", 136)),
         stamp(at("Tess. I never") - .03, c["never"], "\"TESS\"", col=WHITE, size=150),
         stamp(at("name. Then I") - .03, c["saw"], "WAIT...", col=YELLOW, size=180, emoji=("😳", 136)),

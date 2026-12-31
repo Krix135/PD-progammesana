@@ -199,7 +199,7 @@ def main(edit_path, out_path):
     cut(c["how"])
     cut(c["cafe"], -31)
     place(big, sparkle, at("She walked in,"), -27)
-    card(at("good. And the"), -23)
+    card(at("He was good. And the"), -23)
     cut(c["pushy"])
     place(big, whoosh, c["poof"] - .18, -19)
     place(big, poof, c["poof"], -11)

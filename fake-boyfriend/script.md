@@ -147,7 +147,7 @@ Times are from the final cut.
 | Ambience | The café: people and cups. It holds its breath twice, for *"Hi… honey"* and for her name. Then a garden in summer |
 | Music | An original tune in G (`tools/compose_fake.py` → FluidSynth → hall reverb), placed on the word cues.<br>• the hook and the waiting: electric piano, plucked strings and a shaker<br>• **the pushy guy has his own slouching bass line, and it leaves with him**<br>• *"In a café"*: the cello, because he means it<br>• **her name: the tune stops one note short; the sunflower plays it**<br>• the wedding: all of it, with the whole orchestra |
 | SFX | Procedural (`tools/make_sfx_fake.py`): a spoon, a chair dragged closer, **a kettle for his ears**, the menu, a puff of smoke, a heartbeat, sneakers, bells. The rest are reused from the earlier films (listed in `README.md`) |
-| Master | `tools/mix_fake.py`: music and busy effects ducked under the voice; then a soft ceiling and a linear loudnorm pass. −14 LUFS integrated (the MP4 measures −14.0 LUFS, @TP@ dBTP) |
+| Master | `tools/mix_fake.py`: music and busy effects ducked under the voice; then a soft ceiling and a linear loudnorm pass. −14 LUFS integrated (the MP4 measures −14.0 LUFS, −1.8 dBTP) |
 
 ## Upload text
 

@@ -86,6 +86,6 @@ The mix also uses a few sounds from the earlier films:
 - *The Lost Ring:* the glint. *The First Date:* the ticking watch. *The Library Book:* the pencil. *The Crosswords:* the flick. *The Blinking Lights:* the door.
 - *The Last Train:* the summer garden. *The Rival:* the cheer.
 
-**A note on the master.** A limiter on the voice, then a soft ceiling at 0.78, then a linear two-pass loudnorm to −14 LUFS / −2 dBTP. The finished MP4 measures −14.0 LUFS, @TP@ dBTP.
+**A note on the master.** A limiter on the voice, then a soft ceiling at 0.78, then a linear two-pass loudnorm to −14 LUFS / −2 dBTP. The finished MP4 measures −14.0 LUFS, −1.8 dBTP.
 
 While someone is speaking, the music's 250–4500 Hz band dips a further 5 dB, and the music ducks a further 5–8.5 dB. Measured in the 300–4000 Hz band, the median word of the voiceover is 15 dB above everything else.
